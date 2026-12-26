@@ -30,6 +30,8 @@ def _run(cmd, data):
     except subprocess.TimeoutExpired:
         raise UploadError("The file took too long to read")
     if p.returncode != 0:
+        if b"Incorrect password" in p.stderr:
+            raise UploadError("This PDF is locked with a password. Upload an unlocked copy")
         raise UploadError("The file is damaged or could not be read")
     return p.stdout
 

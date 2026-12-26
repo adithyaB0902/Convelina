@@ -133,3 +133,5 @@ select#vlang{width:auto;max-width:100%;margin-right:.75rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{body{display:block;height:auto}.page{overflow:visible}.bar,nav.tabs,footer,#msg,button,.noprint{display:none!important}.sheet{border:0;padding:0}}
+
+#totpkey { overflow-wrap: anywhere; font-size: 1.15rem; }

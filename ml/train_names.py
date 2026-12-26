@@ -5,6 +5,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, accuracy_score
 from app import matching, namemodel
 from ml.name_data import TRAIN, TEST, dataset
+from ml import name_data_hf
 
 def rule_class(a, b):
     r = matching.compare_names(a, b)
@@ -32,7 +33,7 @@ def evaluate(title, data, model):
     return pred
 
 if __name__ == "__main__":
-    train = dataset(TRAIN, 2500, 1)
+    train = list(dict.fromkeys(dataset(TRAIN, 2500, 1) + name_data_hf.pairs(1500, 3)))   # no duplicates
     model = RandomForestClassifier(n_estimators=120, min_samples_leaf=3, random_state=0, n_jobs=1)
     model.fit([namemodel.features(a, b) for a, b, _ in train], [c for *_, c in train])
     test = dataset(TEST, 500, 2)

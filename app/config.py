@@ -22,6 +22,9 @@ MIN_OCR_CONFIDENCE = float(os.getenv("MIN_OCR_CONFIDENCE", "80"))
 SIMILARITY_FLOOR = 0.55
 MAX_UPLOAD = 10 * 1024 * 1024
 MAX_PDF_PAGES = 3
+MAX_DOCUMENTS = int(os.getenv("MAX_DOCUMENTS", "30"))        # per account
+# Officers and admins must use an authenticator app. On by default in production.
+REQUIRE_MFA = os.getenv("REQUIRE_MFA", "1" if ENV == "production" else "0") == "1"
 RATE_SCALE = int(os.getenv("RATE_SCALE", "1"))
 RETENTION_DAYS = int(os.getenv("RETENTION_DAYS", "30"))
 GEMINI_API_KEY = env("GEMINI_API_KEY")
@@ -61,6 +64,10 @@ def production_problems():
         bad.append("ALLOWED_HOSTS must list your domain name")
     if DEV_SHOW_OTP:
         bad.append("DEV_SHOW_OTP cannot be used in production")
+    if not REQUIRE_MFA:
+        bad.append("REQUIRE_MFA must be on")
+    if any(len(k.strip()) != 44 for k in env("FERNET_KEY").split(",")):
+        bad.append("FERNET_KEY must be one key, or several separated by commas")
     if RATE_SCALE != 1:
         bad.append("RATE_SCALE must be 1")
     if "app_dev_password" in DSN:

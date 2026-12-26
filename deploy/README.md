@@ -21,12 +21,15 @@ Open https://your-domain. Sign in once, then make yourself admin: `bash deploy/c
 | Containers | App and proxy read-only; no extra privileges; memory and process limits |
 | Secrets | Generated on the server, passed as files, never in the code or image; weak or missing settings stop the app from starting |
 | Requests | Only your domain accepted, size limits, rate limits per visitor, no access log (addresses can carry one-time codes) |
-| Data | Fields and drafts encrypted, signing keys password-protected, encrypted backups that reject tampering |
+| Sign-in | Emailed code; officers and admins also need an authenticator app (5 wrong codes lock it for 15 minutes); automatic sign-out after 15 minutes without use |
+| Data | Fields, drafts and officer notes encrypted, encryption key can be rotated, 30 documents per account, signing keys password-protected, encrypted backups that reject tampering |
 
 ## Looking after it
 - Backup: `bash deploy/ctl.sh backup`, then copy the file **off the server**. Schedule it daily with cron.
 - Keep an offline copy of `deploy/secrets/fernet_key` and `backup_passphrase`. Losing them means losing the data.
 - Restore: `bash deploy/ctl.sh restore backups/FILE.tar.gpg` (try this once before you need it)
+- Lost phone: check who is asking, then `bash deploy/ctl.sh reset-2fa EMAIL`
+- Changing the data key: see the steps at the top of `scripts/rotate_data_key.py`
 - Update monthly: `docker compose -p convelina -f docker-compose.prod.yml --env-file deploy/prod.env build --pull`, then `bash deploy/ctl.sh up`
 - The database certificate lasts 825 days. Renew it before then.
 - To try it on your own computer first, set `DOMAIN=localhost` (the browser will warn about the local certificate).
@@ -40,7 +43,7 @@ Check your live site at https://www.ssllabs.com/ssltest/ after starting.
 This setup is not a security audit. Still needed:
 - An independent penetration test
 - A legal review under the Digital Personal Data Protection Act, 2023 (notice, consent, breach reporting)
-- A second sign-in factor for officer and admin accounts
+- Officers and admins should set up the authenticator app as soon as their role is given: whoever signs in first with their email enrols it
 - Monitoring and alerts, and someone responsible for them
 - Image versions pinned by digest, and dependency vulnerability scanning
 - Secrets in a key manager if your host offers one

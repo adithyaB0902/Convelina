@@ -146,3 +146,6 @@ The site can be installed with its own icon and full-screen view. Browsers allow
 - **Hosted:** deploy as in `deploy/README.md` (HTTPS), open the address on the phone, then *Install app* (Android) or Share > *Add to Home Screen* (iPhone).
 
 Signing in, reading documents and comparing need the server. Without it the installed app only opens its screens.
+
+## Security
+See [SECURITY.md](SECURITY.md) for what is protected and what is not. Settings: `REQUIRE_MFA` (on in production), `MAX_DOCUMENTS` (30).

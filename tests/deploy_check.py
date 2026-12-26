@@ -5,6 +5,8 @@ Usage: python3 tests/deploy_check.py"""
 import atexit, os, re, shutil, socket, ssl, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 import requests
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent.parent))
+from app import totp
 
 ROOT = Path(__file__).resolve().parent.parent
 PGBIN = sorted(Path("/usr/lib/postgresql").glob("*/bin"))[-1]
@@ -191,8 +193,16 @@ if r.returncode: print(r.stderr[-800:])
 app = start()
 check("after restore: same login and documents still readable", len(req("GET", "/api/v1/documents", headers=auth).json()) == 2)
 ctl("admin", "citizen@example.org")
-v = req("GET", "/api/v1/audit/verify", headers=auth).json()
+r = req("GET", "/api/v1/audit/verify", headers=auth)
+check("an admin is stopped until the second sign-in step is done", r.status_code == 403 and r.json().get("second_step") is True)
+secret = req("POST", "/api/auth/totp/setup", headers=auth).json()["secret"]
+two = req("POST", "/api/auth/totp/verify", headers=auth, json={"code": totp.code_at(secret, int(time.time() // 30))}).json()
+full = {"Authorization": "Bearer " + two.get("token", "")}
+v = req("GET", "/api/v1/audit/verify", headers=full).json()
 check("admin command works and the audit chain is intact after restore", v.get("broken_at", "x") is None)
+ctl("reset-2fa", "citizen@example.org")
+check("lost-phone reset signs the person out and lets them set up again",
+      req("GET", "/api/v1/audit/verify", headers=full).status_code == 401)
 app.terminate(); app.wait()
 print(f"\n{sum(results)} of {len(results)} checks passed")
 if not all(results): print("kept for inspection:", work)

@@ -26,6 +26,7 @@ BEGIN
   UPDATE cases SET resolution_notes='', status=CASE WHEN status IN ('open','in_review') THEN 'rejected' ELSE status END WHERE citizen_id=u;
   DELETE FROM email_otps WHERE email=old_email;
   UPDATE users SET email='erased-'||u::text||'@invalid', full_name='', token_version=token_version+1 WHERE id=u;
+  PERFORM totp_off();
 END $$;
 
 -- Retention: documents older than N days are removed unless a case is waiting on them.
@@ -51,3 +52,29 @@ CREATE OR REPLACE FUNCTION audit_hash_at(n bigint) RETURNS text LANGUAGE sql STA
 $$ SELECT current_hash::text FROM audit_log WHERE coalesce(my_role(),'') IN ('officer','admin') ORDER BY seq OFFSET greatest(n-1,0) LIMIT 1 $$;
 REVOKE ALL ON FUNCTION audit_head(), audit_hash_at(bigint) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION audit_head(), audit_hash_at(bigint) TO consolith_app;
+
+-- Second sign-in step (authenticator app). The secret is stored encrypted.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_secret text NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_enabled boolean NOT NULL DEFAULT false;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_last bigint NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_fails int NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS totp_locked_until timestamptz;
+
+CREATE OR REPLACE FUNCTION totp_begin(p_secret text) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+BEGIN
+  UPDATE users SET totp_secret=p_secret WHERE id=me() AND NOT totp_enabled;
+  RETURN FOUND;
+END $$;
+-- A code works once: its time step must be newer than the last one accepted.
+CREATE OR REPLACE FUNCTION totp_accept(p_step bigint) RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$
+BEGIN
+  UPDATE users SET totp_enabled=true, totp_last=p_step, totp_fails=0 WHERE id=me() AND totp_last < p_step AND totp_secret<>'';
+  RETURN FOUND;
+END $$;
+CREATE OR REPLACE FUNCTION totp_fail() RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path=public AS
+$$ UPDATE users SET totp_fails = CASE WHEN totp_fails >= 4 THEN 0 ELSE totp_fails + 1 END,
+   totp_locked_until = CASE WHEN totp_fails >= 4 THEN now() + interval '15 minutes' ELSE totp_locked_until END WHERE id = me() $$;
+CREATE OR REPLACE FUNCTION totp_off() RETURNS void LANGUAGE sql SECURITY DEFINER SET search_path=public AS
+$$ UPDATE users SET totp_enabled=false, totp_secret='', totp_fails=0 WHERE id = me() $$;
+REVOKE ALL ON FUNCTION totp_begin(text), totp_accept(bigint), totp_fail(), totp_off() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION totp_begin(text), totp_accept(bigint), totp_fail(), totp_off() TO consolith_app;

@@ -1,5 +1,5 @@
 from contextlib import contextmanager
-from cryptography.fernet import Fernet
+from cryptography.fernet import Fernet, MultiFernet
 import json
 from . import config
 from .pg import Connection
@@ -20,8 +20,12 @@ def session(user_id=None):
 def audit(conn, user_id, action, entity_id=None):
     conn.execute("INSERT INTO audit_log(tenant_id, action, entity_id) VALUES ($1,$2,$3)", user_id, action, entity_id)
 
+def cipher() -> MultiFernet:
+    """FERNET_KEY may list several keys, newest first: the first encrypts, all of them can decrypt."""
+    return MultiFernet([Fernet(k.strip().encode()) for k in config.fernet_key().split(",")])
+
 def seal(obj) -> str:
-    return Fernet(config.fernet_key()).encrypt(json.dumps(obj).encode()).decode()
+    return cipher().encrypt(json.dumps(obj).encode()).decode()
 
 def unseal(token: str):
-    return json.loads(Fernet(config.fernet_key()).decrypt(token.encode()))
+    return json.loads(cipher().decrypt(token.encode()))

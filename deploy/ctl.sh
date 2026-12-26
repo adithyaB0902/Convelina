@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy/ctl.sh up | admin EMAIL | backup | restore FILE | logs | down
+# deploy/ctl.sh up | admin EMAIL | reset-2fa EMAIL | backup | restore FILE | logs | down
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -f deploy/prod.env ] || { echo "Copy deploy/prod.env.example to deploy/prod.env and fill it in"; exit 1; }
@@ -17,6 +17,9 @@ case "${1:-}" in
   admin)
     [ -n "${2:-}" ] || { echo "Usage: ctl.sh admin EMAIL (sign in once first)"; exit 1; }
     echo "UPDATE users SET role='admin' WHERE email=lower(:'email');" | psql_db -d convelina -v email="$2" ;;
+  reset-2fa)                   # lost phone: confirm who is asking before running this
+    [ -n "${2:-}" ] || { echo "Usage: ctl.sh reset-2fa EMAIL"; exit 1; }
+    echo "UPDATE users SET totp_enabled=false, totp_secret='', totp_fails=0, totp_locked_until=NULL, token_version=token_version+1 WHERE email=lower(:'email');" | psql_db -d convelina -v email="$2" ;;
   backup)
     umask 077; mkdir -p backups; stamp=$(date +%Y%m%d-%H%M%S)
     tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

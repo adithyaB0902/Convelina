@@ -58,6 +58,7 @@ class Guard:
                    (b"permissions-policy", b"camera=(self), microphone=(self), geolocation=()")]
         if config.ENV == "production":
             headers.append((b"strict-transport-security", b"max-age=31536000; includeSubDomains"))
+            headers[3] = (b"content-security-policy", (CSP + "; upgrade-insecure-requests").encode())
 
         async def refuse(status, message, extra=()):
             body = json.dumps({"error": message}).encode()

@@ -16,7 +16,7 @@ async function api(path, opts = {}) {
   if (opts.blob && r.ok) return r.blob();
   const d = await r.json().catch(() => ({ error: "Server error" }));
   if (r.status === 401 && token) { forget(); }
-  if (!r.ok) throw new Error(d.error);
+  if (!r.ok) throw Object.assign(new Error(d.error), { second: d.second_step, enabled: d.enabled });
   return d;
 }
 const act = fn => async e => {
@@ -59,6 +59,37 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 const listenButton = node => el("button", { class: "alt listen", onclick: () => speak(node().innerText) }, t("listen"));
+
+// Authenticator setup and code entry.
+async function twoStepSetup(box, done) {
+  const r = await api("/api/auth/totp/setup", { method: "POST" });
+  box.replaceChildren(el("p", {}, tr("In an authenticator app, choose to enter a setup key and type this key:")),
+    el("p", {}, el("code", { id: "totpkey" }, r.secret.match(/.{1,4}/g).join(" "))),
+    el("p", {}, el("a", { href: r.uri }, tr("Or open the authenticator app on this device"))), codeForm(done));
+}
+function codeForm(done, path = "/api/auth/totp/verify") {
+  const code = el("input", { id: "totp", inputmode: "numeric", maxlength: "7", autocomplete: "one-time-code", required: "" });
+  return el("form", { onsubmit: act(async () => { await done(await api(path, { json: { code: code.value } })); }) },
+    field(tr("6-digit code from the app"), code), el("button", { id: "totpgo" }, tr("Confirm")));
+}
+const useToken = async r => { token = r.token; sessionStorage.setItem("t", token); await start(); };
+async function secondStep(enabled) {
+  const box = el("div", {});
+  document.getElementById("tools").append(el("button", { id: "out", onclick: logout }, t("signout")));
+  main.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Two-step sign-in")), box));
+  if (enabled) box.append(codeForm(useToken)); else await twoStepSetup(box, useToken);
+}
+function twoStepPanel(on) {
+  const box = el("div", {});
+  box.append(on ? el("div", {}, el("p", {}, tr("Two-step sign-in is on.")), el("p", { class: "muted" }, tr("To turn it off, enter a new code from the app.")),
+      codeForm(async () => { say(tr("Two-step sign-in is off")); await start(); }, "/api/auth/totp/off"))
+    : el("button", { class: "alt", id: "totpstart", onclick: act(() => twoStepSetup(box, useToken)) }, tr("Turn on two-step sign-in")));
+  return el("div", {}, el("h3", {}, tr("Two-step sign-in")), box);
+}
+// Sign out after 15 minutes without use, for shared and help-centre computers.
+let idle;
+function restartIdle() { clearTimeout(idle); if (token) idle = setTimeout(async () => { await logout(); say(tr("Signed out after 15 minutes without use")); }, 15 * 60 * 1000); }
+["pointerdown", "keydown", "scroll"].forEach(e => addEventListener(e, restartIdle, { passive: true }));
 
 function quickCheck() {
   const input = (id, type = "text") => el("input", { id, type, autocomplete: "off", maxlength: "120" });
@@ -271,26 +302,26 @@ async function dataView() {
       el("button", { class: "alt", id: "export", onclick: act(async () => {
         const url = URL.createObjectURL(await api("/api/v1/me/export", { blob: true }));
         el("a", { href: url, download: "convelina-my-data.json" }).click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
-      }) }, t("download"))),
+      }) }, t("download")), twoStepPanel(me.two_step)),
     sheet(el("h2", {}, t("erase")), el("p", {}, t("eraseHelp")), field(`${t("email")}: ${me.email}`, confirm),
       el("button", { class: "danger", id: "erase", onclick: act(async () => {
         await api("/api/v1/me/erase", { json: { confirm: confirm.value } }); forget(); say(tr("Deleted"));
       }) }, t("erase"))));
 }
 
-async function officer() {
+async function officer(user) {
   const cases = await api("/api/v1/cases"), detail = el("div", {});
   async function open(id) {
     const d = await api("/api/v1/cases/" + id), notes = el("textarea", { id: "notes", rows: "3" });
     detail.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Case {0}", id.slice(0, 8))), d.documents.length ? docTable(d.documents) : el("p", {}, tr("The owner has since deleted these documents.")), d.conflicts.map(c => conflictCard(c)),
       d.drafts.map(x => el("button", { class: "alt", onclick: act(() => download(x.id)) }, tr("Draft: {0}", nice(x.template_type)))),
       d.case.status === "in_review" ? [field(tr("Decision note"), notes), ["approved", "needs_info", "rejected"].map(s => el("button", { class: s, onclick: act(async () => {
-        await api(`/api/v1/cases/${id}/decide`, { json: { status: s, notes: notes.value } }); await officer(); say(tr("Decision recorded"));
+        await api(`/api/v1/cases/${id}/decide`, { json: { status: s, notes: notes.value } }); await officer(user); say(tr("Decision recorded"));
       }) }, tr({ approved: "Approve", rejected: "Reject", needs_info: "Ask for more information" }[s])))] : el("p", {}, tr("Decision: {0}", nice(d.case.status)))));
   }
   main.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Review queue")), cases.length ? cases.map(c => el("p", { class: "case" }, `${c.id.slice(0, 8)} - ${nice(c.status)} - ${tr("{0} priority", nice(c.priority))} `,
-    c.assigned_officer ? el("button", { class: "alt open", onclick: act(() => open(c.id)) }, tr("View")) : c.status === "open" && el("button", { class: "claim", onclick: act(async () => { await api(`/api/v1/cases/${c.id}/claim`, { method: "POST" }); await officer(); }) }, tr("Claim")))) : el("p", {}, tr("No cases."))),
-    detail, auditPanel(), sealChecker());
+    c.assigned_officer ? el("button", { class: "alt open", onclick: act(() => open(c.id)) }, tr("View")) : c.status === "open" && el("button", { class: "claim", onclick: act(async () => { await api(`/api/v1/cases/${c.id}/claim`, { method: "POST" }); await officer(user); }) }, tr("Claim")))) : el("p", {}, tr("No cases."))),
+    detail, auditPanel(), sheet(twoStepPanel(user.two_step)), sealChecker());
 }
 function auditPanel() {
   const out = el("p", {});
@@ -307,11 +338,11 @@ function auditPanel() {
       out.textContent = r.length ? r.map(w => !w.reachable ? tr("{0}: not reachable", w.witness) : w.mismatches.length ? tr("TAMPERING: {0} disagrees at entry {1}", w.witness, w.mismatches.join(", ")) : tr("{0}: {1} checkpoint(s) match", w.witness, w.checked)).join("; ") : tr("No witness is set up");
     }) }, tr("Compare with witnesses")), out);
 }
-function admin() {
+function admin(user) {
   const email = el("input", { id: "uemail", type: "email" }), role = el("select", { id: "urole" }, ["officer", "citizen", "admin"].map(r => el("option", { value: r }, tr(r))));
   main.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Roles")), field(tr("User email"), email), field(tr("Role"), role),
     el("button", { onclick: act(async () => { await api("/api/v1/admin/role", { json: { email: email.value, role: role.value } }); say(tr("Role updated")); }) }, tr("Save")),
-    el("button", { class: "alt", onclick: act(async () => say(tr("New signing key {0}", (await api("/api/v1/admin/rotate-key", { method: "POST" })).key_id))) }, tr("Rotate signing key"))), auditPanel());
+    el("button", { class: "alt", onclick: act(async () => say(tr("New signing key {0}", (await api("/api/v1/admin/rotate-key", { method: "POST" })).key_id))) }, tr("Rotate signing key"))), auditPanel(), sheet(twoStepPanel(user.two_step)));
 }
 let installPrompt = null;
 function installHelp() {
@@ -335,8 +366,11 @@ const start = act(async () => {
   const back = location.hash.match(/^#digilocker-(ok-(\d+)|failed)$/);
   if (back) { history.replaceState(null, "", "/"); say(back[2] ? tr("{0} document(s) imported from DigiLocker", back[2]) : tr("DigiLocker import did not finish")); }
   if (!token) { tab = "Docs"; chrome(); return login(); }
-  const u = await api("/api/me");
+  restartIdle();
+  let u;
+  try { u = await api("/api/me"); }
+  catch (x) { if (!x.second) throw x; chrome(); return secondStep(x.enabled); }
   chrome(u);
-  await ({ citizen, officer, admin }[u.role])();
+  await ({ citizen, officer, admin }[u.role])(u);
 });
 start();
