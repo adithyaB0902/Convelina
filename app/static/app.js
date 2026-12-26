@@ -1,0 +1,342 @@
+"use strict";
+let token = sessionStorage.getItem("t");
+const main = document.getElementById("main"), msg = document.getElementById("msg");
+// All text is added with textContent, so document content can never run as markup.
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) k.startsWith("on") ? n.addEventListener(k.slice(2), v) : k === "class" ? n.className = v : n.setAttribute(k, v);
+  n.append(...kids.flat(Infinity).filter(x => x !== null && x !== undefined && x !== false));
+  return n;
+}
+function say(t) { msg.textContent = t; clearTimeout(say.h); say.h = setTimeout(() => msg.textContent = "", 6000); }
+async function api(path, opts = {}) {
+  const headers = token ? { Authorization: "Bearer " + token } : {};
+  if (opts.json) { headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(opts.json); opts.method ||= "POST"; }
+  const r = await fetch(path, { ...opts, headers });
+  if (opts.blob && r.ok) return r.blob();
+  const d = await r.json().catch(() => ({ error: "Server error" }));
+  if (r.status === 401 && token) { forget(); }
+  if (!r.ok) throw new Error(d.error);
+  return d;
+}
+const act = fn => async e => {
+  e?.preventDefault();
+  const b = e?.submitter || (e?.currentTarget?.tagName === "BUTTON" ? e.currentTarget : null);
+  if (b) { b.disabled = true; b.setAttribute("aria-busy", "true"); }
+  try { await fn(e); } catch (x) { say(tr(x.message)); }
+  finally { if (b) { b.disabled = false; b.removeAttribute("aria-busy"); } }
+};
+// Text that stays in English (rules, guide, drafts) is marked so screen readers pronounce it correctly.
+const en = (tag, props, ...kids) => el(tag, { lang: "en", ...props }, ...kids);
+function forget() { token = null; sessionStorage.removeItem("t"); start(); }
+async function logout() { try { await api("/api/auth/logout", { method: "POST" }); } catch { /* token already invalid */ } forget(); }
+const NAMES = { full_name: "Name", father_name: "Father's name", dob: "Date of birth", gender: "Gender", aadhaar: "Aadhaar", pan: "PAN", passport: "Passport", marksheet: "Class 10 mark sheet", epfo: "EPFO", voter: "Voter ID", dl: "Driving licence", birth: "Birth certificate", one_and_same: "One and the same person", name_declaration: "Declaration of correct value", epfo_joint: "EPFO joint declaration worksheet" };
+const nice = s => tr(NAMES[s] || String(s).replaceAll("_", " ").toLowerCase().replace(/^./, c => c.toUpperCase()));
+const field = (label, input) => [el("label", { for: input.id }, label), input];
+
+// Letters that differ between two strings are marked (longest common subsequence).
+function marked(a, b) {
+  const x = [...a.toUpperCase()], y = [...b.toUpperCase()];
+  const L = Array.from({ length: x.length + 1 }, () => Array(y.length + 1).fill(0));
+  for (let i = x.length - 1; i >= 0; i--) for (let j = y.length - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const pa = [], pb = [], A = [...a], B = [...b];
+  let i = 0, j = 0;
+  while (i < x.length || j < y.length) {
+    if (i < x.length && j < y.length && x[i] === y[j]) { pa.push(A[i++]); pb.push(B[j++]); }
+    else if (j >= y.length || (i < x.length && L[i + 1][j] >= L[i][j + 1])) pa.push(el("mark", {}, A[i++]));
+    else pb.push(el("mark", {}, B[j++]));
+  }
+  return [pa, pb];
+}
+function slip(labelA, a, labelB, b) {
+  const [pa, pb] = marked(String(a), String(b));
+  return el("div", { class: "slip" }, el("div", {}, el("span", {}, labelA), el("strong", {}, pa)), el("div", {}, el("span", {}, labelB), el("strong", {}, pb)));
+}
+function speak(text) {
+  if (!window.speechSynthesis) return say(tr("Reading aloud is not available in this browser"));
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = /[\u0B80-\u0BFF]/.test(text) ? "ta-IN" : /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-IN";
+  speechSynthesis.speak(u);
+}
+const listenButton = node => el("button", { class: "alt listen", onclick: () => speak(node().innerText) }, t("listen"));
+
+function quickCheck() {
+  const input = (id, type = "text") => el("input", { id, type, autocomplete: "off", maxlength: "120" });
+  const na = input("na"), nb = input("nb"), da = input("da", "date"), db = input("db", "date"), out = el("div", { id: "qout", "aria-live": "polite" });
+  const run = act(async () => {
+    const r = await api("/api/v1/quick-check", { json: { name_a: na.value, name_b: nb.value, dob_a: da.value, dob_b: db.value } });
+    const parts = [];
+    if (r.name) parts.push(slip(t("first"), na.value, t("second"), nb.value), el("p", { class: "verdict " + (r.name.severity || "SAME") }, t(r.name.severity || "SAME")));
+    if (r.dob) parts.push(slip(t("first"), da.value, t("second"), db.value), el("p", { class: "verdict " + (r.dob.severity || "SAME") }, t(r.dob.severity || "SAME")));
+    out.replaceChildren(...parts, listenButton(() => out.querySelector(".verdict")));
+  });
+  return el("section", { class: "sheet" }, el("form", { onsubmit: run },
+    el("div", { class: "pair" }, el("div", {}, field(t("nameA"), na)), el("div", {}, field(t("nameB"), nb)),
+      el("div", {}, field(t("dobA"), da)), el("div", {}, field(t("dobB"), db))),
+    el("button", { id: "quick" }, t("check"))), out);
+}
+
+function login() {
+  const email = el("input", { id: "email", type: "email", required: "", autocomplete: "email" });
+  const name = el("input", { id: "name", autocomplete: "name" });
+  const code = el("input", { id: "code", inputmode: "numeric", maxlength: "6", autocomplete: "one-time-code" });
+  const step2 = el("div", { hidden: "" }, field(t("code"), code), el("button", { id: "verify", type: "button", onclick: act(async () => {
+    token = (await api("/api/auth/verify", { json: { email: email.value, code: code.value, full_name: name.value } })).token;
+    sessionStorage.setItem("t", token); start();
+  }) }, t("doSignin")));
+  const views = { Check: () => [el("div", { class: "hero" }, el("div", {}, el("h1", {}, t("hero")), el("p", { class: "lead" }, t("intro"))),
+        el("figure", { class: "sample" }, el("figcaption", {}, tr("Example")), slip(t("first"), "LAKSHMI R", t("second"), "LAXMI R"),
+          el("p", { class: "muted" }, tr("One letter can hold up an application.")))), quickCheck(),
+      el("p", { class: "muted" }, tr("DigiLocker fetches a document only when its name matches your Aadhaar. This tool shows what differs and how to fix it."))],
+    Guide: guideView, Sign: () => [el("section", { class: "sheet" }, el("h2", {}, t("signin")), el("form", { onsubmit: act(async () => {
+      const r = await api("/api/auth/request", { json: { email: email.value } });
+      step2.hidden = false; if (r.dev_otp) code.value = r.dev_otp; say(tr("Code sent"));
+    }) }, el("div", { class: "pair" }, el("div", {}, field(t("email"), email)), el("div", {}, field(t("yourName"), name))),
+      el("button", { id: "send" }, t("sendCode"))), step2)], Seal: () => [sealChecker()] };
+  const show = async k => {
+    pub = k;
+    main.replaceChildren(el("nav", { class: "tabs", "aria-label": tr("Sections") }, Object.keys(views).map(n => el("button", { id: "pub" + n,
+      ...(n === k ? { "aria-current": "page" } : {}), onclick: act(() => show(n)) }, t("pub" + n)))), ...[await views[k]()].flat());
+  };
+  return show(pub);
+}
+let pub = "Check", guideData = null;
+async function guideView() {
+  guideData ||= await api("/api/v1/guide");
+  const list = el("div", { id: "guidelist" });
+  const search = el("input", { id: "gsearch", type: "search", placeholder: t("search"), "aria-label": t("search") });
+  const part = (title, node) => [el("h3", {}, title), node];
+  const entry = g => {
+    const body = el("div", {},
+      el("p", { class: "muted" }, t(g.sourced ? "sourced" : "general")),
+      part(t("law"), en("p", {}, g.law)), part(t("steps"), en("ol", {}, g.steps.map(x => el("li", {}, x)))),
+      part(t("carry"), en("ul", { class: "ticks" }, g.carry.map(x => el("li", {}, el("label", {}, el("input", { type: "checkbox" }), x))))),
+      el("div", { class: "pair" }, el("div", { class: "verdict SAME" }, el("h3", {}, t("do")), g.do.map(x => en("p", {}, x))),
+        el("div", { class: "verdict HIGH" }, el("h3", {}, t("dont")), g.dont.map(x => en("p", {}, x)))),
+      part(t("links"), en("ul", {}, g.links.map(l => el("li", {}, el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.title), ` (${l.kind})`)))));
+    return el("details", { class: "sheet", id: "g_" + g.id }, en("summary", {}, g.name, el("span", { class: "muted" }, g.group)), body, listenButton(() => body));
+  };
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    const found = guideData.entries.filter(g => !q || new RegExp(g.match, "i").test(q) || (g.name + " " + g.group + " " + g.steps.join(" ")).toLowerCase().includes(q));
+    list.replaceChildren(...(found.length ? found.map(entry) : [el("p", {}, tr("Nothing found. Try a document name."))]));
+  };
+  search.addEventListener("input", draw); draw();
+  return el("div", {}, el("h2", {}, t("pubGuide")), el("p", { class: "muted" }, t("english") + " " + tr("Written {0}.", guideData.checked)), search, list);
+}
+
+function sealChecker() {
+  const box = el("textarea", { id: "qr", rows: "3" }), out = el("p", {});
+  return el("section", { class: "sheet" }, el("h2", {}, tr("Check a seal")), field(tr("Paste the text scanned from a draft's QR code"), box),
+    el("button", { class: "alt", onclick: act(async () => {
+      const r = await api("/api/v1/verify", { json: { qr: box.value } });
+      out.textContent = r.valid ? tr("Valid seal. Draft {0}", r.payload.affidavit_id) : tr("INVALID seal");
+    }) }, tr("Check seal")), out);
+}
+
+function conflictCard(c, actions) {
+  return el("div", { class: "sheet card" },
+    el("h3", {}, nice(c.field) + ": " + nice(c.category)),
+    slip(nice(c.type_a), c.val_a, nice(c.type_b), c.val_b),
+    el("p", { class: "verdict " + c.severity }, t(c.severity)),
+    el("p", {}, tr("Reference: {0}", ""), en("span", {}, c.precedence.basis)), en("p", { class: "muted" }, c.precedence.note),
+    c.scores && el("details", { class: "scores" }, el("summary", {}, tr("Matching scores")),
+      en("p", { class: "muted" }, `Jaro-Winkler ${c.scores.jaro_winkler}, Levenshtein ${c.scores.levenshtein}, Token sort ${c.scores.token_sort}, Combined ${c.scores.composite}`)),
+    actions);
+}
+
+function docTable(docs, onDelete) {
+  const cell = (label, ...kids) => el("td", { "data-label": tr(label) }, ...kids);
+  return el("table", { class: "docs" }, el("tr", {}, ["Document", "Name", "Father", "Born", "Status"].map(h => el("th", {}, tr(h))), el("th", {})),
+    docs.map(d => el("tr", {}, cell("Document", el("strong", {}, nice(d.type))), cell("Name", d.fields.full_name || "-"), cell("Father", d.fields.father_name || "-"),
+      cell("Born", d.fields.dob || String(d.fields.yob || "-")),
+      cell("Status", d.needs_review ? tr("Needs manual review (unclear scan)") : d.is_verified ? tr("Officer verified") : tr("Read ({0}%)", d.ocr_confidence),
+        d.fields.warnings.map(w => el("div", { class: "muted" }, tr(w)))),
+      el("td", {}, onDelete && el("button", { class: "alt", onclick: act(() => onDelete(d)) }, tr("Delete"))))));
+}
+
+function draftForm(c) {
+  const box = el("div", {});
+  const open = () => {
+    const tpl = el("select", { id: "tpl" + c.id }, el("option", { value: "one_and_same" }, tr("One and the same person")), el("option", { value: "name_declaration" }, tr("Declaration of correct value")), el("option", { value: "epfo_joint" }, tr("EPFO joint declaration worksheet")));
+    const right = el("select", { id: "right" + c.id }, el("option", { value: "" }, tr("Choose...")), [c.val_a, c.val_b].map(v => el("option", { value: v }, v)));
+    const inputs = Object.fromEntries(["declarant_name", "parent_name", "address", "place"].map(k => [k, el("input", { id: k + c.id, name: k })]));
+    box.replaceChildren(...field(tr("Draft type"), tpl), ...field(tr("Which value is correct?"), right),
+      ...Object.entries(inputs).flatMap(([k, i]) => field(nice(k), i)), el("p", { class: "muted" }, tr("The draft itself is in English.")),
+      el("button", { class: "create", onclick: act(async () => {
+        const answers = Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])); answers.correct_value = right.value;
+        const d = await api("/api/v1/drafts", { json: { conflict_id: c.id, template: tpl.value, answers } });
+        box.replaceChildren(el("p", {}, tr("Draft created and sealed.")), el("button", { onclick: act(() => download(d.id)) }, tr("Download PDF")));
+      }) }, tr("Create draft")));
+  };
+  box.append(el("button", { class: "alt prepare", onclick: open }, tr("Prepare correction draft")));
+  return box;
+}
+async function download(id) {
+  const url = URL.createObjectURL(await api(`/api/v1/drafts/${id}/pdf`, { blob: true }));
+  el("a", { href: url, download: "convelina-draft.pdf" }).click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+let tab = "Docs";
+const sheet = (...kids) => el("section", { class: "sheet" }, ...kids);
+async function citizen() {
+  const [docs, conflicts, cases] = await Promise.all(["documents", "conflicts", "cases"].map(p => api("/api/v1/" + p)));
+  const views = { Docs: () => docsView(docs), Diff: () => diffView(conflicts), Plan: () => planView(docs),
+    Guide: guideView, Ask: askView, Review: () => reviewView(cases), Data: dataView };
+  const body = await views[tab]();
+  const go = k => act(async () => { tab = k; await citizen(); });
+  const steps = [["Docs", "Add documents", docs.length >= 2], ["Diff", "Compare", conflicts.length > 0], ["Plan", "Fix", cases.length > 0]];
+  main.replaceChildren(el("ol", { class: "steps", "aria-label": tr("Your progress") }, steps.map(([k, label, done], i) =>
+      el("li", { class: done ? "done" : "" }, el("button", { class: "step", onclick: go(k) }, el("span", { class: "n" }, done ? "✓" : String(i + 1)), tr(label))))),
+    el("nav", { class: "tabs", "aria-label": tr("Sections") }, Object.keys(views).map(k => el("button", { id: "tab" + k,
+    ...(k === tab ? { "aria-current": "page" } : {}), onclick: act(async () => { tab = k; await citizen(); }) }, t("tab" + k)))), body);
+}
+function docsView(docs) {
+  const type = el("select", { id: "type" }, el("option", { value: "" }, t("auto")), ["aadhaar", "pan", "passport", "marksheet", "epfo", "voter", "dl", "birth"].map(v => el("option", { value: v }, nice(v))));
+  const file = el("input", { id: "file", type: "file", accept: ".pdf,.png,.jpg,.jpeg,.xml" });
+  const locker = el("div", {}, el("p", { class: "muted" }, t("dlFile")));
+  api("/api/v1/digilocker/status").then(s => { if (s.enabled) locker.append(el("button", { class: "alt", id: "dlgo", onclick: act(async () => {
+    location.assign((await api("/api/v1/digilocker/start", { method: "POST" })).url); }) }, t("dlImport"))); }).catch(() => {});
+  const chosen = el("span", { class: "chosen", "aria-live": "polite" }, tr("No file chosen"));
+  const showName = () => { chosen.textContent = file.files[0]?.name || tr("No file chosen"); };
+  file.className = "vh"; file.addEventListener("change", showName);
+  const drop = el("div", { class: "drop" }, el("p", {}, tr("Drop a file here, or choose one")), field(t("scan"), file),
+    el("label", { for: "file", class: "pick" }, tr("Choose file")), chosen);
+  drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+  drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer.files.length) { file.files = e.dataTransfer.files; showName(); } });
+  return sheet(el("h2", {}, t("tabDocs")), el("p", {}, t("notKept")),
+    el("div", { class: "pair" }, el("div", {}, field(t("docType"), type)), drop),
+    el("button", { id: "upload", onclick: act(async () => {
+      if (!file.files[0]) return say(tr("Choose a file"));
+      const f = new FormData(); f.append("file", file.files[0]); f.append("doc_type", type.value); say(tr("Reading..."));
+      await api("/api/v1/documents", { method: "POST", body: f }); await citizen(); say(t("notKept"));
+    }) }, t("upload")),
+    locker, docs.length ? docTable(docs, async d => { await api("/api/v1/documents/" + d.id, { method: "DELETE" }); await citizen();  }) : el("p", { class: "empty" }, tr("No documents yet. Add at least two to compare them.")));
+}
+function diffView(conflicts) {
+  return el("div", {}, sheet(el("h2", {}, t("tabDiff")), el("button", { id: "compare", onclick: act(async () => {
+    const r = await api("/api/v1/compare", { method: "POST" }); await citizen(); say(tr("{0} mismatch(es) found", r.conflicts.length));
+  }) }, t("compare")), conflicts.length ? null : el("p", { class: "empty" }, tr("No mismatches shown yet. Add two documents, then compare."))), conflicts.map(c => conflictCard(c, draftForm(c))));
+}
+function planView(docs) {
+  const usable = docs.filter(d => !d.needs_review), out = el("div", { id: "planout" });
+  const pick = Object.fromEntries(["full_name", "father_name", "dob"].map(k => {
+    const values = [...new Set(usable.map(d => d.fields[k]).filter(Boolean))];
+    const sel = el("select", { id: "want_" + k }, values.map(v => el("option", { value: v }, v)));
+    const ref = usable.find(d => d.type === "marksheet")?.fields[k]; if (ref) sel.value = ref;
+    return [k, sel];
+  }));
+  return sheet(el("h2", {}, t("tabPlan")), el("p", {}, t("planHelp")),
+    el("div", { class: "pair" }, Object.entries(pick).map(([k, s]) => el("div", {}, field(t(k), s)))),
+    el("button", { id: "makeplan", onclick: act(async () => {
+      const r = await api("/api/v1/plan", { json: Object.fromEntries(Object.entries(pick).map(([k, s]) => [k, s.value])) });
+      if (!r.steps.length) return out.replaceChildren(el("p", { class: "verdict SAME" }, t("nothing")));
+      const list = el("ol", { class: "plan" }, r.steps.map(step => el("li", {}, el("h3", {}, nice(step.document)),
+        step.changes.map(c => slip(tr("{0} now", t(c.field)), c.from, tr("Should be"), c.to)),
+        el("h3", {}, t("steps")), en("ol", {}, step.todo.map(x => el("li", {}, x))), el("p", {}, t("carry") + ": ", en("span", {}, step.carry.join("; "))),
+        el("h3", {}, t("fill")), el("table", { class: "fill" }, Object.entries(step.values).map(([k, v]) => el("tr", {}, el("th", {}, t(k)), el("td", {}, v),
+          el("td", {}, el("button", { class: "alt", onclick: act(async () => { await navigator.clipboard.writeText(v); say(t("copy") + ": " + v); }) }, t("copy")))))),
+        el("p", {}, el("a", { href: step.portal.url, target: "_blank", rel: "noopener" }, step.portal.title)), el("p", { class: "muted" }, t("fillNote")),
+        step.rules.map(x => [en("p", {}, x.text), en("p", { class: "muted" }, x.source ? el("a", { href: x.source, target: "_blank", rel: "noopener" }, x.title) : x.title, ` (${x.source_type})`)]))));
+      out.replaceChildren(list, el("button", { onclick: () => window.print() }, t("print")), listenButton(() => list));
+    }) }, t("makePlan")), out);
+}
+function askView() {
+  const q = el("input", { id: "q", maxlength: "500", placeholder: tr("How do I expand initials in my Aadhaar name?") }), answer = el("div", {});
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const vlang = el("select", { id: "vlang", "aria-label": tr("Speech language") }, [["en-IN", "English"], ["ta-IN", "தமிழ்"], ["hi-IN", "हिन्दी"], ["te-IN", "తెలుగు"], ["kn-IN", "ಕನ್ನಡ"], ["bn-IN", "বাংলা"]].map(([v, n]) => el("option", { value: v }, n)));
+  vlang.value = ["en-IN", "ta-IN", "hi-IN"][LANG];
+  const voice = Speech ? el("div", {}, vlang, el("button", { class: "alt", id: "mic", type: "button", onclick: () => {
+    const rec = new Speech(); rec.lang = vlang.value;
+    rec.onresult = e => { q.value = e.results[0][0].transcript; document.getElementById("ask").click(); };
+    rec.onerror = () => say(tr("Could not hear you. Allow the microphone, or type instead"));
+    rec.start();
+  } }, t("speak")), el("p", { class: "muted" }, t("micNote"))) : null;
+  return sheet(el("h2", {}, t("tabAsk")), voice, el("form", { onsubmit: act(async () => {
+    const r = await api("/api/v1/assistant", { json: { question: q.value } });
+    const text = en("p", {}, r.guidance);
+    answer.replaceChildren(text, ...r.citations.map(c => el("p", { class: "muted" }, tr("Source:") + " ", en("span", {}, c.source ? el("a", { href: c.source, target: "_blank", rel: "noopener" }, c.title) : c.title, ` (${c.source_type}) `), tr("checked {0}", c.checked))), listenButton(() => text));
+  }) }, field(t("question"), q), el("button", { id: "ask" }, t("ask"))), answer);
+}
+function reviewView(cases) {
+  return sheet(el("h2", {}, t("tabReview")), cases.map(c => el("p", {}, `${nice(c.status)}: ${c.resolution_notes || tr("Awaiting decision")}`)),
+    el("button", { id: "submit", onclick: act(async () => { await api("/api/v1/cases", { method: "POST" }); await citizen(); say(tr("Submitted")); }) }, t("submit")));
+}
+async function dataView() {
+  const [rows, me] = await Promise.all([api("/api/v1/me/activity"), api("/api/me")]);
+  const confirm = el("input", { id: "confirm", type: "email", autocomplete: "off" });
+  return el("div", {}, sheet(el("h2", {}, t("activity")), el("table", {}, rows.map(r => el("tr", {},
+      el("td", {}, new Date(r.at).toLocaleString()), el("td", {}, nice(r.action)), el("td", {}, r.by_you ? tr("You") : tr("Officer"))))),
+      el("button", { class: "alt", id: "export", onclick: act(async () => {
+        const url = URL.createObjectURL(await api("/api/v1/me/export", { blob: true }));
+        el("a", { href: url, download: "convelina-my-data.json" }).click(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }) }, t("download"))),
+    sheet(el("h2", {}, t("erase")), el("p", {}, t("eraseHelp")), field(`${t("email")}: ${me.email}`, confirm),
+      el("button", { class: "danger", id: "erase", onclick: act(async () => {
+        await api("/api/v1/me/erase", { json: { confirm: confirm.value } }); forget(); say(tr("Deleted"));
+      }) }, t("erase"))));
+}
+
+async function officer() {
+  const cases = await api("/api/v1/cases"), detail = el("div", {});
+  async function open(id) {
+    const d = await api("/api/v1/cases/" + id), notes = el("textarea", { id: "notes", rows: "3" });
+    detail.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Case {0}", id.slice(0, 8))), d.documents.length ? docTable(d.documents) : el("p", {}, tr("The owner has since deleted these documents.")), d.conflicts.map(c => conflictCard(c)),
+      d.drafts.map(x => el("button", { class: "alt", onclick: act(() => download(x.id)) }, tr("Draft: {0}", nice(x.template_type)))),
+      d.case.status === "in_review" ? [field(tr("Decision note"), notes), ["approved", "needs_info", "rejected"].map(s => el("button", { class: s, onclick: act(async () => {
+        await api(`/api/v1/cases/${id}/decide`, { json: { status: s, notes: notes.value } }); await officer(); say(tr("Decision recorded"));
+      }) }, tr({ approved: "Approve", rejected: "Reject", needs_info: "Ask for more information" }[s])))] : el("p", {}, tr("Decision: {0}", nice(d.case.status)))));
+  }
+  main.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Review queue")), cases.length ? cases.map(c => el("p", { class: "case" }, `${c.id.slice(0, 8)} - ${nice(c.status)} - ${tr("{0} priority", nice(c.priority))} `,
+    c.assigned_officer ? el("button", { class: "alt open", onclick: act(() => open(c.id)) }, tr("View")) : c.status === "open" && el("button", { class: "claim", onclick: act(async () => { await api(`/api/v1/cases/${c.id}/claim`, { method: "POST" }); await officer(); }) }, tr("Claim")))) : el("p", {}, tr("No cases."))),
+    detail, auditPanel(), sealChecker());
+}
+function auditPanel() {
+  const out = el("p", {});
+  return el("section", { class: "sheet" }, el("h2", {}, tr("Audit ledger")), el("button", { class: "alt", id: "audit", onclick: act(async () => {
+    const r = await api("/api/v1/audit/verify");
+    out.textContent = r.broken_at ? tr("TAMPERING detected at entry {0}", r.broken_at) : tr("Chain intact: {0} entries. Head {1}", r.entries, r.head);
+  }) }, tr("Verify chain")),
+    el("button", { class: "alt", id: "cp", onclick: act(async () => {
+      const r = await api("/api/v1/audit/checkpoint", { method: "POST" });
+      out.textContent = r.length ? r.map(w => tr(w.stored ? "{0}: checkpoint stored" : "{0}: not reachable", w.witness)).join("; ") : tr("No witness is set up");
+    }) }, tr("Send checkpoint")),
+    el("button", { class: "alt", id: "cw", onclick: act(async () => {
+      const r = await api("/api/v1/audit/witnesses");
+      out.textContent = r.length ? r.map(w => !w.reachable ? tr("{0}: not reachable", w.witness) : w.mismatches.length ? tr("TAMPERING: {0} disagrees at entry {1}", w.witness, w.mismatches.join(", ")) : tr("{0}: {1} checkpoint(s) match", w.witness, w.checked)).join("; ") : tr("No witness is set up");
+    }) }, tr("Compare with witnesses")), out);
+}
+function admin() {
+  const email = el("input", { id: "uemail", type: "email" }), role = el("select", { id: "urole" }, ["officer", "citizen", "admin"].map(r => el("option", { value: r }, tr(r))));
+  main.replaceChildren(el("section", { class: "sheet" }, el("h2", {}, tr("Roles")), field(tr("User email"), email), field(tr("Role"), role),
+    el("button", { onclick: act(async () => { await api("/api/v1/admin/role", { json: { email: email.value, role: role.value } }); say(tr("Role updated")); }) }, tr("Save")),
+    el("button", { class: "alt", onclick: act(async () => say(tr("New signing key {0}", (await api("/api/v1/admin/rotate-key", { method: "POST" })).key_id))) }, tr("Rotate signing key"))), auditPanel());
+}
+let installPrompt = null;
+function installHelp() {
+  if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return "";
+  if (installPrompt) return el("p", {}, el("button", { id: "install", class: "alt", onclick: () => { installPrompt.prompt(); installPrompt = null; document.getElementById("install").remove(); } }, tr("Install app on this device")));
+  return el("p", { class: "muted" }, tr("To install on a phone, open the browser menu and choose Add to Home screen."));
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; document.getElementById("foot").lastElementChild?.replaceWith(installHelp()); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => { /* needs HTTPS or localhost */ });
+function chrome(user) {
+  document.documentElement.lang = ["en", "ta", "hi"][LANG];
+  const lang = el("select", { id: "lang", "aria-label": tr("Language") }, ["English", "தமிழ்", "हिन्दी"].map((n, i) => el("option", { value: String(i) }, n)));
+  lang.value = String(LANG);
+  lang.addEventListener("change", () => { LANG = UILANG = Number(lang.value); try { localStorage.setItem("lang", lang.value); } catch { /* storage blocked */ } start(); });
+  document.getElementById("tools").replaceChildren(lang,
+    el("button", { id: "big", onclick: () => document.documentElement.classList.toggle("big") }, t("large")),
+    ...(user ? [el("span", { class: "who" }, user.email), el("button", { id: "out", onclick: logout }, t("signout"))] : []));
+  document.getElementById("foot").replaceChildren(el("p", { class: "muted" }, t("foot")), el("p", {}, el("a", { href: "/static/verify.html" }, t("field"))), installHelp());
+}
+const start = act(async () => {
+  const back = location.hash.match(/^#digilocker-(ok-(\d+)|failed)$/);
+  if (back) { history.replaceState(null, "", "/"); say(back[2] ? tr("{0} document(s) imported from DigiLocker", back[2]) : tr("DigiLocker import did not finish")); }
+  if (!token) { tab = "Docs"; chrome(); return login(); }
+  const u = await api("/api/me");
+  chrome(u);
+  await ({ citizen, officer, admin }[u.role])();
+});
+start();

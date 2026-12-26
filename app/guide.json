@@ -1,0 +1,600 @@
+{
+ "checked": "2026-12-25",
+ "entries": [
+  {
+   "id": "aadhaar",
+   "name": "Aadhaar",
+   "group": "Identity",
+   "match": "aadhaa?r|uidai",
+   "law": "Aadhaar Act, 2016; UIDAI update procedures.",
+   "steps": [
+    "Decide the correct spelling and date using your oldest reliable record.",
+    "Visit an Aadhaar Seva Kendra or update centre with originals.",
+    "Keep the request number and check the status online."
+   ],
+   "carry": [
+    "Aadhaar",
+    "Proof of identity showing the correct name",
+    "Birth certificate or other accepted proof for a date of birth change"
+   ],
+   "do": [
+    "Check how many times a name or date of birth may still be changed before you apply.",
+    "Read the acknowledgement slip before leaving the counter."
+   ],
+   "dont": [
+    "Do not share the OTP with an agent.",
+    "Do not send your full Aadhaar number or photo over chat."
+   ],
+   "links": [
+    {
+     "title": "UIDAI",
+     "url": "https://uidai.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "pan",
+   "name": "PAN card",
+   "group": "Identity",
+   "match": "\\bpan\\b",
+   "law": "Income-tax law.",
+   "steps": [
+    "Fill the PAN correction form (CR-01 for individuals from 1 April 2026).",
+    "Attach proof of the correct detail.",
+    "Track the acknowledgement number."
+   ],
+   "carry": [
+    "PAN card or number",
+    "Proof of identity",
+    "Proof of date of birth"
+   ],
+   "do": [
+    "Keep PAN and Aadhaar details the same."
+   ],
+   "dont": [
+    "Do not apply for a second PAN to fix a mistake. Holding two is not allowed."
+   ],
+   "links": [
+    {
+     "title": "Income Tax e-filing",
+     "url": "https://www.incometax.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "passport",
+   "name": "Passport",
+   "group": "Identity",
+   "match": "passport",
+   "law": "Passports Act, 1967 and Passport Rules.",
+   "steps": [
+    "Apply for re-issue with changed particulars on Passport Seva.",
+    "Attach the proofs asked for your case.",
+    "Attend the appointment with originals."
+   ],
+   "carry": [
+    "Old passport",
+    "Proof of the changed name or date of birth",
+    "Gazette notification if the name changed substantially"
+   ],
+   "do": [
+    "Correct your supporting documents first."
+   ],
+   "dont": [
+    "Do not hide an earlier passport.",
+    "Do not book travel that depends on the re-issue date."
+   ],
+   "links": [
+    {
+     "title": "Passport Seva",
+     "url": "https://www.passportindia.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "voter",
+   "name": "Voter ID (EPIC)",
+   "group": "Identity",
+   "match": "voter|\\bepic\\b|election card",
+   "law": "Representation of the People Act, 1950. Section 24 allows appeals against certain orders.",
+   "steps": [
+    "Open the voters' services portal and choose Form 8.",
+    "Enter your EPIC number, tick the detail to correct and attach proof.",
+    "Or give a paper Form 8 to the Electoral Registration Officer.",
+    "Track the application until the new card is issued."
+   ],
+   "carry": [
+    "Voter ID (EPIC) number",
+    "Proof of the correct detail, such as a birth certificate, Aadhaar or PAN"
+   ],
+   "do": [
+    "Keep the acknowledgement number."
+   ],
+   "dont": [
+    "Do not register a second time in another place.",
+    "Do not give a false declaration."
+   ],
+   "links": [
+    {
+     "title": "Voters' services portal",
+     "url": "https://voters.eci.gov.in",
+     "kind": "official portal"
+    },
+    {
+     "title": "Election Commission: Form 8 guidelines",
+     "url": "https://voterportal.eci.gov.in/guidelines/Form-8_en.pdf",
+     "kind": "official guidelines"
+    },
+    {
+     "title": "Nyaaya: changing voter ID details",
+     "url": "https://nyaaya.org/legal-explainer/how-do-you-change-details-in-a-voter-id-card/",
+     "kind": "legal explainer"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "dl",
+   "name": "Driving licence",
+   "group": "Identity",
+   "match": "driving|licen[cs]e|\\bdl\\b",
+   "law": "Motor Vehicles Act, 1988 and Central Motor Vehicles Rules.",
+   "steps": [
+    "Open the Sarathi service on Parivahan and pick your state.",
+    "Choose change of name, address or other detail shown for your state.",
+    "Upload proof and book an RTO visit if asked."
+   ],
+   "carry": [
+    "Driving licence",
+    "Proof of the correct name (for a name change, usually a gazette or marriage certificate)",
+    "Address proof"
+   ],
+   "do": [
+    "Check the list your own RTO asks for; it differs between states."
+   ],
+   "dont": [
+    "Do not drive on an expired licence while waiting.",
+    "Do not pay unofficial agents for online forms."
+   ],
+   "links": [
+    {
+     "title": "Parivahan",
+     "url": "https://parivahan.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "ration",
+   "name": "Ration card (Tamil Nadu)",
+   "group": "Household",
+   "match": "ration|family card|smart card|tnpds",
+   "law": "National Food Security Act, 2013 and state public distribution rules.",
+   "steps": [
+    "Sign in to TNPDS with the mobile number registered on the card.",
+    "Choose the change request for the family member or card detail.",
+    "Upload proof, or visit the Taluk Supply Office."
+   ],
+   "carry": [
+    "Family card number",
+    "Aadhaar of the member",
+    "Proof of the change (birth, marriage or death certificate)"
+   ],
+   "do": [
+    "Update the registered mobile number first if it is old."
+   ],
+   "dont": [
+    "Do not keep one person on two family cards."
+   ],
+   "links": [
+    {
+     "title": "TNPDS",
+     "url": "https://www.tnpds.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "birth",
+   "name": "Birth certificate",
+   "group": "Civil records",
+   "match": "birth certificate|birth record|registrar of birth",
+   "law": "Registration of Births and Deaths Act, 1969: section 14 (adding a child's name), section 15 (correcting an entry), section 17 (certificates). From the 2023 amendment, the certificate proves date and place of birth for people born after it started.",
+   "steps": [
+    "Find the Registrar who registered the birth (corporation, municipality or village).",
+    "Apply in writing to add the name or correct the entry, with proof.",
+    "The Registrar notes the correction in the margin and issues a fresh certificate."
+   ],
+   "carry": [
+    "Birth certificate or registration details",
+    "Parents' identity proof",
+    "Hospital record or school record that supports the correction"
+   ],
+   "do": [
+    "Add the child's name as early as possible; time limits apply."
+   ],
+   "dont": [
+    "Do not register the same birth twice."
+   ],
+   "links": [
+    {
+     "title": "Registration of Births and Deaths Act (India Code)",
+     "url": "https://www.indiacode.nic.in/bitstream/123456789/1682/1/A1969-18.pdf",
+     "kind": "official Act"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "marksheet",
+   "name": "School certificates",
+   "group": "Education",
+   "match": "marksheet|mark sheet|10th|12th|school certificate|\\btc\\b|transfer certificate|cbse",
+   "law": "Rules of the school board that issued the certificate.",
+   "steps": [
+    "Ask your school which board form and proof it needs.",
+    "Apply through the school or board; some name changes need a court order or gazette first."
+   ],
+   "carry": [
+    "Original certificate",
+    "Birth certificate",
+    "School admission record",
+    "Gazette notification or court order if the board asks"
+   ],
+   "do": [
+    "Start early; board corrections have time limits."
+   ],
+   "dont": [
+    "Do not alter or overwrite a certificate."
+   ],
+   "links": [
+    {
+     "title": "CBSE",
+     "url": "https://www.cbse.gov.in",
+     "kind": "official portal"
+    },
+    {
+     "title": "TN Directorate of Government Examinations",
+     "url": "https://dge.tn.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "marriage",
+   "name": "Marriage certificate (Tamil Nadu)",
+   "group": "Civil records",
+   "match": "marriage|married",
+   "law": "Tamil Nadu Registration of Marriages Act, 2009 (other Acts such as the Hindu Marriage Act or Special Marriage Act may also apply).",
+   "steps": [
+    "Take the certificate to the Sub-Registrar office that registered the marriage.",
+    "Apply for correction with proof for both spouses.",
+    "To change your name after marriage elsewhere, carry this certificate to each authority."
+   ],
+   "carry": [
+    "Marriage certificate",
+    "Identity proof of both spouses",
+    "Proof of the correct detail"
+   ],
+   "do": [
+    "Decide whether you will change your name before updating anything.",
+    "Change Aadhaar and PAN first, then banks and others."
+   ],
+   "dont": [
+    "Do not assume your name changes automatically after marriage."
+   ],
+   "links": [
+    {
+     "title": "TN Registration Department",
+     "url": "https://tnreginet.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "community",
+   "name": "Community, nativity and income certificates",
+   "group": "Revenue certificates",
+   "match": "community|nativity|income certificate|caste certificate",
+   "law": "Issued by the Revenue Department under government orders.",
+   "steps": [
+    "Apply at an e-Sevai centre or through TNeGA e-Sevai.",
+    "Upload a photo, address proof, self-declaration and the service's own documents.",
+    "Check status online and verify the certificate's genuineness."
+   ],
+   "carry": [
+    "Photo",
+    "Address proof",
+    "Self-declaration",
+    "For community: certificate of father, mother or sibling",
+    "For nativity: birth certificate"
+   ],
+   "do": [
+    "Spell names exactly as on your main identity document."
+   ],
+   "dont": [
+    "Never submit a certificate that is not yours. A false certificate has serious legal consequences."
+   ],
+   "links": [
+    {
+     "title": "Chennai district: certificate services",
+     "url": "https://chennai.nic.in/?p=23134",
+     "kind": "official page"
+    },
+    {
+     "title": "TN e-Sevai",
+     "url": "https://tnesevai.tn.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "heir",
+   "name": "Legal heir certificate",
+   "group": "Revenue certificates",
+   "match": "legal heir|heirship|varisu|succession",
+   "law": "Issued by the Revenue Department. It is not a will or a court succession certificate.",
+   "steps": [
+    "Apply at an e-Sevai centre after the death certificate is issued.",
+    "List every legal heir.",
+    "The revenue officials inquire before issuing it."
+   ],
+   "carry": [
+    "Death certificate",
+    "Identity and address proof of heirs",
+    "Proof of relationship",
+    "Self-declaration"
+   ],
+   "do": [
+    "Make sure names match across death certificate and heirs' documents."
+   ],
+   "dont": [
+    "Do not leave out an heir."
+   ],
+   "links": [
+    {
+     "title": "National services portal: legal heirship, Tamil Nadu",
+     "url": "https://services.india.gov.in/service/detail/apply-for-legal-heirship-certificate-in-tamil-nadu",
+     "kind": "official page"
+    },
+    {
+     "title": "TN e-Sevai",
+     "url": "https://tnesevai.tn.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "bank",
+   "name": "Bank account (KYC)",
+   "group": "Money and work",
+   "match": "bank|\\bkyc\\b",
+   "law": "Prevention of Money-laundering (Maintenance of Records) Rules, 2005 and RBI KYC Directions.",
+   "steps": [
+    "Ask your branch for the KYC update form.",
+    "Submit an officially valid document. After a name change, give the marriage certificate or gazette notification with it.",
+    "Ask for written confirmation of the change."
+   ],
+   "carry": [
+    "Officially valid document (passport, driving licence, Aadhaar, voter ID and similar)",
+    "PAN",
+    "Marriage certificate or gazette notification for a changed name"
+   ],
+   "do": [
+    "Update banks after Aadhaar and PAN."
+   ],
+   "dont": [
+    "Do not click KYC links sent by SMS.",
+    "Do not share OTP, PIN or CVV with anyone."
+   ],
+   "links": [
+    {
+     "title": "RBI notification on change of name in officially valid documents",
+     "url": "https://website.rbi.org.in/web/rbi/-/notifications/amendment-to-prevention-of-money-laundering-maintenance-of-records-rules-2005-submitting-officially-valid-documents-change-in-name-on-account-of-marriage-or-otherwise-10090",
+     "kind": "official notification"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "epfo",
+   "name": "EPFO / UAN",
+   "group": "Money and work",
+   "match": "epf|epfo|\\buan\\b|provident",
+   "law": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952.",
+   "steps": [
+    "Make sure Aadhaar is correct first.",
+    "Use the member portal's joint declaration or self-correction.",
+    "Follow up with your employer if their approval is needed."
+   ],
+   "carry": [
+    "UAN",
+    "Aadhaar",
+    "Proof of the correct detail"
+   ],
+   "do": [
+    "Fix this before you claim your money."
+   ],
+   "dont": [
+    "Do not give your UAN password to agents."
+   ],
+   "links": [
+    {
+     "title": "EPFO",
+     "url": "https://www.epfindia.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "patta",
+   "name": "Patta and land records (Tamil Nadu)",
+   "group": "Property",
+   "match": "patta|chitta|land record",
+   "law": "Revenue Department land records procedure. A patta records revenue ownership; it is not the title deed.",
+   "steps": [
+    "Compare the patta with your registered deed.",
+    "Apply for correction through the VAO or Taluk office, or an e-Sevai centre.",
+    "Keep the acknowledgement and follow up."
+   ],
+   "carry": [
+    "Patta / chitta extract",
+    "Registered sale deed",
+    "Identity proof",
+    "Encumbrance certificate"
+   ],
+   "do": [
+    "Check the survey number as well as the name."
+   ],
+   "dont": [
+    "Do not rely on a patta alone when buying property."
+   ],
+   "links": [
+    {
+     "title": "TN e-Services land records",
+     "url": "https://eservices.tn.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "deed",
+   "name": "Mistake in a sale deed",
+   "group": "Property",
+   "match": "sale deed|rectification|property document",
+   "law": "Registration Act, 1908. If parties do not agree, section 26 of the Specific Relief Act, 1963 allows a court to rectify an instrument.",
+   "steps": [
+    "Note the exact mistake.",
+    "If all parties agree, sign and register a rectification deed.",
+    "If they do not, take legal advice about a court case."
+   ],
+   "carry": [
+    "Original registered deed",
+    "Identity proof of parties",
+    "Records showing the correct detail"
+   ],
+   "do": [
+    "Have a lawyer or licensed document writer check the draft."
+   ],
+   "dont": [
+    "Do not correct a registered deed by hand.",
+    "Do not use a rectification deed to change the price or the property being sold."
+   ],
+   "links": [
+    {
+     "title": "TN Registration Department",
+     "url": "https://tnreginet.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "gazette",
+   "name": "Change of name (Gazette)",
+   "group": "Legal",
+   "match": "gazette|change my name|name change",
+   "law": "Publication in the State or Central Gazette. In Tamil Nadu through the Stationery and Printing Department.",
+   "steps": [
+    "Prepare the application and supporting proof.",
+    "Submit it to the Gazette office or online.",
+    "After publication, use the notification to update each document."
+   ],
+   "carry": [
+    "Proof of the old name",
+    "Proof of identity and address",
+    "Self-attested copies"
+   ],
+   "do": [
+    "Buy extra copies of the published Gazette."
+   ],
+   "dont": [
+    "Do not treat a newspaper advertisement alone as proof."
+   ],
+   "links": [
+    {
+     "title": "TN Stationery and Printing Department",
+     "url": "https://www.stationeryprinting.tn.gov.in",
+     "kind": "official portal"
+    }
+   ],
+   "sourced": true
+  },
+  {
+   "id": "affidavit",
+   "name": "Affidavits",
+   "group": "Legal",
+   "match": "affidavit|notary|self.declaration",
+   "law": "A sworn statement. Giving a false one is an offence under the Bharatiya Nyaya Sanhita, 2023. Electronic records as evidence: Bharatiya Sakshya Adhiniyam, 2023, section 63.",
+   "steps": [
+    "Write only facts you know are true.",
+    "Buy stamp paper of the value your state requires.",
+    "Sign in front of a notary or authorised officer."
+   ],
+   "carry": [
+    "Identity proof",
+    "Documents showing both spellings",
+    "Photograph if asked"
+   ],
+   "do": [
+    "Read every line before signing."
+   ],
+   "dont": [
+    "Do not sign a blank paper.",
+    "An affidavit alone does not change a government record."
+   ],
+   "links": [
+    {
+     "title": "India Code",
+     "url": "https://www.indiacode.nic.in",
+     "kind": "official Acts"
+    }
+   ],
+   "sourced": false
+  },
+  {
+   "id": "digilocker",
+   "name": "DigiLocker mismatch",
+   "group": "Identity",
+   "match": "digilocker|digi locker",
+   "law": "Information Technology Act, 2000 and the DigiLocker rules.",
+   "steps": [
+    "DigiLocker fetches a document only when its name matches your Aadhaar.",
+    "Find which record is wrong.",
+    "Correct that record with its issuer, or correct Aadhaar, then fetch again."
+   ],
+   "carry": [
+    "Aadhaar",
+    "The document that failed to fetch"
+   ],
+   "do": [
+    "Compare spellings here before contacting the issuer."
+   ],
+   "dont": [
+    "Do not change a correct record only to match a wrong one."
+   ],
+   "links": [
+    {
+     "title": "DigiLocker question booklet",
+     "url": "https://www.digilocker.gov.in/assets/DIGILOCKER%20ASK%20EXPERT.pdf",
+     "kind": "official FAQ"
+    }
+   ],
+   "sourced": true
+  }
+ ]
+}

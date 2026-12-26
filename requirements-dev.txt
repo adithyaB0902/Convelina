@@ -1,0 +1,6 @@
+-r requirements.txt
+opencv-python-headless==5.0.0.93
+pdf2image==1.17.0
+playwright==1.63.0
+pytest==9.1.1
+requests==2.34.2

@@ -1,0 +1,21 @@
+{
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 60s
+			idle 2m
+		}
+	}
+}
+
+# Caddy gets and renews the certificate itself and redirects HTTP to HTTPS.
+{$DOMAIN} {
+	tls {
+		protocols tls1.3
+	}
+	request_body {
+		max_size 11MB
+	}
+	header -Server
+	reverse_proxy app:8000
+}

@@ -1,0 +1,10 @@
+cryptography==50.0.1
+numpy==2.5.3
+pillow==13.0.0.post1
+PyJWT==2.15.0
+python-multipart==0.0.32
+reportlab==5.0.1
+scikit-learn==1.9.1
+starlette==1.7.0
+uvicorn==0.54.0
+joblib==1.6.0

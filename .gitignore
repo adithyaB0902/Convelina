@@ -1,0 +1,9 @@
+keys/
+samples/
+__pycache__/
+.pytest_cache/
+*.pem
+.env
+deploy/secrets/
+deploy/prod.env
+backups/

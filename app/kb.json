@@ -1,0 +1,281 @@
+[
+ {
+  "id": "uidai-minor",
+  "title": "Aadhaar minor name correction (initials, spelling, order of names)",
+  "text": "Under UIDAI's procedure effective 18 September 2026, expanding initials or abbreviations, adding or removing a middle or last name, changing the order of names and correcting phonetically similar spelling mistakes are treated as minor name changes. A valid proof of identity may be needed. Apply at an Aadhaar Seva Kendra or enrolment/update centre.",
+  "questions": [
+   "how do I expand initials in my aadhaar name",
+   "how to correct a spelling mistake in aadhaar name",
+   "change the order of my name in aadhaar",
+   "aadhaar name correction for initial"
+  ],
+  "source": "https://www.business-standard.com/india-news/uidai-sets-out-fresh-rules-for-aadhaar-name-corrections-and-changes-126100500524_1.html",
+  "source_type": "news report",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "uidai-major",
+  "title": "Aadhaar major name change needs a Gazette notification",
+  "text": "A complete change of name, or one amounting to a different identity, needs a Gazette notification together with the prescribed identity documents.",
+  "questions": [
+   "how do I change my complete name in aadhaar",
+   "do I need a gazette notification for aadhaar name change",
+   "major name change in aadhaar"
+  ],
+  "source": "https://www.business-standard.com/india-news/uidai-sets-out-fresh-rules-for-aadhaar-name-corrections-and-changes-126100500524_1.html",
+  "source_type": "news report",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "pan-cr01",
+  "title": "PAN correction uses form PAN CR-01",
+  "text": "From 1 April 2026 individuals request PAN changes or corrections using form PAN CR-01 (non-individuals use PAN CR-02), with supporting proof for the correction requested. A news report lists proof of identity, address and date of birth, proof of the corrected detail, Aadhaar for most applicants and two recent photographs.",
+  "questions": [
+   "how do I correct my name in PAN card",
+   "which form is used for PAN correction",
+   "how to change date of birth in PAN",
+   "fix father name in PAN card"
+  ],
+  "source": "https://www.businesstoday.in/personal-finance/tax/story/pan-correction-rules-change-from-april-1-new-forms-aadhaar-process-explained-523624-2026-04-02",
+  "source_type": "news report",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "epfo-self",
+  "title": "EPFO member profile correction (joint declaration)",
+  "text": "EPFO announced in January 2025 that members whose UAN is validated through Aadhaar can correct their own name, date of birth, gender, father's or mother's name and some other details online without uploading documents. UANs obtained before 1 October 2017 need only employer certification. Other cases go to the employer or EPFO.",
+  "questions": [
+   "how do I correct my name in EPF account",
+   "how to change date of birth in EPFO",
+   "EPFO joint declaration for member profile correction",
+   "fix father name in UAN profile"
+  ],
+  "source": "https://epfindia.gov.in/site_docs/PDFs/EPFO_PRESS_RELEASES/EPFOSimplifiesOnlineProcessForMemberProfileUpdation_19012025.pdf",
+  "source_type": "official press release",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "passport-dob",
+  "title": "Passport: documents accepted as date of birth proof",
+  "text": "The Passport Seva instruction booklet lists several date of birth proofs, including a municipal or registrar birth certificate, a school leaving or matriculation certificate, a government service record, a PAN card, an election photo identity card and a driving licence, subject to its conditions. Check the current booklet before applying.",
+  "questions": [
+   "what proof of date of birth is accepted for passport",
+   "can I use my 10th certificate as date of birth proof for passport",
+   "date of birth mismatch in passport application"
+  ],
+  "source": "https://passportindia.gov.in/pdf/ApplicationformInstructionBooklet-V3.0.pdf",
+  "source_type": "official booklet (may be outdated)",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "passport-name",
+  "title": "Passport: change of name",
+  "text": "The Passport Seva instruction booklet refers to newspaper clippings from two local newspapers or a state Gazette notification for a change of name, with separate provisions for marriage and for government employees. Check the current annexures on the Passport Seva site.",
+  "questions": [
+   "how do I change my name in passport",
+   "newspaper advertisement for passport name change",
+   "passport name change documents"
+  ],
+  "source": "https://passportindia.gov.in/pdf/ApplicationformInstructionBooklet-V3.0.pdf",
+  "source_type": "official booklet (may be outdated)",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "draft-status",
+  "title": "What a CONVELINA draft is and is not",
+  "text": "A CONVELINA draft is not a sworn affidavit and not a government document. An affidavit must be printed and sworn before a notary or magistrate. The digital seal shows only that this system produced the signed details and that they were not altered.",
+  "questions": [
+   "is the affidavit legally valid",
+   "do I need to notarise the affidavit",
+   "what does the digital signature prove"
+  ],
+  "source": "",
+  "source_type": "project statement",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "uidai-limits",
+  "title": "Aadhaar update limits for name, date of birth and gender",
+  "text": "UIDAI's FAQ says a name can be updated twice, date of birth once and gender once. It states no limit for mobile number and address, given valid proof. Beyond a limit a special procedure applies.",
+  "questions": [
+   "how many times can I change my name in aadhaar",
+   "aadhaar name update limit",
+   "how many times can gender be updated in aadhaar"
+  ],
+  "source": "https://www.uidai.gov.in/en/1017-english-uk/faqs/enrolment-update/date-of-birth-update-in-aadhaar/18730-how-many-times-demographic-details-can-be-updated-such-as-name-dob-gender-mobile-and-address.html",
+  "source_type": "official FAQ",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "uidai-dob",
+  "title": "Aadhaar date of birth update",
+  "text": "UIDAI's date of birth SOP dated 24 December 2025 does not normally allow repeat changes. A first update uses an accepted proof (residents under 18 need a birth certificate). A later update needs a birth certificate, or a corrected version of the earlier proof, with an affidavit, depending on the case.",
+  "questions": [
+   "how do I correct my date of birth in aadhaar",
+   "can aadhaar date of birth be changed again",
+   "proof needed to change dob in aadhaar",
+   "how many times can date of birth be updated in aadhaar"
+  ],
+  "source": "https://uidai.gov.in//images/SOP_for_DOB_update.pdf",
+  "source_type": "official SOP",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "passport-dob-2023",
+  "title": "Passport: born on or after 1 October 2023",
+  "text": "For applicants born on or after 1 October 2023, a birth certificate from an authorised registrar is the only accepted date of birth proof for a passport.",
+  "questions": [
+   "is birth certificate mandatory for passport",
+   "child born after October 2023 passport date of birth proof",
+   "passport birth certificate rule for newborn"
+  ],
+  "source": "https://www.newsonair.gov.in/centre-amends-passport-rules-making-birth-certificates-only-proof-of-date-of-birth-for-applicants-born-on-or-after-1st-of-october-2023",
+  "source_type": "official broadcaster report",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "tn-gazette",
+  "title": "Tamil Nadu Gazette notification for change of name",
+  "text": "The form is available from the Assistant Director (Publication), Commissionerate of Stationery and Printing, 110 Anna Salai, Chennai 600002, in person or by post. Submit it with the supporting documents for your case and the advertisement fee. The official page shows different fee amounts, so confirm the fee with the office.",
+  "questions": [
+   "how to publish name change in Tamil Nadu gazette",
+   "where to apply for gazette name change in Chennai",
+   "gazette notification procedure for new name",
+   "fee for gazette name change"
+  ],
+  "source": "https://stationeryprinting.tn.gov.in/servicetopublic.html",
+  "source_type": "official page",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "cbse",
+  "title": "CBSE certificate corrections",
+  "text": "CBSE's 2015 correction rules accept spelling and date of birth corrections only within one year of the result, forwarded by the head of the school, with the admission form, previous school leaving certificate and admission register page. A change of name must be admitted by a court and notified in the Government Gazette before the result. A later news report says the time limit for corrections became five years, so confirm the current limit with your school or CBSE.",
+  "questions": [
+   "how to correct name in CBSE marksheet",
+   "change date of birth in 10th certificate",
+   "father name wrong in CBSE certificate"
+  ],
+  "source": "https://cbse.gov.in/faq/revised_dob_name_corr_rules_2015.pdf",
+  "source_type": "official rules of 2015 (later news reports a longer time limit)",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "bsa63",
+  "title": "Electronic records as evidence (BSA section 63)",
+  "text": "Under section 63(4) of the Bharatiya Sakshya Adhiniyam 2023, an electronic record needs a certificate in the form in the Schedule, with Part A signed by the party and Part B by an expert, giving the hash value and algorithm. A digital signature from an app does not replace it.",
+  "questions": [
+   "is the digital signature admissible in court",
+   "what certificate is needed for electronic evidence",
+   "does section 63 apply to this draft",
+   "hash certificate for electronic record"
+  ],
+  "source": "https://www.taxmann.com/post/blog/section-63-bsa-certificate",
+  "source_type": "legal commentary",
+  "checked": "2026-12-23"
+ },
+ {
+  "id": "dpdp",
+  "title": "Data protection law (DPDP Act and Rules)",
+  "text": "The DPDP Rules were notified on 14 November 2025 with an eighteen month phased period. They give you rights to consent or withdraw consent, access, correct, update and in some cases erase your personal data, and to nominate someone. Organisations must answer access, correction and erasure requests within ninety days at most. Check which duties are already in force.",
+  "questions": [
+   "when does the data protection act apply",
+   "DPDP rules consent obligations",
+   "is my personal data protected by law"
+  ],
+  "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2190655",
+  "source_type": "official press release",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "birth-late",
+  "title": "Registering a birth that was not registered in time",
+  "text": "Under section 13 of the Registration of Births and Deaths Act, after the normal period but within 30 days a late fee applies. After 30 days and within one year, written permission of the District Registrar or another specified authority, a fee and a self-attested document are needed. After one year an order of a District Magistrate, Sub-Divisional Magistrate or authorised Executive Magistrate is needed.",
+  "questions": [
+   "how to register a birth late",
+   "birth not registered after one year",
+   "delayed birth registration procedure"
+  ],
+  "source": "https://www.indiacode.nic.in/bitstream/123456789/1682/1/A1969-18.pdf",
+  "source_type": "official Act",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "birth-name",
+  "title": "Adding a child's name to a birth record",
+  "text": "Under section 14 of the Registration of Births and Deaths Act, if a birth was registered without a name, the parent or guardian gives the name to the Registrar within the prescribed period, orally or in writing. The Registrar enters, initials and dates it.",
+  "questions": [
+   "how to add child name in birth certificate",
+   "birth certificate has no name",
+   "include baby name in birth record"
+  ],
+  "source": "https://www.indiacode.nic.in/bitstream/123456789/1682/1/A1969-18.pdf",
+  "source_type": "official Act",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "birth-proof",
+  "title": "What a birth certificate proves",
+  "text": "Section 17 of the Registration of Births and Deaths Act, as amended in 2023, says that for people born on or after the amendment started, the certificate proves date and place of birth for purposes including school admission, driving licence, voter list, marriage registration, government appointment, passport and Aadhaar.",
+  "questions": [
+   "is birth certificate proof of date of birth for school admission",
+   "can birth certificate be used as date of birth proof",
+   "what does a birth certificate prove"
+  ],
+  "source": "https://www.indiacode.nic.in/bitstream/123456789/1682/1/A1969-18.pdf",
+  "source_type": "official Act",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "rti-appeal",
+  "title": "Right to Information: first and second appeal",
+  "text": "Under section 19 of the RTI Act, a first appeal is filed within 30 days after the reply period ends or the decision is received. It should be decided within 30 days, or up to 45 days with recorded reasons. A second appeal goes to the Central or State Information Commission within 90 days. A late appeal may be accepted for sufficient cause.",
+  "questions": [
+   "how to file RTI first appeal",
+   "RTI second appeal time limit",
+   "no reply to my RTI application"
+  ],
+  "source": "https://www.cic.gov.in/second-appeal",
+  "source_type": "official page",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "epfo-docs",
+  "title": "Documents for EPFO profile corrections",
+  "text": "A news report lists these for a joint declaration: name, Aadhaar, PAN or other government ID. Date of birth, birth certificate, school certificate, passport or Aadhaar. Spouse's name or marital status, marriage certificate or other proof. Joining or leaving date, employer letters or records. Employer approval is needed where applicable.",
+  "questions": [
+   "documents for EPFO joint declaration",
+   "proof needed to correct details in EPF",
+   "which document for marital status change in EPFO"
+  ],
+  "source": "https://www.business-standard.com/finance/personal-finance/epf-account-errors-correct-these-7-details-online-without-visiting-epfo-126122200602_1.html",
+  "source_type": "news report",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "voter-replace",
+  "title": "Lost or damaged voter ID card",
+  "text": "The Election Commission's Form 8 guidelines allow a replacement voter ID card. Return the old or damaged card, or if it is lost attach a copy of the FIR or police report. Form 8 is also used for moving within a constituency, correcting entries and marking a disability.",
+  "questions": [
+   "replace lost voter id card",
+   "damaged voter card replacement form",
+   "what is voter form 8 used for"
+  ],
+  "source": "https://voterportal.eci.gov.in/guidelines/Form-8_en.pdf",
+  "source_type": "official guidelines",
+  "checked": "2026-12-25"
+ },
+ {
+  "id": "marriage-tn",
+  "title": "Registering a marriage in Tamil Nadu",
+  "text": "A 2009 Tamil Nadu press release says a marriage is registered within 90 days at the Sub-Registrar office for the place of marriage, using Form I and Form II in duplicate, signed by both parties, the priest and two witnesses, with proof of marriage, proof of age and address, and witnesses' identity proof. Late filing costs more. Check the current fee and procedure at tnreginet.",
+  "questions": [
+   "how to register a marriage in Tamil Nadu",
+   "marriage registration time limit",
+   "documents for marriage registration"
+  ],
+  "source": "https://kygcms.tn.gov.in/cms_migrated/document/press_release/pr301109_e_905.pdf",
+  "source_type": "official press release (2009, may be outdated)",
+  "checked": "2026-12-25"
+ }
+]

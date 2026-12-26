@@ -1,0 +1,8 @@
+.git
+keys
+__pycache__
+deploy
+backups
+samples
+*.pem
+.env
