@@ -28,7 +28,7 @@ Open http://127.0.0.1:8000. In development the sign-in code is filled in on scre
    The admin screen then promotes other users to officer.
 
 ## Test
-With the server running: `python3 -m pytest` (114 tests). Black-box test over HTTP: `python3 tests/blackbox.py` (84 checks). Hosting rehearsal: `python3 tests/deploy_check.py` (27 checks, root and PostgreSQL needed). Browser walk-through with screenshots: `PYTHONPATH=. python3 tests/ui_check.py /tmp`. `python3 scripts/eval_rag.py` measures the assistant.
+With the server running: `python3 -m pytest` (122 tests). Black-box test over HTTP: `python3 tests/blackbox.py` (84 checks). Hosting rehearsal: `python3 tests/deploy_check.py` (27 checks, root and PostgreSQL needed). Browser walk-through with screenshots: `PYTHONPATH=. python3 tests/ui_check.py /tmp`. `python3 scripts/eval_rag.py` measures the assistant.
 
 ## Added beyond the report
 - Name and date-of-birth check without signing in (nothing stored).
@@ -93,7 +93,7 @@ The offline app and the microphone need HTTPS, or `localhost` for testing.
 | Report | Used here |
 |---|---|
 | FastAPI | Starlette (which FastAPI is built on) |
-| Qdrant + dense semantic embeddings | In-process cosine index + 1024-d lexical hashing |
+| Qdrant + dense semantic embeddings | Assistant guide: in-process cosine index + 1024-d lexical hashing. Act search: Qdrant when `QDRANT_URL` is set, else in memory |
 | RapidFuzz, Jellyfish | Same algorithms written in Python |
 | Next.js, TypeScript | Plain HTML, CSS, JavaScript |
 | Firebase Auth (RS256) | Email one-time code + HS256 JWT |
@@ -132,6 +132,11 @@ On 120 AI-written questions (`ml/retrieval_test.tsv`, `PYTHONPATH=. python3 ml/e
 
 The set was scored twice (a first, looser version was rejected for breaking other tests), so treat it as slightly optimistic.
 
+## Document reading models (2026-12-27)
+`PYTHONPATH=. python3 ml/train_docs.py` trains a document type classifier and a line tagger that fills details the
+pattern rules miss (marked for the person to check). Trained and measured on generated text only; results are in
+data/doc_metrics.json and on the app's "The AI" tab. Without a local language model, Ask quotes sentences from the Acts.
+
 ## Check all documents together (2026-12-27)
 Choose several files at once on My documents; they are read in parallel (OCR_JOBS, default up to 3). The report compares
 name, father, mother, husband or wife, date of birth, gender, place of birth and address, flags expired documents, and
@@ -142,6 +147,11 @@ not on real documents. Which value counts as right is a project heuristic, not a
 **Check details** on a document lets its owner correct what was read; typed values are marked as typed. Choose
 "Get ready for a passport application" for a checklist (app/goals.py), and download the result as a PDF. The checklist
 uses the instruction booklet's date of birth proof list, which may be outdated; accepted address proofs are not stored.
+
+## Every detail, and Qdrant (2026-12-27)
+Documents are compared on name, parents, spouse, date of birth, gender, place of birth, address, mobile, email and blood group. The report shows all of them side by side, including those on only one document or on none. The public page compares typed details the same way.
+
+Act search vectors go to Qdrant over its REST API when `QDRANT_URL` is set (`QDRANT_API_KEY` if needed); both compose files start it. If it cannot be reached the app searches in memory and says so on The AI page. Tested against a stand-in server only, not a real Qdrant.
 
 ## Search the Acts (2026-12-27)
 "Search the Acts" on the Ask tab finds sections in 10 Acts (517 sections) with a neural retriever trained for this

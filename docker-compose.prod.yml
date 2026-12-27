@@ -47,10 +47,18 @@ services:
       SMTP_PASSWORD_FILE: /run/secrets/smtp_password
       WITNESS_URLS: "${WITNESS_URLS:-}"
       RETENTION_DAYS: "${RETENTION_DAYS:-30}"
+      QDRANT_URL: http://qdrant:6333
     secrets: [db_ca, db_app_password, jwt_secret, fernet_key, signing_key_password, smtp_password]
     volumes: [keys:/srv/keys]
     networks: [front, back]
     depends_on: {db: {condition: service_healthy}}
+
+  qdrant:                      # holds only vectors of the public Act sections; no published port
+    <<: *common
+    image: qdrant/qdrant
+    mem_limit: 512m
+    volumes: [qdrant:/qdrant/storage]
+    networks: [back]
 
   db:                          # no published port, no route to the internet
     <<: *common
@@ -77,7 +85,7 @@ networks:
   front: {ipam: {config: [{subnet: 172.30.0.0/24, ip_range: 172.30.0.0/25}]}}   # upper half kept for the proxy
   back: {internal: true}
 
-volumes: {pgdata: {}, keys: {}, caddy_data: {}, caddy_config: {}}
+volumes: {pgdata: {}, keys: {}, qdrant: {}, caddy_data: {}, caddy_config: {}}
 
 secrets:
   db_ca: {file: ./deploy/secrets/db_ca.crt}

@@ -8,7 +8,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Table, TableStyle
 
 LABEL = {"full_name": "Name", "father_name": "Father's name", "mother_name": "Mother's name", "spouse_name": "Husband or wife",
-         "dob": "Date of birth", "gender": "Gender", "place_of_birth": "Place of birth", "address": "Address",
+         "dob": "Date of birth", "gender": "Gender", "place_of_birth": "Place of birth", "address": "Address", "mobile": "Mobile", "email": "Email", "blood_group": "Blood group",
          "aadhaar": "Aadhaar", "pan": "PAN", "passport": "Passport", "marksheet": "Class 10 mark sheet", "epfo": "EPFO",
          "voter": "Voter ID", "dl": "Driving licence", "birth": "Birth certificate", "bank": "Bank passbook", "community": "Community certificate"}
 CELL = {"same": "Matches", "format": "Written differently", "differs": "Differs", "undecided": "You decide"}
@@ -46,6 +46,9 @@ def render(r, edited):
         flow += [p(LABEL[f["field"]], "Heading3"), table([[LABEL[c["type"]], c["value"], CELL[c["status"]]] for c in f["values"]], [130, 253, 100])]
         if f["suggested"] and not f["agree"]: flow.append(p(f"Treated as correct: {f['suggested']} ({f['why']})."))
         if f["warning"]: flow.append(p(f["warning"]))
+    for state, title in (("single", "Only on one document, so not compared"), ("none", "Not found on any document")):
+        names = [LABEL[m["field"]] for m in r["matrix"] if m["state"] == state]
+        if names: flow.append(p(f"{title}: {', '.join(names)}."))
     flow.append(p("What to do", "Heading2"))
     for d in r["documents"]:
         flow.append(p(f"{LABEL[d['type']]}: {STATUS[d['status']]}", "Heading3"))

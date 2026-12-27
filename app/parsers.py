@@ -1,6 +1,7 @@
 """Layout heuristics per document class. Input is OCR text; output never contains a full Aadhaar number."""
 import re
 from datetime import date
+from . import docmodel
 from .masking import mask_aadhaar
 
 DOC_TYPES = ("aadhaar", "pan", "passport", "marksheet", "epfo", "voter", "dl", "birth", "bank", "community")
@@ -29,6 +30,32 @@ def classify(text):
     if "SECONDARY" in t or "MARKS" in t or "BOARD OF" in t: return "marksheet"
     if "AADHAAR" in t or "UNIQUE IDENTIFICATION" in t or re.search(r"\d{4} \d{4} \d{4}", t): return "aadhaar"
     return None
+
+def detect(text):
+    """The kind of document: the trained classifier, or the title rules when it is unsure or says 'none of these'."""
+    guess, p = docmodel.document_type(text)
+    return guess if guess not in (None, "other") and p >= 0.3 else classify(text)
+
+# instruction text printed on cards and letters, which is never part of an address
+_NOT_ADDRESS = re.compile(r"government|benefit|mobile|e-?mail|proof of|citizenship|help ?line|www\.|signature|authority|valid |scan |date of", re.I)
+
+def fill_from_model(f, lines, kind):
+    """Details the rules left empty, taken from the lines the trained tagger points at."""
+    found = {}
+    for line, (tag, p) in zip(lines, docmodel.tag(lines, kind)):
+        if tag != "other" and p >= 0.55: found.setdefault(tag, []).append((p, docmodel.value_of(line)))
+    used = []
+    for k in docmodel.FIELDS:
+        if f.get(k) or k not in found: continue
+        if k == "address":
+            v = ", ".join(x for _, x in found[k] if x and not _NOT_ADDRESS.search(x))[:250]
+        elif k == "dob":
+            v = parse_date(max(found[k])[1])
+        else:
+            v = _clean_name(max(found[k])[1])
+            if len(v) < 3 or any(v == f.get(o) for o in docmodel.FIELDS): continue
+        if v: f[k] = v; used.append(k)
+    return used
 
 def _clean_name(s):
     s = re.sub(r"[^A-Za-z .'\u0900-\u097F]", " ", s or "")
@@ -82,15 +109,28 @@ def address_of(lines):
         for nxt in lines[i + 1:i + 6]:
             if parts and _PIN.search(parts[-1]): break
             if ":" in nxt and not re.match(r"\s*(pin|[sdwch]\s*/\s*o)", nxt, re.I): break
-            if re.fullmatch(r"\s*(?:\d{4}\s){2}\d{4}\s*", nxt): break
+            if re.fullmatch(r"\s*(?:\d{4}\s){2}\d{4}\s*", nxt) or _NOT_ADDRESS.search(nxt): break
             parts.append(nxt)
         return re.sub(r"\s+", " ", ", ".join(p.strip(" ,") for p in parts))[:250]
     return ""
 
-def parse(text, doc_type):
+def contact_of(text, lines):
+    """Mobile, email and blood group. A number or address printed for a helpline is not the holder's."""
+    out = {"mobile": "", "email": "", "blood_group": ""}
+    m = re.search(r"(?<!\d)(?:\+?91[\s-]?)?([6-9]\d{4}\s?\d{5})(?!\d)",
+                  _labelled(lines, r"(?:mobile|phone|contact)(?:\s*(?:no|number))?\.?"))
+    if m: out["mobile"] = m[1].replace(" ", "")
+    m = re.match(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", _labelled(lines, r"e-?mail(?:\s*(?:id|address))?"))
+    if m: out["email"] = m[0].lower()
+    m = re.search(r"\bblood\s*(?:group|grp|gp)\.?\s*[:\-]?\s*(AB|A|B|O|0)\s*(\+|-|positive|negative)", text, re.I)
+    if m: out["blood_group"] = m[1].upper().replace("0", "O") + ("+" if m[2] == "+" or m[2].lower() == "positive" else "-")
+    return out
+
+def parse(text, doc_type, use_model=True):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
     f = {"full_name": "", "dob": None, "yob": None, "father_name": "", "gender": "", "document_number": "", "warnings": [],
-         "mother_name": "", "spouse_name": "", "place_of_birth": "", "address": "", "expiry": None}
+         "mother_name": "", "spouse_name": "", "place_of_birth": "", "address": "", "expiry": None,
+         "mobile": "", "email": "", "blood_group": ""}
     f["full_name"] = _clean_name(_labelled(lines, r"name of (?:the )?(?:candidate|student|member|holder)",
                                            r"(?:candidate|student|member)(?:'s)? name", r"elector'?s? name", r"name of (?:the )?child", r"account holder(?:'s)?(?: name)?", r"customer name",
                                            r"given name\(?s?\)?", r"name"))
@@ -104,6 +144,7 @@ def parse(text, doc_type):
     f["dob"] = parse_date(_labelled(lines, r"date of birth", r"d\.?o\.?b\.?"))
     g = re.search(r"\b(FEMALE|MALE|TRANSGENDER)\b", text, re.I)
     f["gender"] = g[1].upper() if g else ""
+    f.update(contact_of(text, lines))
 
     if doc_type == "aadhaar":
         m = re.search(r"\b([SDWCH])\s*/\s*O\s*[:\-]?\s*([A-Za-z .]+)", text)
@@ -159,6 +200,11 @@ def parse(text, doc_type):
         n = re.search(r"(?:a/?c|account)\s*(?:no|number)\.?\s*[:\-]?\s*(\d{6,14})(\d{4})(?!\d)", text, re.I)
         if n: f["document_number"] = "XXXX" + n[2]
 
+    if use_model:
+        used = fill_from_model(f, lines, doc_type)
+        if used:
+            f["by_model"] = used
+            f["warnings"].append("Some details were picked out by the AI model. Check them")
     for k in ("full_name", "father_name", "mother_name", "spouse_name", "place_of_birth", "address"):
         f[k] = mask_aadhaar(f[k])
     if not f["full_name"]: f["warnings"].append("Name not found")

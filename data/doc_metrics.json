@@ -1,0 +1,84 @@
+{
+ "note": "Generated documents with label wordings and titles not used in training. Not real documents.",
+ "documents": 400,
+ "unrelated_pages_refused": 0.995,
+ "type_accuracy": {
+  "rules": 0.5375,
+  "model": 0.865,
+  "used": 0.8525
+ },
+ "fields": {
+  "address": {
+   "rules": {
+    "correct": 0.188,
+    "wrong_value": 0.103,
+    "n": 165
+   },
+   "rules_and_model": {
+    "correct": 0.818,
+    "wrong_value": 0.182,
+    "n": 165
+   }
+  },
+  "dob": {
+   "rules": {
+    "correct": 0.272,
+    "wrong_value": 0.0,
+    "n": 290
+   },
+   "rules_and_model": {
+    "correct": 0.907,
+    "wrong_value": 0.0,
+    "n": 290
+   }
+  },
+  "father_name": {
+   "rules": {
+    "correct": 0.147,
+    "wrong_value": 0.041,
+    "n": 319
+   },
+   "rules_and_model": {
+    "correct": 0.687,
+    "wrong_value": 0.05,
+    "n": 319
+   }
+  },
+  "full_name": {
+   "rules": {
+    "correct": 0.033,
+    "wrong_value": 0.022,
+    "n": 400
+   },
+   "rules_and_model": {
+    "correct": 0.752,
+    "wrong_value": 0.113,
+    "n": 400
+   }
+  },
+  "mother_name": {
+   "rules": {
+    "correct": 0.269,
+    "wrong_value": 0.048,
+    "n": 104
+   },
+   "rules_and_model": {
+    "correct": 0.558,
+    "wrong_value": 0.067,
+    "n": 104
+   }
+  },
+  "spouse_name": {
+   "rules": {
+    "correct": 0.167,
+    "wrong_value": 0.0,
+    "n": 36
+   },
+   "rules_and_model": {
+    "correct": 0.694,
+    "wrong_value": 0.028,
+    "n": 36
+   }
+  }
+ }
+}

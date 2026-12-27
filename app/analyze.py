@@ -4,12 +4,13 @@ import re
 from datetime import date
 from . import matching, plan, rag
 
-FIELDS = ("full_name", "father_name", "mother_name", "spouse_name", "dob", "gender", "place_of_birth", "address")
+FIELDS = ("full_name", "father_name", "mother_name", "spouse_name", "dob", "gender", "place_of_birth", "address", "mobile", "email", "blood_group")
+CONTACT = ("address", "mobile", "email")      # these change over time, so a difference is not a mistake in itself
 NAMES = ("full_name", "father_name", "mother_name", "spouse_name", "place_of_birth")
 # Documents usually relied on as proof for each detail, strongest first. A project heuristic, not a legal ruling.
 PROOF = {"full_name": ("marksheet", "passport"), "father_name": ("marksheet", "birth"), "mother_name": ("birth", "marksheet", "passport"),
          "dob": ("marksheet", "birth"), "gender": ("birth",), "place_of_birth": ("birth", "passport"),
-         "address": ("aadhaar", "passport", "voter"), "spouse_name": ()}
+         "address": ("aadhaar", "passport", "voter"), "spouse_name": (), "mobile": (), "email": (), "blood_group": ()}
 ORDER = plan.ORDER
 PROOF_NAMES = {"marksheet": "Class 10 mark sheet", "birth": "birth certificate", "passport": "passport", "aadhaar": "Aadhaar", "voter": "voter ID"}
 
@@ -36,9 +37,36 @@ def compare(field, shown, right):
         r = matching.compare_dob({"dob": shown}, {"dob": right})
         return "differs", r[1]
     if field == "gender": return "differs", "DIFFERENT_GENDER"
+    if field == "mobile":
+        a, b = (re.sub(r"\D", "", v)[-10:] for v in (shown, right))
+        return ("format", "FORMATTING") if a == b else ("differs", "DIFFERENT_NUMBER")
+    if field == "email":
+        return ("same", None) if shown.strip().lower() == right.strip().lower() else ("differs", "DIFFERENT_EMAIL")
+    if field == "blood_group": return "differs", "DIFFERENT_BLOOD_GROUP"
     r = matching.compare_names(shown, right)
     if r is None: return "same", None
     return ("format" if r[1] in ("FORMATTING", "WORD_ORDER") else "differs"), r[1]
+
+def severity(field, a, b, status):
+    if status == "same": return None
+    if field in NAMES[:4]:
+        r = matching.compare_names(a, b)
+        return r[0] if r else None
+    if field == "dob":
+        return "LOW" if status == "format" else matching.compare_dob({"dob": a}, {"dob": b})[0]
+    if status == "format" or field in ("mobile", "email"): return "LOW"
+    return "MEDIUM" if field in ("address", "place_of_birth") else "HIGH"
+
+def matrix(docs):
+    """Every detail against every document, including the ones found on only one or on none."""
+    rows = []
+    for field in FIELDS:
+        cells = {d["id"]: value(d, field) for d in docs if value(d, field)}
+        values = list(cells.values())
+        seen = {compare(field, x, y)[0] for i, x in enumerate(values) for y in values[i + 1:]}
+        state = "none" if not values else "single" if len(values) == 1 else "differs" if "differs" in seen else "format" if "format" in seen else "same"
+        rows.append({"field": field, "state": state, "cells": cells})
+    return rows
 
 def suggest(field, docs, chosen):
     """The value to treat as right, and why. (None, reason) when the person has to decide."""
@@ -82,6 +110,8 @@ def run(docs, chosen=None):
             warn = "A very different name. Check it is the same person. A real change of name may need a Gazette notification."
         elif field == "address" and any(c["status"] == "differs" for c in cells):
             warn = "An old address is not a mistake. Update a document only if you need it to show where you live now."
+        elif field in CONTACT and any(c["status"] == "differs" for c in cells):
+            warn = "An old number or email is not a mistake in the document. Make sure the one linked for one-time passwords is current."
         fields.append({"field": field, "suggested": right, "why": why, "warning": warn, "values": cells,
                        "choices": list(dict.fromkeys(c["value"] for c in cells)),
                        "agree": all(c["status"] == "same" for c in cells)})
@@ -91,7 +121,7 @@ def run(docs, chosen=None):
         found = issues[d["id"]]
         expiry = d["fields"].get("expiry")
         expired = bool(expiry and expiry < today)
-        wrong = [i for i in found if i["status"] == "differs" and i["field"] != "address"]
+        wrong = [i for i in found if i["status"] == "differs" and i["field"] not in CONTACT]
         status = "change" if wrong else "renew" if expired else "check" if found else "ok"
         g = rag.GUIDE_BY_ID[d["type"]]
         rules = []
@@ -111,4 +141,5 @@ def run(docs, chosen=None):
     for d in out:       # never offer as proof a document that has to be changed itself
         d["proof"] = [c["type"] for c in usable if c["id"] not in stale and c["type"] in d["proof"]][:3]
     return {"compared": len(usable), "unread": [d["type"] for d in docs if d.get("needs_review")], "fields": fields, "documents": out,
+            "documents_read": [{"id": d["id"], "type": d["type"]} for d in usable], "matrix": matrix(usable),
             "to_change": [d["type"] for d in out if d["status"] in ("change", "renew")]}

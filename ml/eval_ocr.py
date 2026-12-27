@@ -9,7 +9,7 @@ def run(seed=7, people=4):
     rng = random.Random(seed); res = {}
     for _ in range(people):
         p = samples.person(rng)
-        for kind in parsers.DOC_TYPES:
+        for kind in [k for k in parsers.DOC_TYPES if k not in ("bank", "community")]:      # no drawn samples for these two
             lines, truth = samples.lines_for(kind, p)
             for dmg in samples.DAMAGE:
                 data = samples.render(lines, dmg, rng, rng.choice(samples.FONTS))

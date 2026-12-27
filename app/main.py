@@ -10,7 +10,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response, FileResponse, RedirectResponse
 from starlette.routing import Route, Mount
 from starlette.staticfiles import StaticFiles
-from . import analyze, goals, report_pdf, masking, config, db, ingest, matching, precedence, rag, attest, affidavit, plan, digilocker, witness, totp, lawsearch
+from . import analyze, goals, report_pdf, masking, llm_local, config, db, ingest, matching, precedence, rag, attest, affidavit, plan, digilocker, witness, totp, lawsearch, vectorstore
 from .security import Guard
 from .pg import DBError
 
@@ -161,9 +161,25 @@ async def totp_disable(req):
     return JSONResponse({"ok": True})
 
 # ---------- help without an account ----------
+def compare_typed(a, b):
+    """Every detail given for either document: matches, written differently, differs, or only on one."""
+    two = [corrected({}, {k: v for k, v in side.items() if k in analyze.FIELDS}) for side in (a, b)]
+    rows = []
+    for k in analyze.FIELDS:
+        x, y = (side.get(k) or "" for side in two)
+        if not (x or y): continue
+        if not (x and y):
+            rows.append({"field": k, "a": x, "b": y, "status": "one", "severity": None, "category": None}); continue
+        status, reason = analyze.compare(k, x, y)
+        rows.append({"field": k, "a": x, "b": y, "status": status, "category": reason or "SAME", "severity": analyze.severity(k, x, y, status)})
+    if not rows: raise Fail("Enter at least one detail")
+    return rows
+
 async def quick_check(req):
     """Compare typed details. Nothing is stored or logged."""
     b = await body(req)
+    if isinstance(b.get("a"), dict) and isinstance(b.get("b"), dict):
+        return JSONResponse({"rows": compare_typed(b["a"], b["b"])})
     val = lambda k: str(b.get(k) or "").strip()[:120]
     na, nb, da, dbb = val("name_a"), val("name_b"), val("dob_a"), val("dob_b")
     if not (na and nb) and not (da and dbb): raise Fail("Enter the name or date of birth from both documents")
@@ -443,6 +459,19 @@ async def assistant(req):
         db.audit(c, u["id"], "RAG_QUERY" if res["answered"] else "RAG_RETRIEVAL_BELOW_FLOOR")
     return JSONResponse(res)
 
+def model_report():
+    """What runs, and what was measured. Numbers come from the files the training scripts wrote."""
+    def read(name):
+        f = config.ROOT / "data" / name
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+    law_m, doc_m = read("law_metrics.json"), read("doc_metrics.json")
+    return {"law": law_m and {"sections": len(lawsearch.ROWS), "test": law_m["test"]}, "documents": doc_m,
+            "writer": llm_local.MODEL or None, "vectors": vectorstore.status()}
+
+async def models(req):
+    current_user(req)
+    return JSONResponse(await run_in_threadpool(model_report))
+
 async def law(req):
     u = current_user(req)
     q = str((await body(req)).get("question", "")).strip()[:500]
@@ -623,7 +652,7 @@ starlette_app = Starlette(routes=[
     R("/api/v1/documents/{id}/fields", correct_fields, "POST"),
     R("/api/v1/me/activity", activity), R("/api/v1/me/export", export_me), R("/api/v1/me/erase", erase, "POST"),
     R("/api/v1/documents", upload, "POST"), R("/api/v1/documents", documents), R("/api/v1/documents/{id}", delete_document, "DELETE"),
-    R("/api/v1/compare", compare, "POST"), R("/api/v1/conflicts", conflicts), R("/api/v1/assistant", assistant, "POST"), R("/api/v1/law", law, "POST"),
+    R("/api/v1/compare", compare, "POST"), R("/api/v1/conflicts", conflicts), R("/api/v1/assistant", assistant, "POST"), R("/api/v1/law", law, "POST"), R("/api/v1/models", models),
     R("/api/v1/drafts", create_draft, "POST"), R("/api/v1/drafts/{id}/pdf", draft_pdf),
     R("/api/v1/verify", verify_seal, "POST"), R("/api/v1/keys", public_keys),
     R("/api/v1/cases", submit_case, "POST"), R("/api/v1/cases", cases), R("/api/v1/cases/{id}", case_detail),

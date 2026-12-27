@@ -1,8 +1,8 @@
 "use strict";
 // [English, Tamil, Hindi]. Tamil and Hindi need review by a native speaker before public use.
 const STRINGS = {
-hero:["Does your name match on all your documents?","உங்கள் பெயர் எல்லா ஆவணங்களிலும் ஒரே மாதிரி உள்ளதா?","क्या आपका नाम सभी दस्तावेज़ों में एक जैसा है?"],
-intro:["Check two spellings here without signing in. Nothing you type is saved.","உள்நுழையாமலே இரண்டு எழுத்துக்கூட்டல்களைச் சரிபார்க்கலாம். நீங்கள் தட்டச்சு செய்வது சேமிக்கப்படாது.","बिना साइन इन किए दो वर्तनी जाँचें। आप जो लिखते हैं वह सहेजा नहीं जाता।"],
+hero:["Do your documents say the same things about you?","உங்கள் ஆவணங்கள் உங்களைப் பற்றி ஒரே விவரங்களைச் சொல்கின்றனவா?","क्या आपके दस्तावेज़ आपके बारे में एक जैसी बातें बताते हैं?"],
+intro:["Name, date of birth, parents, address and more: compare them here without signing in, or sign in and let the AI read your files.","பெயர், பிறந்த தேதி, பெற்றோர், முகவரி மற்றும் பல: உள்நுழையாமல் இங்கே ஒப்பிடுங்கள், அல்லது உள்நுழைந்து AI உங்கள் கோப்புகளைப் படிக்கட்டும்.","नाम, जन्म तिथि, माता-पिता, पता और बहुत कुछ: बिना साइन इन किए यहाँ मिलाएँ, या साइन इन करके AI को आपकी फ़ाइलें पढ़ने दें।"],
 nameA:["Name on the first document","முதல் ஆவணத்தில் உள்ள பெயர்","पहले दस्तावेज़ पर नाम"],
 nameB:["Name on the second document","இரண்டாவது ஆவணத்தில் உள்ள பெயர்","दूसरे दस्तावेज़ पर नाम"],
 dobA:["Date of birth on the first","முதல் ஆவணத்தில் பிறந்த தேதி","पहले पर जन्म तिथि"],
@@ -18,7 +18,7 @@ email:["Email","மின்னஞ்சல்","ईमेल"], yourName:["Your
 sendCode:["Send code","குறியீட்டை அனுப்பு","कोड भेजें"], code:["6-digit code","6 இலக்கக் குறியீடு","6 अंकों का कोड"], doSignin:["Sign in","உள்நுழை","साइन इन"],
 signout:["Sign out","வெளியேறு","साइन आउट"], large:["Larger text","பெரிய எழுத்து","बड़ा अक्षर"], listen:["Read aloud","சத்தமாக வாசி","पढ़कर सुनाएँ"],
 tabDocs:["My documents","என் ஆவணங்கள்","मेरे दस्तावेज़"], tabDiff:["Mismatches","பொருத்தமின்மைகள்","अंतर"], tabPlan:["What to fix","என்ன திருத்த வேண்டும்","क्या ठीक करें"],
-tabAsk:["Ask a question","கேள்வி கேளுங்கள்","सवाल पूछें"], tabReview:["Officer review","அலுவலர் சரிபார்ப்பு","अधिकारी जाँच"], tabData:["My data","என் தரவு","मेरा डेटा"],
+tabAsk:["Ask a question","கேள்வி கேளுங்கள்","सवाल पूछें"], tabAI:["The AI","AI பகுதி","AI के हिस्से"], tabReview:["Officer review","அலுவலர் சரிபார்ப்பு","अधिकारी जाँच"], tabData:["My data","என் தரவு","मेरा डेटा"],
 docType:["Document type","ஆவண வகை","दस्तावेज़ का प्रकार"], auto:["Detect automatically","தானாகக் கண்டறி","अपने आप पहचानें"],
 scan:["Photo or scan (PDF, JPG, PNG, up to 10 MB)","படம் அல்லது ஸ்கேன் (PDF, JPG, PNG, 10 MB வரை)","फ़ोटो या स्कैन (PDF, JPG, PNG, 10 MB तक)"],
 upload:["Read document","ஆவணத்தைப் படி","दस्तावेज़ पढ़ें"], notKept:["The scan is read and then discarded.","ஸ்கேன் படிக்கப்பட்டபின் நீக்கப்படும்.","स्कैन पढ़ने के बाद हटा दिया जाता है।"],
@@ -36,7 +36,7 @@ eraseHelp:["This cannot be undone. Type your email to confirm.","இதைத்
 foot:["Free advisory tool. Not a government service. Never share your one-time code with anyone.","இலவச ஆலோசனைக் கருவி. அரசு சேவை அல்ல. உங்கள் OTP குறியீட்டை யாரிடமும் பகிர வேண்டாம்.","मुफ़्त सलाह उपकरण। सरकारी सेवा नहीं। अपना OTP किसी को न बताएँ।"],
 };
 Object.assign(STRINGS, {
-pubCheck:["Check names","பெயர் சரிபார்","नाम जाँचें"], pubGuide:["Document guide","ஆவண வழிகாட்டி","दस्तावेज़ गाइड"],
+pubCheck:["Compare details","விவரங்களை ஒப்பிடு","विवरण मिलाएँ"], pubGuide:["Document guide","ஆவண வழிகாட்டி","दस्तावेज़ गाइड"],
 pubSign:["Sign in","உள்நுழை","साइन इन"], pubSeal:["Check a seal","முத்திரையைச் சரிபார்","मुहर जाँचें"], tabGuide:["Document guide","ஆவண வழிகாட்டி","दस्तावेज़ गाइड"],
 search:["Search, for example voter, ration, patta","ஆங்கிலத்தில் தேடுக: voter, ration, patta","अंग्रेज़ी में खोजें: voter, ration, patta"],
 law:["Law","சட்டம்","कानून"], steps:["How to do it","எப்படிச் செய்வது","कैसे करें"], carry:["What to carry (tick as you collect)","எடுத்துச் செல்ல வேண்டியவை","साथ क्या ले जाएँ"],

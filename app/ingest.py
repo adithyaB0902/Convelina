@@ -91,7 +91,7 @@ def process(buf: bytearray, declared_type: str | None):
             if doc_type not in parsers.DOC_TYPES: raise UploadError("Unknown document type")
             return doc_type, fields, 100.0, not fields["full_name"]
         text, conf = ocr(buf)
-        doc_type = declared_type or parsers.classify(text)
+        doc_type = declared_type or parsers.detect(text)
         if doc_type not in parsers.DOC_TYPES:
             raise UploadError("Could not identify the document. Choose its type and try again")
         fields = parsers.parse(text, doc_type)
