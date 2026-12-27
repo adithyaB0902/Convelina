@@ -1,0 +1,569 @@
+## Operation 1
+
+# hf_fs cat
+
+URI: `hf://datasets/GSMS-B/indian-law-bsa-bharatiya-sakshya-adhiniyam-2023/bharatiya_sakshya_adhiniyam_2023.json`
+Path: `bharatiya_sakshya_adhiniyam_2023.json`
+Bytes: 76202
+
+3 or for attempt to commit any such offence, where the question of consent\nis in issue, evidence of the character of the victim or of such person’s previous sexual experience with\nany person shall not be relevant on the issue of such consent or the quality of consent.",
+    "section_number": "48",
+    "section_title": "Evidence of character or previous sexual experience not relevant in certain cases",
+    "chapter": "CHAPTER II RELEVANCY OF FACTS",
+    "act": "BSA 2023",
+    "source_label": "Section 48, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_49",
+    "text": "[Context: This section is from BSA 2023, CHAPTER II RELEVANCY OF FACTS. It covers Section 49: Previous bad character not relevant, except in reply.]\n\n49. Previous bad character not relevant, except in reply.—In criminal proceedings, the fact that\nthe accused has a bad character, is irrelevant, unless evidence has been given that he has a good character,\nin which case it becomes relevant.\nExplanation 1.—This section does not apply to cases in which the bad character of any person is\nitself a fact in issue.\nExplanation 2.—A previous conviction is relevant as evidence of bad character.",
+    "section_number": "49",
+    "section_title": "Previous bad character not relevant, except in reply",
+    "chapter": "CHAPTER II RELEVANCY OF FACTS",
+    "act": "BSA 2023",
+    "source_label": "Section 49, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_50",
+    "text": "[Context: This section is from BSA 2023, CHAPTER II RELEVANCY OF FACTS. It covers Section 50: Character as affecting damages.]\n\n50. Character as affecting damages.—In civil cases, the fact that the character of any person is such\nas to affect the amount of damages which he ought to receive, is relevant.\nExplanation.—In this section and sections 46, 47 and 49, the word “character” includes both\nreputation and disposition; but, except as provided in section 49, evidence may be given only of general\nreputation and general disposition, and not of particular acts by which reputation or disposition has been\nshown.\nPART III\nON PROOF",
+    "section_number": "50",
+    "section_title": "Character as affecting damages",
+    "chapter": "CHAPTER II RELEVANCY OF FACTS",
+    "act": "BSA 2023",
+    "source_label": "Section 50, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_51",
+    "text": "[Context: This section is from BSA 2023, CHAPTER III FACTS WHICH NEED NOT BE PROVED. It covers Section 51: Fact judicially noticeable need not be proved.]\n\n51. Fact judicially noticeable need not be proved.—No fact of which the Court will take judicial\nnotice need be proved.",
+    "section_number": "51",
+    "section_title": "Fact judicially noticeable need not be proved",
+    "chapter": "CHAPTER III FACTS WHICH NEED NOT BE PROVED",
+    "act": "BSA 2023",
+    "source_label": "Section 51, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_52",
+    "text": "[Context: This section is from BSA 2023, CHAPTER III FACTS WHICH NEED NOT BE PROVED. It covers Section 52: Facts of which Court shall take judicial notice.]\n\n52. Facts of which Court shall take judicial notice.—(1) The Court shall take judicial notice of the\nfollowing facts, namely:—\n(a) all laws in force in the territory of India including laws having extra-territorial operation;\n(b) international treaty, agreement or convention with country or countries by India, or decisions\nmade by India at international associations or other bodies;\n(c) the course of proceeding of the Constituent Assembly of India, of Parliament of India and of\nthe State Legislatures;\n(d) the seals of all Courts and Tribunals;\n\n(e) the seals of Courts of Admiralty and Maritime Jurisdiction, Notaries Public, and all seals\nwhich any person is authorised to use by the Constitution, or by an Act of Parliament or State\nLegislatures, or Regulations having the force of law in India;\n(f) the accession to office, names, titles, functions, and signatures of the persons filling for the\ntime being any public office in any State, if the fact of their appointment to such office is notified in\nany Official Gazette;\n(g) the existence, title and national flag of every country or sovereign recognised by the\nGovernment of India;\n(h) the divisions of time, the geographical divisions of the world, and public festivals, fasts and\nholidays notified in the Official Gazette;\n(i) the territory of India;\n(j) the commencement, continuance and termination of hostilities between the Government of\nIndia and any other country or body of persons;\n(k) the names of the members and officers of the Court and of their deputies and subordinate\nofficers and assistants, and also of all officers acting in execution of its process, and of advocates and\nother persons authorised by law to appear or act before it;\n(l) the rule of the road on land or at sea.\n(2) In the cases referred to in sub-section (1) and also on all matters of public history, literature,\nscience or art, the Court may resort for its aid to appropriate books or documents of reference and if the\nCourt is called upon by any person to take judicial notice of any fact, it may refuse to do so unless and\nuntil such person produces any such book or document as it may consider necessary to enable it to do so.",
+    "section_number": "52",
+    "section_title": "Facts of which Court shall take judicial notice",
+    "chapter": "CHAPTER III FACTS WHICH NEED NOT BE PROVED",
+    "act": "BSA 2023",
+    "source_label": "Section 52, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_53",
+    "text": "[Context: This section is from BSA 2023, CHAPTER IV OF ORAL EVIDENCE. It covers Section 53: Facts admitted need not be proved.]\n\n53. Facts admitted need not be proved.—No fact needs to be proved in any proceeding which the\nparties thereto or their agents agree to admit at the hearing, or which, before the hearing, they agree to\nadmit by any writing under their hands, or which by any rule of pleading in force at the time they are\ndeemed to have admitted by their pleadings:\nProvided that the Court may, in its discretion, require the facts admitted to be proved otherwise than\nby such admissions.",
+    "section_number": "53",
+    "section_title": "Facts admitted need not be proved",
+    "chapter": "CHAPTER III FACTS WHICH NEED NOT BE PROVED",
+    "act": "BSA 2023",
+    "source_label": "Section 53, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_54",
+    "text": "[Context: This section is from BSA 2023, CHAPTER IV OF ORAL EVIDENCE. It covers Section 54: Proof of facts by oral evidence.]\n\n54. Proof of facts by oral evidence.—All facts, except the contents of documents may be proved by\noral evidence.",
+    "section_number": "54",
+    "section_title": "Proof of facts by oral evidence",
+    "chapter": "CHAPTER IV OF ORAL EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 54, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_55",
+    "text": "[Context: This section is from BSA 2023, CHAPTER IV OF ORAL EVIDENCE. It covers Section 55: Oral evidence to be direct.]\n\n55. Oral evidence to be direct.—Oral evidence shall, in all cases whatever, be direct; if it refers\nto,—\n(i) a fact which could be seen, it must be the evidence of a witness who says he saw it;\n(ii) a fact which could be heard, it must be the evidence of a witness who says he heard it;\n(iii) a fact which could be perceived by any other sense or in any other manner, it must be the\nevidence of a witness who says he perceived it by that sense or in that manner;\n(iv) an opinion or to the grounds on which that opinion is held, it must be the evidence of the\nperson who holds that opinion on those grounds:\nProvided that the opinions of experts expressed in any treatise commonly offered for sale, and the\ngrounds on which such opinions are held, may be proved by the production of such treatises if the author\nis dead or cannot be found, or has become incapable of giving evidence, or cannot be called as a witness\nwithout an amount of delay or expense which the Court regards as unreasonable:\nProvided further that, if oral evidence refers to the existence or condition of any material thing other\nthan a document, the Court may, if it thinks fit, require the production of such material thing for its\ninspection.",
+    "section_number": "55",
+    "section_title": "Oral evidence to be direct",
+    "chapter": "CHAPTER IV OF ORAL EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 55, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_56",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 56: Proof of contents of documents.]\n\n56. Proof of contents of documents.—The contents of documents may be proved either by primary\nor by secondary evidence.",
+    "section_number": "56",
+    "section_title": "Proof of contents of documents",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 56, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_57",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 57: Primary evidence.]\n\n57. Primary evidence.—Primary evidence means the document itself produced for the inspection of\nthe Court.\nExplanation 1.—Where a document is executed in several parts, each part is primary evidence of the\ndocument.\nExplanation 2.—Where a document is executed in counterpart, each counterpart being executed by\none or some of the parties only, each counterpart is primary evidence as against the parties executing it.\nExplanation 3.—Where a number of documents are all made by one uniform process, as in the case\nof printing, lithography or photography, each is primary evidence of the contents of the rest; but, where\nthey are all copies of a common original, they are not primary evidence of the contents of the original.\nExplanation 4.—Where an electronic or digital record is created or stored, and such storage occurs\nsimultaneously or sequentially in multiple files, each such file is primary evidence.\nExplanation 5.—Where an electronic or digital record is produced from proper custody, such\nelectronic and digital record is primary evidence unless it is disputed.\nExplanation 6.—Where a video recording is simultaneously stored in electronic form and transmitted\nor broadcast or transferred to another, each of the stored recordings is primary evidence.\nExplanation 7.—Where an electronic or digital record is stored in multiple storage spaces in a\ncomputer resource, each such automated storage, including temporary files, is primary evidence.\nIllustration.\nA person is shown to have been in possession of a number of placards, all printed at one time from\none original. Any one of the placards is primary evidence of the contents of any other, but no one of them\nis primary evidence of the contents of the original.",
+    "section_number": "57",
+    "section_title": "Primary evidence",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 57, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_58",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 58: Secondary evidence.]\n\n58. Secondary evidence.—Secondary evidence includes—\n(i) certified copies given under the provisions hereinafter contained;\n(ii) copies made from the original by mechanical processes which in themselves ensure the\naccuracy of the copy, and copies compared with such copies;\n(iii) copies made from or compared with the original;\n(iv) counterparts of documents as against the parties who did not execute them;\n(v) oral accounts of the contents of a document given by some person who has himself seen it;\n(vi) oral admissions;\n(vii) written admissions;\n(viii) evidence of a person who has examined a document, the original of which consists of\nnumerous accounts or other documents which cannot conveniently be examined in Court, and who is\nskilled in the examination of such documents.\nIllustrations.\n(a) A photograph of an original is secondary evidence of its contents, though the two have not been\ncompared, if it is proved that the thing photographed was the original.\n\n(b) A copy compared with a copy of a letter made by a copying machine is secondary evidence of the\ncontents of the letter, if it is shown that the copy made by the copying machine was made from the\noriginal.\n(c) A copy transcribed from a copy, but afterwards compared with the original, is secondary\nevidence; but the copy not so compared is not secondary evidence of the original, although the copy from\nwhich it was transcribed was compared with the original.\n(d) Neither an oral account of a copy compared with the original, nor an oral account of a photograph\nor machine-copy of the original, is secondary evidence of the original.",
+    "section_number": "58",
+    "section_title": "Secondary evidence",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 58, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_59",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 59: Proof of documents by primary evidence.]\n\n59. Proof of documents by primary evidence.— Documents shall be proved by primary\nevidence except in the cases hereinafter mentioned.",
+    "section_number": "59",
+    "section_title": "Proof of documents by primary evidence",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 59, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_60",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 60: Cases in which secondary evidence relating to documents may be given.]\n\n60. Cases in which secondary evidence relating to documents may be given.—Secondary\nevidence may be given of the existence, condition, or contents of a document in the following cases,\nnamely:—\n(a) when the original is shown or appears to be in the possession or power—\n(i) of the person against whom the document is sought to be proved; or\n(ii) of any person out of reach of, or not subject to, the process of the Court; or\n(iii) of any person legally bound to produce it,\nand when, after the notice mentioned in section 64 such person does not produce it;\n(b) when the existence, condition or contents of the original have been proved to be admitted in\nwriting by the person against whom it is proved or by his representative in interest;\n(c) when the original has been destroyed or lost, or when the party offering evidence of its\ncontents cannot, for any other reason not arising from his own default or neglect, produce it in\nreasonable time;\n(d) when the original is of such a nature as not to be easily movable;\n(e) when the original is a public document within the meaning of section 74;\n(f) when the original is a document of which a certified copy is permitted by this Adhiniyam, or\nby any other law in force in India to be given in evidence;\n(g) when the originals consist of numerous accounts or other documents which cannot\nconveniently be examined in Court, and the fact to be proved is the general result of the whole\ncollection.\nExplanation.—For the purposes of—\n(i) clauses (a), (c) and (d), any secondary evidence of the contents of the document is admissible;\n(ii) clause (b), the written admission is admissible;\n(iii) clause (e) or (f), a certified copy of the document, but no other kind of secondary evidence, is\nadmissible;\n(iv) clause (g), evidence may be given as to the general result of the documents by any person\nwho has examined them, and who is skilled in the examination of such document.",
+    "section_number": "60",
+    "section_title": "Cases in which secondary evidence relating to documents may be given",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 60, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_61",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 61: Electronic or digital record.]\n\n61. Electronic or digital record.—Nothing in this Adhiniyam shall apply to deny the\nadmissibility of an electronic or digital record in the evidence on the ground that it is an electronic or\ndigital record and such record shall, subject to section 63, have the same legal effect, validity and\nenforceability as other document.",
+    "section_number": "61",
+    "section_title": "Electronic or digital record",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 61, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_62",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 62: Special provisions as to evidence relating to electronic record.]\n\n62. Special provisions as to evidence relating to electronic record.—The contents of\nelectronic records may be proved in accordance with the provisions of section 63.",
+    "section_number": "62",
+    "section_title": "Special provisions as to evidence relating to electronic record",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 62, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_63",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 63: Admissibility of electronic records.]\n\n63. Admissibility of electronic records.—(1) Notwithstanding anything contained in this\nAdhiniyam, any information contained in an electronic record which is printed on paper, stored, recorded\nor copied in optical or magnetic media or semiconductor memory which is produced by a computer or\nany communication device or otherwise stored, recorded or copied in any electronic form (hereinafter\nreferred to as the computer output) shall be deemed to be also a document, if the conditions mentioned in\nthis section are satisfied in relation to the information and computer in question and shall be admissible in\nany proceedings, without further proof or production of the original, as evidence or any contents of the\noriginal or of any fact stated therein of which direct evidence would be admissible.\n(2) The conditions referred to in sub-section (1) in respect of a computer output shall be the\nfollowing, namely:—\n(a) the computer output containing the information was produced by the computer or\ncommunication device during the period over which the computer or Communication device was\nused regularly to create, store or process information for the purposes of any activity regularly carried\non over that period by the person having lawful control over the use of the computer or\ncommunication device;\n(b) during the said period, information of the kind contained in the electronic record or of the\nkind from which the information so contained is derived was regularly fed into the computer or\nCommunication device in the ordinary course of the said activities;\n(c) throughout the material part of the said period, the computer or communication device was\noperating properly or, if not, then in respect of any period in which it was not operating properly or\nwas out of operation during that part of the period, was not such as to affect the electronic record or\nthe accuracy of its contents; and\n(d) the information contained in the electronic record reproduces or is derived from such\ninformation fed into the computer or Communication device in the ordinary course of the said\nactivities.\n(3) Where over any period, the function of creating, storing or processing information for the\npurposes of any activity regularly carried on over that period as mentioned in clause (a) of sub-section (2)\nwas regularly performed by means of one or more computers or communication device, whether—\n(a) in standalone mode; or\n(b) on a computer system; or\n(c) on a computer network; or\n(d) on a computer resource enabling information creation or providing information processing\nand storage; or\n(e) through an intermediary,\nall the computers or communication devices used for that purpose during that period shall be treated for\nthe purposes of this section as constituting a single computer or communication device; and references in\nthis section to a computer or communication device shall be construed accordingly.\n(4) In any proceeding where it is desired to give a statement in evidence by virtue of this section, a\ncertificate doing any of the following things shall be submitted along with the electronic record at each\ninstance where it is being submitted for admission, namely:—\n(a) identifying the electronic record containing the statement and describing the manner in which\nit was produced;\n(b) giving such particulars of any device involved in the production of that electronic record as\nmay be appropriate for the purpose of showing that the electronic record was produced by a computer\nor a communication device referred to in clauses (a) to (e) of sub-section (3);\n(c) dealing with any of the matters to which the conditions mentioned in sub-section (2) relate,\n\nand purporting to be signed by a person in charge of the computer or communication device or the\nmanagement of the relevant activities (whichever is appropriate) and an expert shall be evidence of any\nmatter stated in the certificate; and for the purposes of this sub-section it shall be sufficient for a matter to\nbe stated to the best of the knowledge and belief of the person stating it in the certificate specified in the\nSchedule.\n(5) For the purposes of this section,—\n(a) information shall be taken to be supplied to a computer or communication device if it is\nsupplied thereto in any appropriate form and whether it is so supplied directly or (with or without\nhuman intervention) by means of any appropriate equipment;\n(b) a computer output shall be taken to have been produced by a computer or communication\ndevice whether it was produced by it directly or (with or without human intervention) by means of\nany appropriate equipment or by other electronic means as referred to in clauses (a) to (e) of\nsub-section (3).",
+    "section_number": "63",
+    "section_title": "Admissibility of electronic records",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 63, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_64",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 64: Rules as to notice to produce.]\n\n64. Rules as to notice to produce.—Secondary evidence of the contents of the documents referred to\nin clause (a) of section 60, shall not be given unless the party proposing to give such secondary evidence\nhas previously given to the party in whose possession or power the document is, or to his advocate or\nrepresentative, such notice to produce it as is prescribed by law; and if no notice is prescribed by law,\nthen such notice as the Court considers reasonable under the circumstances of the case:\nProvided that such notice shall not be required in order to render secondary evidence admissible in\nany of the following cases, or in any other case in which the Court thinks fit to dispense with it:—\n(a) when the document to be proved is itself a notice;\n(b) when, from the nature of the case, the adverse party must know that he will be required to\nproduce it;\n(c) when it appears or is proved that the adverse party has obtained possession of the original by\nfraud or force;\n(d) when the adverse party or his agent has the original in Court;\n(e) when the adverse party or his agent has admitted the loss of the document;\n(f) when the person in possession of the document is out of reach of, or not subject to, the process\nof the Court.",
+    "section_number": "64",
+    "section_title": "Rules as to notice to produce",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 64, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_65",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 65: Proof of signature and handwriting of person alleged to have signed or written document.]\n\n65. Proof of signature and handwriting of person alleged to have signed or written document\nproduced.—If a document is alleged to be signed or to have been written wholly or in part by any person,\nthe signature or the handwriting of so much of the document as is alleged to be in that person's\nhandwriting must be proved to be in his handwriting.",
+    "section_number": "65",
+    "section_title": "Proof of signature and handwriting of person alleged to have signed or written document",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 65, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_66",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 66: Proof as to electronic signature.]\n\n66. Proof as to electronic signature.—Except in the case of a secure electronic signature, if the\nelectronic signature of any subscriber is alleged to have been affixed to an electronic record, the fact that\nsuch electronic signature is the electronic signature of the subscriber must be proved.",
+    "section_number": "66",
+    "section_title": "Proof as to electronic signature",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 66, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_67",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 67: Proof of execution of document required by law to be attested.]\n\n67. Proof of execution of document required by law to be attested.—If a document is required by\nlaw to be attested, it shall not be used as evidence until one attesting witness at least has been called for the\npurpose of proving its execution, if there be an attesting witness alive, and subject to the process of the\nCourt and capable of giving evidence:\nProvided that it shall not be necessary to call an attesting witness in proof of the execution of any\ndocument, not being a will, which has been registered in accordance with the provisions of the Indian\nRegistration Act, 1908 (16 of 1908), unless its execution by the person by whom it purports to have been\nexecuted is specifically denied.",
+    "section_number": "67",
+    "section_title": "Proof of execution of document required by law to be attested",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 67, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_68",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 68: Proof where no attesting witness found.]\n\n68. Proof where no attesting witness found.—If no such attesting witness can be found, it must be\nproved that the attestation of one attesting witness at least is in his handwriting, and that the signature of\nthe person executing the document is in the handwriting of that person.",
+    "section_number": "68",
+    "section_title": "Proof where no attesting witness found",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 68, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_69",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 69: Admission of execution by party to attested document.]\n\n69. Admission of execution by party to attested document.—The admission of a party to an\nattested document of its execution by himself shall be sufficient proof of its execution as against him,\nthough it be a document required by law to be attested.",
+    "section_number": "69",
+    "section_title": "Admission of execution by party to attested document",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 69, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_70",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 70: Proof when attesting witness denies execution.]\n\n70. Proof when attesting witness denies execution.—If the attesting witness denies or does not\nrecollect the execution of the document, its execution may be proved by other evidence.",
+    "section_number": "70",
+    "section_title": "Proof when attesting witness denies execution",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 70, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_71",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 71: Proof of document not required by law to be attested.]\n\n71. Proof of document not required by law to be attested.—An attested document not required by\nlaw to be attested may be proved as if it was unattested.",
+    "section_number": "71",
+    "section_title": "Proof of document not required by law to be attested",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 71, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_72",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 72: Comparison of signature, writing or seal with others admitted or proved.]\n\n72. Comparison of signature, writing or seal with others admitted or proved.—(1) In order to\nascertain whether a signature, writing or seal is that of the person by whom it purports to have been\nwritten or made, any signature, writing, or seal admitted or proved to the satisfaction of the Court to have\nbeen written or made by that person may be compared with the one which is to be proved, although that\nsignature, writing or seal has not been produced or proved for any other purpose.\n(2) The Court may direct any person present in Court to write any words or figures for the purpose of\nenabling the Court to compare the words or figures so written with any words or figures alleged to have\nbeen written by such person.\n(3) This section applies also, with any necessary modifications, to finger impressions.",
+    "section_number": "72",
+    "section_title": "Comparison of signature, writing or seal with others admitted or proved",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 72, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_73",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 73: Proof as to verification of digital signature.]\n\n73. Proof as to verification of digital signature.—In order to ascertain whether a digital signature is\nthat of the person by whom it purports to have been affixed, the Court may direct—\n(a) that person or the Controller or the Certifying Authority to produce the Digital Signature\nCertificate;\n(b) any other person to apply the public key listed in the Digital Signature Certificate and verify\nthe digital signature purported to have been affixed by that person.\nPublic documents",
+    "section_number": "73",
+    "section_title": "Proof as to verification of digital signature",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 73, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_74",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 74: Public and private documents.]\n\n74. Public and private documents.—(1) The following documents are public documents:—\n(a) documents forming the acts, or records of the acts—\n(i) of the sovereign authority;\n(ii) of official bodies and tribunals; and\n(iii) of public officers, legislative, judicial and executive of India or of a foreign country;\n(b) public records kept in any State or Union territory of private documents.\n(2) All other documents except the documents referred to in sub-section (1) are private.",
+    "section_number": "74",
+    "section_title": "Public and private documents",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 74, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_75",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 75: Certified copies of public documents.]\n\n75. Certified copies of public documents.—Every public officer having the custody of a public\ndocument, which any person has a right to inspect, shall give that person on demand a copy of it on\npayment of the legal fees therefor, together with a certificate written at the foot of such copy that it is a\ntrue copy of such document or part thereof, as the case may be, and such certificate shall be dated and\nsubscribed by such officer with his name and his official title, and shall be sealed, whenever such officer\nis authorised by law to make use of a seal; and such copies so certified shall be called certified copies.\nExplanation.—Any officer who, by the ordinary course of official duty, is authorised to deliver such\ncopies, shall be deemed to have the custody of such documents within the meaning of this section.",
+    "section_number": "75",
+    "section_title": "Certified copies of public documents",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 75, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_76",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 76: Proof of documents by production of certified copies.]\n\n76. Proof of documents by production of certified copies.—Such certified copies may be produced\nin proof of the contents of the public documents or parts of the public documents of which they purport to\nbe copies.",
+    "section_number": "76",
+    "section_title": "Proof of documents by production of certified copies",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 76, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_77",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 77: Proof of other official documents.]\n\n77. Proof of other official documents.—The following public documents may be proved as\nfollows: —\n\n(a) Acts, orders or notifications of the Central Government in any of its Ministries and\nDepartments or of any State Government or any Department of any State Government or Union\nterritory Administration—\n(i) by the records of the Departments, certified by the head of those Departments\nrespectively; or\n(ii) by any document purporting to be printed by order of any such Government;\n(b) the proceedings of Parliament or a State Legislature, by the journals of those bodies\nrespectively, or by published Acts or abstracts, or by copies purporting to be printed by order of the\nGovernment concerned;\n(c) proclamations, orders or Regulations issued by the President of India or the Governor of a\nState or the Administrator or Lieutenant Governor of a Union territory, by copies or extracts\ncontained in the Official Gazette;\n(d) the Acts of the Executive or the proceedings of the Legislature of a foreign country, by\njournals published by their authority, or commonly received in that country as such, or by a copy\ncertified under the seal of the country or sovereign, or by a recognition thereof in any Central Act;\n(e) the proceedings of a municipal or local body in a State, by a copy of such proceedings,\ncertified by the legal keeper thereof, or by a printed book purporting to be published by the authority\nof such body;\n(f) public documents of any other class in a foreign country, by the original or by a copy certified\nby the legal keeper thereof, with a certificate under the seal of a Notary Public, or of an Indian\nConsul or diplomatic agent, that the copy is duly certified by the officer having the legal custody of\nthe original, and upon proof of the character of the document according to the law of the foreign\ncountry.\nPresumptions as to documents",
+    "section_number": "77",
+    "section_title": "Proof of other official documents",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 77, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_78",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 78: Presumption as to genuineness of certified copies.]\n\n78. Presumption as to genuineness of certified copies.—(1) The Court shall presume to be genuine\nevery document purporting to be a certificate, certified copy or other document, which is by law declared\nto be admissible as evidence of any particular fact and which purports to be duly certified by any officer\nof the Central Government or of a State Government:\nProvided that such document is substantially in the form and purports to be executed in the manner\ndirected by law in that behalf.\n(2) The Court shall also presume that any officer by whom any such document purports to be signed\nor certified, held, when he signed it, the official character which he claims in such paper.",
+    "section_number": "78",
+    "section_title": "Presumption as to genuineness of certified copies",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 78, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_79",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 79: Presumption as to documents produced as record of evidence, etc.]\n\n79. Presumption as to documents produced as record of evidence, etc.—Whenever any document\nis produced before any Court, purporting to be a record or memorandum of the evidence, or of any part of\nthe evidence, given by a witness in a judicial proceeding or before any officer authorised by law to take\nsuch evidence or to be a statement or confession by any prisoner or accused person, taken in accordance\nwith law, and purporting to be signed by any Judge or Magistrate, or by any such officer as aforesaid, the\nCourt shall presume that—\n(i) the document is genuine;\n(ii) any statements as to the circumstances under which it was taken, purporting to be made by\nthe person signing it, are true; and\n(iii) such evidence, statement or confession was duly taken.",
+    "section_number": "79",
+    "section_title": "Presumption as to documents produced as record of evidence, etc",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 79, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_80",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 80: Presumption as to Gazettes, newspapers, and other documents.]\n\n80. Presumption as to Gazettes, newspapers, and other documents.—The Court shall presume the\ngenuineness of every document purporting to be the Official Gazette, or to be a newspaper or journal, and\n\nof every document purporting to be a document directed by any law to be kept by any person, if such\ndocument is kept substantially in the form required by law and is produced from proper custody.\nExplanation.—For the purposes of this section and section 92, document is said to be in proper\ncustody if it is in the place in which, and looked after by the person with whom such document is\nrequired to be kept; but no custody is improper if it is proved to have had a legitimate origin, or if the\ncircumstances of the particular case are such as to render that origin probable.",
+    "section_number": "80",
+    "section_title": "Presumption as to Gazettes, newspapers, and other documents",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 80, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_81",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 81: Presumption as to Gazettes in electronic or digital record.]\n\n81. Presumption as to Gazettes in electronic or digital record.—The Court shall presume the\ngenuineness of every electronic or digital record purporting to be the Official Gazette, or purporting to be\nelectronic or digital record directed by any law to be kept by any person, if such electronic or digital\nrecord is kept substantially in the form required by law and is produced from proper custody.\nExplanation.—For the purposes of this section and section 93 electronic records are said to be in\nproper custody if they are in the place in which, and looked after by the person with whom such\ndocument is required to be kept; but no custody is improper if it is proved to have had a legitimate origin,\nor the circumstances of the particular case are such as to render that origin probable.",
+    "section_number": "81",
+    "section_title": "Presumption as to Gazettes in electronic or digital record",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 81, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_82",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 82: Presumption as to maps or plans made by authority of Government.]\n\n82. Presumption as to maps or plans made by authority of Government.—The Court shall\npresume that maps or plans purporting to be made by the authority of the Central Government or any\nState Government were so made, and are accurate; but maps or plans made for the purposes of any cause\nmust be proved to be accurate.",
+    "section_number": "82",
+    "section_title": "Presumption as to maps or plans made by authority of Government",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 82, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_83",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 83: Presumption as to collections of laws and reports of decisions.]\n\n83. Presumption as to collections of laws and reports of decisions.—The Court shall presume the\ngenuineness of, every book purporting to be printed or published under the authority of the Government\nof any country, and to contain any of the laws of that country, and of every book purporting to contain\nreports of decisions of the Courts of such country.",
+    "section_number": "83",
+    "section_title": "Presumption as to collections of laws and reports of decisions",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 83, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_84",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 84: Presumption as to powers-of-attorney.]\n\n84. Presumption as to powers-of-attorney.—The Court shall presume that every document\npurporting to be a power-of-attorney, and to have been executed before, and authenticated by, a Notary\nPublic, or any Court, Judge, Magistrate, Indian Consul or Vice-Consul, or representative of the Central\nGovernment, was so executed and authenticated.",
+    "section_number": "84",
+    "section_title": "Presumption as to powers-of-attorney",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 84, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_85",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 85: Presumption as to electronic agreements.]\n\n85. Presumption as to electronic agreements.—The Court shall presume that every electronic\nrecord purporting to be an agreement containing the electronic or digital signature of the parties was so\nconcluded by affixing the electronic or digital signature of the parties.",
+    "section_number": "85",
+    "section_title": "Presumption as to electronic agreements",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 85, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_86",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 86: Presumption as to electronic records and electronic signatures.]\n\n86. Presumption as to electronic records and electronic signatures.—(1) In any proceeding\ninvolving a secure electronic record, the Court shall presume unless contrary is proved, that the secure\nelectronic record has not been altered since the specific point of time to which the secure status relates.\n(2) In any proceeding, involving secure electronic signature, the Court shall presume unless the\ncontrary is proved that—\n(a) the secure electronic signature is affixed by subscriber with the intention of signing or\napproving the electronic record;\n(b) except in the case of a secure electronic record or a secure electronic signature, nothing in this\nsection shall create any presumption, relating to authenticity and integrity of the electronic record or\nany electronic signature.",
+    "section_number": "86",
+    "section_title": "Presumption as to electronic records and electronic signatures",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 86, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_87",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 87: Presumption as to Electronic Signature Certificates.]\n\n87. Presumption as to Electronic Signature Certificates.—The Court shall presume, unless\ncontrary is proved, that the information listed in an Electronic Signature Certificate is correct, except for\ninformation specified as subscriber information which has not been verified, if the certificate was\naccepted by the subscriber.",
+    "section_number": "87",
+    "section_title": "Presumption as to Electronic Signature Certificates",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 87, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_88",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 88: Presumption as to certified copies of foreign judicial records.]\n\n88. Presumption as to certified copies of foreign judicial records.—(1) The Court may presume\nthat any document purporting to be a certified copy of any judicial record of any country beyond India is\ngenuine and accurate, if the document purports to be certified in any manner which is certified by any\nrepresentative of the Central Government in or for such country to be the manner commonly in use in that\ncountry for the certification of copies of judicial records.\n\n(2) An officer who, with respect to any territory or place outside India is a Political Agent therefor, as\ndefined in clause (43) of section 3 of the General Clauses Act, 1897 (10 of 1897), shall, for the purposes\nof this section, be deemed to be a representative of the Central Government in and for the country\ncomprising that territory or place.",
+    "section_number": "88",
+    "section_title": "Presumption as to certified copies of foreign judicial records",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 88, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_89",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 89: Presumption as to books, maps and charts.]\n\n89. Presumption as to books, maps and charts.—The Court may presume that any book to which it\nmay refer for information on matters of public or general interest, and that any published map or chart,\nthe statements of which are relevant facts, and which is produced for its inspection, was written and\npublished by the person, and at the time and place, by whom or at which it purports to have been written\nor published.",
+    "section_number": "89",
+    "section_title": "Presumption as to books, maps and charts",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 89, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_90",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 90: Presumption as to electronic messages.]\n\n90. Presumption as to electronic messages.—The Court may presume that an electronic message,\nforwarded by the originator through an electronic mail server to the addressee to whom the message\npurports to be addressed corresponds with the message as fed into his computer for transmission; but the\nCourt shall not make any presumption as to the person by whom such message was sent.",
+    "section_number": "90",
+    "section_title": "Presumption as to electronic messages",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 90, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_91",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 91: Presumption as to due execution, etc., of documents not produced.]\n\n91. Presumption as to due execution, etc., of documents not produced.—The Court shall presume\nthat every document, called for and not produced after notice to produce, was attested, stamped and\nexecuted in the manner required by law.",
+    "section_number": "91",
+    "section_title": "Presumption as to due execution, etc., of documents not produced",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 91, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_92",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 92: Presumption as to documents thirty years old.]\n\n92. Presumption as to documents thirty years old.—Where any document, purporting or proved to\nbe thirty years old, is produced from any custody which the Court in the particular case considers proper,\nthe Court may presume that the signature and every other part of such document, which purports to be in\nthe handwriting of any particular person, is in that person’s handwriting, and, in the case of a document\nexecuted or attested, that it was duly executed and attested by the persons by whom it purports to be\nexecuted and attested.\nExplanation.—The Explanation to section 80 shall also apply to this section.\nIllustrations.\n(a) A has been in possession of landed property for a long time. He produces from his custody deeds\nrelating to the land showing his titles to it. The custody shall be proper.\n(b) A produces deeds relating to landed property of which he is the mortgagee. The mortgagor is in\npossession. The custody shall be proper.\n(c) A, a connection of B, produces deeds relating to lands in B's possession, which were deposited\nwith him by B for safe custody. The custody shall be proper.",
+    "section_number": "92",
+    "section_title": "Presumption as to documents thirty years old",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 92, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_93",
+    "text": "[Context: This section is from BSA 2023, CHAPTER V OF DOCUMENTARY EVIDENCE. It covers Section 93: Presumption as to electronic records five years old.]\n\n93. Presumption as to electronic records five years old.—Where any electronic record, purporting\nor proved to be five years old, is produced from any custody which the Court in the particular case\nconsiders proper, the Court may presume that the electronic signature which purports to be the electronic\nsignature of any particular person was so affixed by him or any person authorised by him in this behalf.\nExplanation.—The Explanation to section 81 shall also apply to this section.",
+    "section_number": "93",
+    "section_title": "Presumption as to electronic records five years old",
+    "chapter": "CHAPTER V OF DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 93, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_94",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 94: Evidence of terms of contracts, grants and other dispositions of property reduced to form of.]\n\n94. Evidence of terms of contracts, grants and other dispositions of property reduced to form of\ndocument.—When the terms of a contract, or of a grant, or of any other disposition of property, have\nbeen reduced to the form of a document, and in all cases in which any matter is required by law to be\nreduced to the form of a document, no evidence shall be given in proof of the terms of such contract,\ngrant or other disposition of property, or of such matter, except the document itself, or secondary\nevidence of its contents in cases in which secondary evidence is admissible under the provisions\nhereinbefore contained.\nException 1.—When a public officer is required by law to be appointed in writing, and when it is\nshown that any particular person has acted as such officer, the writing by which he is appointed need not\nbe proved.\n\nException 2.—Wills admitted to probate in India may be proved by the probate.\nExplanation 1.—This section applies equally to cases in which the contracts, grants or dispositions of\nproperty referred to are contained in one document, and to cases in which they are contained in more\ndocuments than one.\nExplanation 2.—Where there are more originals than one, one original only need be proved.\nExplanation 3.—The statement, in any document whatever, of a fact other than the facts referred to in\nthis section, shall not preclude the admission of oral evidence as to the same fact.\nIllustrations.\n(a) If a contract be contained in several letters, all the letters in which it is contained must be proved.\n(b) If a contract is contained in a bill of exchange, the bill of exchange must be proved.\n(c) If a bill of exchange is drawn in a set of three, one only need be proved.\n(d) A contracts, in writing, with B, for the delivery of indigo upon certain terms. The contract\nmentions the fact that B had paid A the price of other indigo contracted for verbally on another occasion.\nOral evidence is offered that no payment was made for the other indigo. The evidence is admissible.\n(e) A gives B a receipt for money paid by B. Oral evidence is offered of the payment. The evidence is\nadmissible.",
+    "section_number": "94",
+    "section_title": "Evidence of terms of contracts, grants and other dispositions of property reduced to form of",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 94, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_95",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 95: Exclusion of evidence of oral agreement.]\n\n95. Exclusion of evidence of oral agreement.—When the terms of any such contract, grant or other\ndisposition of property, or any matter required by law to be reduced to the form of a document, have been\nproved according to section 94, no evidence of any oral agreement or statement shall be admitted, as\nbetween the parties to any such instrument or their representatives in interest, for the purpose of\ncontradicting, varying, adding to, or subtracting from, its terms:\nProvided that any fact may be proved which would invalidate any document, or which would entitle\nany person to any decree or order relating thereto; such as fraud, intimidation, illegality, want of due\nexecution, want of capacity in any contracting party, want or failure of consideration, or mistake in fact\nor law:\nProvided further that the existence of any separate oral agreement as to any matter on which a\ndocument is silent, and which is not inconsistent with its terms, may be proved. In considering whether or\nnot this proviso applies, the Court shall have regard to the degree of formality of the document:\nProvided also that the existence of any separate oral agreement, constituting a condition precedent to\nthe attaching of any obligation under any such contract, grant or disposition of property, may be proved:\nProvided also that the existence of any distinct subsequent oral agreement to rescind or modify any\nsuch contract, grant or disposition of property, may be proved, except in cases in which such contract,\ngrant or disposition of property is by law required to be in writing, or has been registered according to the\nlaw in force for the time being as to the registration of documents:\nProvided also that any usage or custom by which incidents not expressly mentioned in any contract\nare usually annexed to contracts of that description, may be proved:\nProvided also that the annexing of such incident would not be repugnant to, or inconsistent with, the\nexpress terms of the contract:\nProvided also that any fact may be proved which shows in what manner the language of a document\nis related to existing facts.\nIllustrations.\n(a) A policy of insurance is effected on goods “in ships from Kolkata to Visakhapatnam”. The goods\nare shipped in a particular ship which is lost. The fact that particular ship was orally excepted from the\npolicy, cannot be proved.\n\n(b) A agrees absolutely in writing to pay B one thousand rupees on the 1st March, 2023. The fact\nthat, at the same time, an oral agreement was made that the money should not be paid till the 31st March,\n2023, cannot be proved.\n(c) An estate called “the Rampur tea estate” is sold by a deed which contains a map of the property\nsold. The fact that land not included in the map had always been regarded as part of the estate and was\nmeant to pass by the deed cannot be proved.\n(d) A enters into a written contract with B to work certain mines, the property of B, upon certain\nterms. A was induced to do so by a misrepresentation of B's as to their value. This fact may be proved.\n(e) A institutes a suit against B for the specific performance of a contract, and also prays that the\ncontract may be reformed as to one of its provisions, as that provision was inserted in it by mistake. A\nmay prove that such a mistake was made as would by law entitle him to have the contract reformed.\n(f) A orders goods of B by a letter in which nothing is said as to the time of payment, and accepts the\ngoods on delivery. B sues A for the price. A may show that the goods were supplied on credit for a term\nstill unexpired.\n(g) A sells B a horse and verbally warrants him sound. A gives B a paper in these words— “Bought\nof A a horse for thirty thousand rupees”. B may prove the verbal warranty.\n(h) A hires lodgings of B, and gives B a card on which is written— “Rooms, ten thousand rupees a\nmonth”. A may prove a verbal agreement that these terms were to include partial board. A hires lodging\nof B for a year, and a regularly stamped agreement, drawn up by an advocate, is made between them. It is\nsilent on the subject of board. A may not prove that board was included in the term verbally.\n(i) A applies to B for a debt due to A by sending a receipt for the money. B keeps the receipt and does\nnot send the money. In a suit for the amount, A may prove this.\n(j) A and B make a contract in writing to take effect upon the happening of a certain contingency.\nThe writing is left with B who sues A upon it. A may show the circumstances under which it was\ndelivered.",
+    "section_number": "95",
+    "section_title": "Exclusion of evidence of oral agreement",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 95, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_96",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 96: Exclusion of evidence to explain or amend ambiguous document.]\n\n96. Exclusion of evidence to explain or amend ambiguous document.—When the language used\nin a document is, on its face, ambiguous or defective, evidence may not be given of facts which would\nshow its meaning or supply its defects.\nIllustrations.\n(a) A agrees, in writing, to sell a horse to B for “one lakh rupees or one lakh fifty thousand rupees”.\nEvidence cannot be given to show which price was to be given.\n(b) A deed contains blanks. Evidence cannot be given of facts which would show how they were\nmeant to be filled.",
+    "section_number": "96",
+    "section_title": "Exclusion of evidence to explain or amend ambiguous document",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 96, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_97",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 97: Exclusion of evidence against application of document to existing facts.]\n\n97. Exclusion of evidence against application of document to existing facts.—When language\nused in a document is plain in itself, and when it applies accurately to existing facts, evidence may not be\ngiven to show that it was not meant to apply to such facts.\nIllustration.\nA sells to B, by deed, “my estate at Rampur containing one hundred bighas”. A has an estate at\nRampur containing one hundred bighas. Evidence may not be given of the fact that the estate meant to be\nsold was one situated at a different place and of a different size.",
+    "section_number": "97",
+    "section_title": "Exclusion of evidence against application of document to existing facts",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 97, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_98",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 98: Evidence as to document unmeaning in reference to existing facts.]\n\n98. Evidence as to document unmeaning in reference to existing facts.—When language used in a\ndocument is plain in itself, but is unmeaning in reference to existing facts, evidence may be given to\nshow that it was used in a peculiar sense.\n\nIllustration.\nA sells to B, by deed, “my house in Kolkata”. A had no house in Kolkata, but it appears that he had a\nhouse at Howrah, of which B had been in possession since the execution of the deed. These facts may be\nproved to show that the deed related to the house at Howrah.",
+    "section_number": "98",
+    "section_title": "Evidence as to document unmeaning in reference to existing facts",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 98, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_99",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 99: Evidence as to application of language which can apply to one only of several persons.]\n\n99. Evidence as to application of language which can apply to one only of several persons.—\nWhen the facts are such that the language used might have been meant to apply to any one, and could not\nhave been meant to apply to more than one, of several persons or things, evidence may be given of facts\nwhich show which of those persons or things it was intended to apply to.\nIllustrations.\n(a) A agrees to sell to B, for one thousand rupees, “my white horse”. A has two white horses.\nEvidence may be given of facts which show which of them was meant.\n(b) A agrees to accompany B to Ramgarh. Evidence may be given of facts showing whether Ramgarh\nin Rajasthan or Ramgarh in Uttarakhand was meant.",
+    "section_number": "99",
+    "section_title": "Evidence as to application of language which can apply to one only of several persons",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 99, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_100",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 100: Evidence as to application of language to one of two sets of facts, to neither of which the.]\n\n100. Evidence as to application of language to one of two sets of facts, to neither of which the\nwhole correctly applies.—When the language used applies partly to one set of existing facts, and partly\nto another set of existing facts, but the whole of it does not apply correctly to either, evidence may be\ngiven to show to which of the two it was meant to apply.\nIllustration.\nA agrees to sell to B “my land at X in the occupation of Y”. A has land at X, but not in the\noccupation of Y, and he has land in the occupation of Y but it is not at X. Evidence may be given of facts\nshowing which he meant to sell.",
+    "section_number": "100",
+    "section_title": "Evidence as to application of language to one of two sets of facts, to neither of which the",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 100, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_101",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 101: Evidence as to meaning of illegible characters, etc.]\n\n101. Evidence as to meaning of illegible characters, etc.—Evidence may be given to show the\nmeaning of illegible or not commonly intelligible characters, of foreign, obsolete, technical, local and\nregional expressions, of abbreviations and of words used in a peculiar sense.\nIllustration.\nA, sculptor, agrees to sell to B, “all my mods”. A has both models and modelling tools. Evidence\nmay be given to show which he meant to sell.",
+    "section_number": "101",
+    "section_title": "Evidence as to meaning of illegible characters, etc",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 101, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_102",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 102: Who may give evidence of agreement varying terms of document.]\n\n102. Who may give evidence of agreement varying terms of document.—Persons who are not\nparties to a document, or their representatives in interest, may give evidence of any facts tending to show\na contemporaneous agreement varying the terms of the document.\nIllustration.\nA and B make a contract in writing that B shall sell A certain cotton, to be paid for on delivery. At\nthe same time, they make an oral agreement that three months’ credit shall be given to A. This could not\nbe shown as between A and B, but it might be shown by C, if it affected his interests.",
+    "section_number": "102",
+    "section_title": "Who may give evidence of agreement varying terms of document",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 102, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_103",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE. It covers Section 103: Saving of provisions of Indian Succession Act relating to wills.]\n\n103. Saving of provisions of Indian Succession Act relating to wills.—Nothing in this Chapter\nshall be taken to affect any of the provisions of the Indian Succession Act, 1925 (39 of 1925) as to the\nconstruction of wills.\nPART IV\nPRODUCTION AND EFFECT OF EVIDENCE",
+    "section_number": "103",
+    "section_title": "Saving of provisions of Indian Succession Act relating to wills",
+    "chapter": "CHAPTER VI OF THE EXCLUSION OF ORAL EVIDENCE BY DOCUMENTARY EVIDENCE",
+    "act": "BSA 2023",
+    "source_label": "Section 103, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_104",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 104: Burden of proof.]\n\n104. Burden of proof.—Whoever desires any Court to give judgment as to any legal right or liability\ndependent on the existence of facts which he asserts must prove that those facts exist, and when a person\nis bound to prove the existence of any fact, it is said that the burden of proof lies on that person.\n\nIllustrations.\n(a) A desires a Court to give judgment that B shall be punished for a crime which A says B has\ncommitted. A must prove that B has committed the crime.\n(b) A desires a Court to give judgment that he is entitled to certain land in the possession of B, by\nreason of facts which he asserts, and which B denies, to be true. A must prove the existence of those\nfacts.",
+    "section_number": "104",
+    "section_title": "Burden of proof",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 104, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_105",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 105: On whom burden of proof lies.]\n\n105. On whom burden of proof lies.—The burden of proof in a suit or proceeding lies on that\nperson who would fail if no evidence at all were given on either side.\nIllustrations.\n(a) A sues B for land of which B is in possession, and which, as A asserts, was left to A by the will of\nC, B's father. If no evidence were given on either side, B would be entitled to retain his possession.\nTherefore, the burden of proof is on A.\n(b) A sues B for money due on a bond. The execution of the bond is admitted, but B says that it was\nobtained by fraud, which A denies. If no evidence were given on either side, A would succeed, as the\nbond is not disputed and the fraud is not proved. Therefore, the burden of proof is on B.",
+    "section_number": "105",
+    "section_title": "On whom burden of proof lies",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 105, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_106",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 106: Burden of proof as to particular fact.]\n\n106. Burden of proof as to particular fact.—The burden of proof as to any particular fact lies on\nthat person who wishes the Court to believe in its existence, unless it is provided by any law that the\nproof of that fact shall lie on any particular person.\nIllustration.\nA prosecutes B for theft, and wishes the Court to believe that B admitted the theft to C. A must prove\nthe admission. B wishes the Court to believe that, at the time in question, he was elsewhere. He must\nprove it.",
+    "section_number": "106",
+    "section_title": "Burden of proof as to particular fact",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 106, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_107",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 107: Burden of proving fact to be proved to make evidence admissible.]\n\n107. Burden of proving fact to be proved to make evidence admissible.—The burden of proving\nany fact necessary to be proved in order to enable any person to give evidence of any other fact is on the\nperson who wishes to give such evidence.\nIllustrations.\n(a) A wishes to prove a dying declaration by B. A must prove B's death.\n(b) A wishes to prove, by secondary evidence, the contents of a lost document. A must prove that the\ndocument has been lost.",
+    "section_number": "107",
+    "section_title": "Burden of proving fact to be proved to make evidence admissible",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 107, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_108",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 108: Burden of proving that case of accused comes within exceptions.]\n\n108. Burden of proving that case of accused comes within exceptions.—When a person is accused\nof any offence, the burden of proving the existence of circumstances bringing the case within any of the\nGeneral Exceptions in the Bharatiya Nyaya Sanhita, 2023 or within any special exception or proviso\ncontained in any other part of the said Sanhita, or in any law defining the offence, is upon him, and the\nCourt shall presume the absence of such circumstances.\nIllustrations.\n(a) A, accused of murder, alleges that, by reason of unsoundness of mind, he did not know the nature\nof the act. The burden of proof is on A.\n(b) A, accused of murder, alleges that, by grave and sudden provocation, he was deprived of the\npower of self-control. The burden of proof is on A.\n(c) Section 117 of the Bharatiya Nyaya Sanhita, 2023 provides that whoever, except in the case\nprovided for by sub-section (2) of section 122, voluntarily causes grievous hurt, shall be subject to certain\npunishments. A is charged with voluntarily causing grievous hurt under section 117. The burden of\nproving the circumstances bringing the case under sub-section (2) of section 122 lies on A.",
+    "section_number": "108",
+    "section_title": "Burden of proving that case of accused comes within exceptions",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 108, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_109",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 109: Burden of proving fact especially within knowledge.]\n\n109. Burden of proving fact especially within knowledge.—When any fact is especially within the\nknowledge of any person, the burden of proving that fact is upon him.\nIllustrations.\n(a) When a person does an act with some intention other than that which the character and\ncircumstances of the act suggest, the burden of proving that intention is upon him.\n(b) A is charged with travelling on a railway without a ticket. The burden of proving that he had a\nticket is on him.",
+    "section_number": "109",
+    "section_title": "Burden of proving fact especially within knowledge",
+    "chapter": "CHAPTER VII OF THE BURDEN OF PROOF",
+    "act": "BSA 2023",
+    "source_label": "Section 109, BSA 2023"
+  },
+  {
+    "chunk_id": "BSA_110",
+    "text": "[Context: This section is from BSA 2023, CHAPTER VII OF THE BURDEN OF PROOF. It covers Section 110: Burden of proving death of person known to have been alive within thirty years.]\n\n110. Burden of proving death of person known to ha
+
+Content truncated to fit the hf_fs output budget after 76202 bytes. Resume with offset 156202.

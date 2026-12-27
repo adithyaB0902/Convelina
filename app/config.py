@@ -22,6 +22,7 @@ MIN_OCR_CONFIDENCE = float(os.getenv("MIN_OCR_CONFIDENCE", "80"))
 SIMILARITY_FLOOR = 0.55
 MAX_UPLOAD = 10 * 1024 * 1024
 MAX_PDF_PAGES = 3
+OCR_JOBS = int(os.getenv("OCR_JOBS", "") or min(3, os.cpu_count() or 1))     # files read at the same time
 MAX_DOCUMENTS = int(os.getenv("MAX_DOCUMENTS", "30"))        # per account
 # Officers and admins must use an authenticator app. On by default in production.
 REQUIRE_MFA = os.getenv("REQUIRE_MFA", "1" if ENV == "production" else "0") == "1"

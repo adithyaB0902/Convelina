@@ -1,0 +1,46 @@
+{
+ "weights": {
+  "bm25": 0.25,
+  "letters": 0,
+  "neural": 1
+ },
+ "floor": 0.3967992722988129,
+ "test": {
+  "bm25": {
+   "questions": 80,
+   "top1": 0.325,
+   "top3": 0.5125,
+   "top10": 0.7,
+   "mrr": 0.4428064751391987
+  },
+  "letters": {
+   "questions": 80,
+   "top1": 0.3,
+   "top3": 0.4625,
+   "top10": 0.6625,
+   "mrr": 0.4228525395315884
+  },
+  "neural": {
+   "questions": 80,
+   "top1": 0.6875,
+   "top3": 0.85,
+   "top10": 0.975,
+   "mrr": 0.7834317765567766
+  },
+  "combined": {
+   "questions": 80,
+   "top1": 0.625,
+   "top3": 0.825,
+   "top10": 0.9625,
+   "mrr": 0.7472258913048387
+  }
+ },
+ "refusal": {
+  "off_topic_test_refused": 18,
+  "of": 26,
+  "law_test_refused": 7,
+  "of_law": 80,
+  "dev_off_refused": 13,
+  "of_dev_off": 18
+ }
+}

@@ -6,7 +6,7 @@ questions, and the best view counts. Below the floor nothing is generated."""
 import json, re, urllib.request
 import numpy as np
 from sklearn.feature_extraction.text import HashingVectorizer
-from . import config, voice
+from . import config, retriever, voice
 from .masking import mask_aadhaar
 
 FALLBACK = "Assistant service is not currently available. Please try again later."
@@ -60,6 +60,15 @@ def from_guide(question):
     text = f"{g['name']}. " + " ".join(f"{n}. {s}" for n, s in enumerate(g["steps"], 1)) + " Carry: " + "; ".join(g["carry"]) + "."
     return {"answered": True, "guidance": text, "mode": "guide", "confidence": 1,
             "citations": [{"id": g["id"], "title": l["title"], "source": l["url"], "source_type": l["kind"], "checked": GUIDE_CHECKED if g["sourced"] else "not yet"} for l in g["links"]]}
+
+# never answered from the guide: money, timing and tracking are not in it
+_NOT_GUIDE = r"\bfees?\b|\bcost|price|charge|how long|how many|status|\bloan|balance|appointment|slot|\botp\b.*(not|never) (come|receiv)"
+ASPECT_FLOOR = 0.5
+# Precautions and law have no rule of their own, so plain wording for them goes straight to the guide.
+_ASKS = {"dont": r"not (to )?do|don'?ts?\b|avoid|careful|precaution|common mistake|koodadhu|\btips\b",
+         "law": r"\blaws?\b|\bact\b|legal (rule|basis)|sattam|government order"}
+# Guide fallback only for correction questions, never for getting a new document or account.
+_FIXING = r"chang|correct|fix|wrong|mistake|mismatch|spell|updat|rectif|thapp?u|\bmaath|\bmath"
 
 # rules that answer one situation only
 _NEEDS = {"voter-replace": r"lost|misplac|damag|torn|replace|duplicate|form ?8"}
@@ -129,6 +138,11 @@ def ask(question, llm=None):
     if re.search(_HARMFUL, question.lower()):
         return {"answered": False, "guidance": "I cannot help with making a false record or getting into someone else's. "
                 "For your own record, ask about the correction you need.", "citations": [], "confidence": 0}
+    # What to carry, what to avoid and which law: answered from the guide passage for that document.
+    kind, sure = retriever.intent(question)
+    if kind in _ASKS and re.search(_ASKS[kind], question.lower()) and not re.search(_NOT_GUIDE, question.lower()):
+        found = retriever.answer(question, kind)
+        if found: return found
     guided = from_guide(question)
     if guided: return guided
     hits = [h for h in search(question, limit=len(CHUNKS)) if on_topic(question, h[0])]
@@ -139,6 +153,11 @@ def ask(question, llm=None):
     elif hits and hits[0][1] < config.SIMILARITY_FLOOR:
         hits = []
     if not hits:
+        # no rule fits: the guide may still say how to correct a named document, or what to carry for it
+        q = question.lower()
+        if kind in ("steps", "carry") and sure >= ASPECT_FLOOR and re.search(_FIXING, q) and not re.search(_NOT_GUIDE, q):
+            found = retriever.answer(question, kind)
+            if found: return found
         return {"answered": False, "guidance": OUT_OF_SCOPE, "citations": [], "confidence": 0}
     chunk, score = hits[0]
     text, mode = chunk["text"], "extract"

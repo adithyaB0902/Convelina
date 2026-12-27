@@ -7,6 +7,7 @@ WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app app
+COPY data/corpus*.jsonl data/
 RUN useradd -u 10001 appuser && mkdir -m 700 keys && chown appuser keys
 USER appuser
 EXPOSE 8000

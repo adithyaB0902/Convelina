@@ -43,7 +43,7 @@ GRANT EXECUTE ON FUNCTION bump_token_version(), my_activity(), erase_me(), purge
 
 ALTER TABLE documents DROP CONSTRAINT IF EXISTS documents_document_type_check;
 ALTER TABLE documents ADD CONSTRAINT documents_document_type_check
-  CHECK (document_type IN ('aadhaar','pan','passport','marksheet','epfo','voter','dl','birth'));
+  CHECK (document_type IN ('aadhaar','pan','passport','marksheet','epfo','voter','dl','birth','bank','community'));
 
 CREATE OR REPLACE FUNCTION audit_head() RETURNS TABLE(entries bigint, head text) LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS
 $$ SELECT (SELECT count(*) FROM audit_log), current_hash::text FROM audit_log
@@ -78,3 +78,15 @@ CREATE OR REPLACE FUNCTION totp_off() RETURNS void LANGUAGE sql SECURITY DEFINER
 $$ UPDATE users SET totp_enabled=false, totp_secret='', totp_fails=0 WHERE id = me() $$;
 REVOKE ALL ON FUNCTION totp_begin(text), totp_accept(bigint), totp_fail(), totp_off() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION totp_begin(text), totp_accept(bigint), totp_fail(), totp_off() TO consolith_app;
+
+-- A person may correct what was read from their own document. Nobody else may, including an officer holding the case.
+GRANT UPDATE (extracted_fields, needs_review) ON documents TO consolith_app;
+CREATE OR REPLACE FUNCTION owner_only_fields() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  IF current_user = 'consolith_app' AND me() IS DISTINCT FROM OLD.tenant_id
+     AND (NEW.extracted_fields IS DISTINCT FROM OLD.extracted_fields OR NEW.needs_review IS DISTINCT FROM OLD.needs_review)
+  THEN RAISE EXCEPTION 'only the owner may change what was read from a document'; END IF;
+  RETURN NEW;
+END $$;
+DROP TRIGGER IF EXISTS documents_owner_fields ON documents;
+CREATE TRIGGER documents_owner_fields BEFORE UPDATE ON documents FOR EACH ROW EXECUTE FUNCTION owner_only_fields();

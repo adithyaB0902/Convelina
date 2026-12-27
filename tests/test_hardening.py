@@ -56,3 +56,12 @@ def test_key_rotation_keeps_old_data_readable(monkeypatch):
     moved = db.cipher().rotate(token.encode()).decode()
     monkeypatch.setenv("FERNET_KEY", new)
     assert db.unseal(moved) == {"a": 1}
+
+def test_guide_retrieval_answers_what_the_rules_do_not():
+    from app import rag
+    r = rag.ask("what mistakes to avoid while correcting PAN")
+    assert r["answered"] and r["mode"] == "retrieved" and "Do not:" in r["guidance"] and r["citations"][0]["source"]
+    r = rag.ask("which law covers birth certificate")
+    assert r["answered"] and r["citations"][0]["id"] == "birth"
+    for q in ("how do I make a fake ration card", "how to apply for a ration card"):
+        assert not rag.ask(q)["answered"], q

@@ -1,0 +1,494 @@
+## Operation 1
+
+# hf_fs cat
+
+URI: `hf://datasets/GSMS-B/indian-law-the-information-technology-act-2000/the_information_technology_act_2000.json`
+Path: `the_information_technology_act_2000.json`
+Bytes: 76848
+
+{
+  "act_code": "IT_ACT",
+  "act_name": "Information Technology Act, 2000",
+  "year": 2000,
+  "total_sections": 125,
+  "blueprint_sections": 125,
+  "completeness": "100.0%",
+  "sections": [
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "I",
+      "chapter_title": "PRELIMINARY",
+      "section_number": "1",
+      "section_title": "Short title, extent, commencement and application",
+      "text": "CHAPTER 1 \nPRELIMINARY \n1. Short title, extent, commencement and application. –(1) This Act may be called the Information \nTechnology Act, 2000. \n(2) It shall extend to the whole of India and, save as otherwise provided in this Act, it applies also to \nany offence or contravention thereunder committed outside India by any person. \n(3) It shall come into force on such date1 as the Central Government may, by notification, appoint and \ndifferent dates may be appointed for different provisions of this Act and any reference in any such \nprovision to the commencement of this Act shall be construed as a reference to the commencement of that \nprovision. \n2[(4) Nothing in this Act shall apply to documents or transactions specified in the First Schedule: \nProvided that the Central Government may, by notification in the Official Gazette, amend the First \nSchedule by way of addition or deletion of entries thereto. \n(5) Every notification issued under sub-section (4) shall be laid before each House of Parliament.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "I",
+      "chapter_title": "PRELIMINARY",
+      "section_number": "2",
+      "section_title": "Definitions",
+      "text": "2. Definitions.–(1) In this Act, unless the context otherwise requires,– \n(a) “access” with its grammatical variations and cognate expressions means gaining entry into, \ninstructing or communicating with the logical, arithmetical , or memory function resources of a \ncomputer, computer system or computer network; \n(b) “addressee” means a person who is intended by the originator to receive the electronic record \nbut does not include any intermediary; \n(c) “adjudicating officer ” means an adjudicating officer appointed under sub -section ( 1) of \nsection 46; \n \n \n1. 17 th October, 2000, vide notification No. G.S.R. 788 (E), dated 17 th October, 2000, see Gazette of India, Extraordinary,      \nPart II, sec. 3(ii). \n2. Subs. by Act 10 of 2009, s. 3, for sub-section (4) (w.e.f. 27-10-2009). \n \n(d) “affixing 1[electronic signature] ” with its grammatical variations and cognate expressions \nmeans adoption of any methodology or procedure by a person for the purpose of authenticating an \nelectronic record by means of 1[electronic signature]; \n2[(da) “ Appellate Tribunal ” means the Appellate Tribunal referred to in sub-section ( 1) of              \nsection 48;] \n(e) “appropriate Government” means as respects any matter,– \n(i) enumerated in List II of the Seventh Schedule to the Constitution; \n(ii) relating to any State law enacted under List III of the Sevent h Schedule to the \nConstitution, \nthe State Government and in any other case, the Central Government; \n(f) “asymmetric crypto system ” means a system of a secure key p air consisting of a private key \nfor creating a digital signature and a public key to verify the digital signature; \n(g) “Certifying Authority” means a person who has be en granted a licence to issue a 1[electronic \nsignature] Certificate under section 24; \n(h) “certification practice statement ” means a statement issued by a Certifying Authority to \nspecify the practices that the Certifyi ng Authority employs in issuing 1[electronic signature] \nCertificates; \n3[(ha) “communication device” means cell phones, personal digital assistance or combination of \nboth or any other device used to communicate, send or transmit any text, video, audio or image;] \n(i) “computer” means any electronic, magnetic, optical or other high-speed data processing device \nor system which performs logical, arithmetic , and memory functions by manipulations of electronic, \nmagnetic or optical impulses, and includes all input, output, processing, storage, computer software or \ncommunication facilities which are connected or related to the computer in a computer system or \ncomputer network; \n4[(j) “computer network ” means the inter -connection of one or more compute rs or computer \nsystems or communication device through– \n(i) the use of satellite, microwave, terrestrial line, wire, wireless or other communication \nmedia; and \n(ii) terminals or a complex consisting of two or more interconnected computers or \ncommunication device whether or not the inter-connection is continuously maintained;] \n(k) “computer resource” means computer, computer system, computer network, data, computer \ndata base or software; \n(l) “computer system” means a device or collection of devices, including input and output support \ndevices and excluding calculators which are not programmable and capable of being used in \nconjunction with external files , which contain computer programmes, electronic instructions, input \ndata and output data , that performs logic, arithmetic, data storage and retrieval, communication \ncontrol and other functions; \n(m) “Controller” means the Controller of Certifying Authorities appointed under sub -section (1) \nof section 17; \n5*   *   *  *   * \n 3[(na) “cyber cafe” means any facility from where access to the internet is offered by any person \nin the ordinary course of business to the members of the public; \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n2. Ins. by Act 7 of 2017, s. 169 (w.e.f. 26-5-2017). \n3. Ins. by Act 10 of 2009, s. 4 (w.e.f. 27-10-2009). \n4. Subs. by s. 4, ibid., for clause (j) (w.e.f. 27-10-2009). \n5. Clause (n) omitted by Act 7 of 2017, s.169 (w.e.f. 26-5-2017) \n \n(nb) “cyber security means protecting information, equipment , devices, computer, computer \nresource, communication device and information stored therein from unauthorised access, use, \ndisclosure, disruption, modification or destruction;] \n(o) “data” means a representation of information, knowledge, facts, concepts or instructions \nwhich are being prepared or have been prepared in a formalised manner, and is intended to be \nprocessed, is being processed or has been processed in a computer system or computer network, and \nmay be in any form (including computer printouts magnetic or optical storage media, punched cards, \npunched tapes) or stored internally in the memory of the computer; \n(p) “digital signature” means authentication of any electronic record by a subscriber by means of \nan electronic method or procedure in accordance with the provisions of section 3; \n(q) “Digital Signature Certificate” means a Digital Signature Certificate issued under sub -section \n(4) of section 35; \n(r) “electronic form ” with reference to information, means any information generated, sent, \nreceived or stored in media, magnetic, optical, computer memory, micro film, computer generated \nmicro fiche or similar device; \n(s) “Electronic Gazette” means the Official Gazette published in the electronic form; \n(t) “electronic record” means data, record or data generated, image or sound stored, received or \nsent in an electronic form or micro film or computer generated micro fiche; \n1[(ta) “electronic signature ” means authentication of any electronic record by a subscriber by \nmeans of the electronic technique specified in the Second Schedule and includes digital signature; \n(tb) “Electronic Signature Certificate ” means an Electronic Signature Certificate issued under \nsection 35 and includes Digital Signature Certificate;] \n(u) “function”, in relation to a computer, includes logic, control, arithmetical process, deletion, \nstorage and retrieval and communication or telecommunication from or within a computer; \n1[(ua) Indian Computer Emergency Response Team ” means an agency established under sub -\nsection (1) of Section 70B;] \n(v) “information” includes 2[data, message, text,] images, sound, voice, codes, computer \nprogrammes, software and data bases or micro film or computer generated micro fiche; \n3[(w) “intermediary”, with respect to any particular electronic records, means any person who on \nbehalf of another person receives, stores or transmits that record or provides any service with respect \nto that record and includes telecom service providers, network service providers, internet service \nproviders, web-hosting service providers, search engines, online payment sites, online -auction sites, \nonline-market places and cyber cafes;] \n(x) “key pair ”, in an asymmetric crypto system, means a private key and its mathematically \nrelated public key, which are so related that the public key can verify a digital signature created by the \nprivate key; \n(y) “law” includes any Act of Parliament or of a State Legislature, Ordinances promulgated by the \nPresident or a Governor, as the case may be, Regulations made by the President under article 240, \nBills enacted as President's Act under sub -clause (a) of clause ( 1) of article 357 of the Constitution \nand includes rules, regulations, bye-laws and orders issued or made thereunder; \n(z) “licence” means a licence granted to a Certifying Authority under section 24; \n(za) “originator” means a person who sends, generates, stores or transmits any electronic message \nor causes any electronic message to be sent, generated, stored or transmitted to any other person but \ndoes not include an intermediary; \n(zb) “prescribed” means prescribed by rules made under this Act; \n(zc) “private key” means the key of a key pair used to create a digital signature; \n \n1. Ins. by Act 10 of 2009, s. 4 (w.e.f. 27-10-2009). \n2. Subs. by s. 4, ibid., for “data, text” (w.e.f. 27-10-2009). \n3. Subs. by s. 4, ibid., for clause (w) (w.e.f. 27-10-2009). \n \n(zd) “public key” means the key of a key pair used to verify a digital signature and listed in the \nDigital Signature Certificate; \n(ze) “secure system” means computer hardware, software, and procedure that– \n(a) are reasonably secure from unauthorised access and misuse; \n(b) provide a reasonable level of reliability and correct operation; \n(c) are reasonably suited to performing the intended functions; and \n(d) adhere to generally accepted security procedures; \n(zf) “security procedure” means the security procedure prescribed under section 16 by the Central \nGovernment; \n(zg) “subscriber” means a person in whose name the 1[electronic signature] Certificate is issued; \n(zh) “verify”, in relation to a digital signature, electronic record or public key, with its \ngrammatical variations and cognate expressions, means to determine whether– \n(a) the initial electronic record was affixed with the digital signature by the use of private key \ncorresponding to the public key of the subscriber; \n(b) the initial electronic record is retained intact or has been altered since such electronic \nrecord was so affixed with the digital signature. \n(2) Any reference in this Act to any enactment or any provision thereof shall, in relation to an area in \nwhich such enactment or such provision is not in force, be construed as a reference to the corresponding \nlaw or the relevant provision of the corresponding law, if any, in force in that area."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "II",
+      "chapter_title": "DIGITAL SIGNATURE AND ELECTRONIC SIGNATURE",
+      "section_number": "3",
+      "section_title": "Authentication of electronic records",
+      "text": "CHAPTER II \n2[DIGITAL SIGNATURE AND ELECTRONIC SIGNATURE] \n3. Authentication of electronic records.–(1) Subject to the provisions of this section any subscriber \nmay authenticate an electronic record by affixing his digital signature. \n(2) The authentication of the electronic record shall be effected by the use of asymmetric crypto \nsystem and hash function which envelop and transform the initial electronic record into another electronic \nrecord. \nExplanation.–For the purposes of this sub -section, “hash function” means an algorithm mapping or \ntranslation of one sequence of bits into another, generally smaller, set known as “hash result” such that an \nelectronic record yields the same hash result every time the algorithm is executed with the same electronic \nrecord as its input making it computationally infeasible– \n(a) to derive or reconstruct the original electronic record from the hash result produced by the \nalgorithm; \n(b) that two electronic records can produce the same hash result using the algorithm. \n(3) Any person by the use of a public key of the subscriber can verify the electronic record. \n(4) The private key and the public key are unique to the subscriber and constitute a functioning key \npair."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "II",
+      "chapter_title": "DIGITAL SIGNATURE AND ELECTRONIC SIGNATURE",
+      "section_number": "3A",
+      "section_title": "Electronic signature",
+      "text": "3[3A. Electronic signature.–(1) Notwithstanding anything contained in section 3, but subject to the \nprovisions of sub -section ( 2), a subscriber may authenticate any electronic record by such electronic \nsignature or electronic authentication technique which– \n(a) is considered reliable; and \n(b) may be specified in the Second Schedule. \n(2) For the purposes of this section any electronic signature or electronic authentication technique \nshall be considered reliable if– \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n2. Subs. by s. 5, ibid., for the heading “DIGITAL SIGNATURE” (w.e.f. 27-10-2009). \n3. Ins. by s. 6, ibid. (w.e.f. 27-10-2009). \n \n(a) the signature creation data or the authentication data are, within the context in which they are \nused, linked to the signatory or, as the case may be, the authenticator and to no other person; \n(b) the signature creation data or the authentication data were, at the time of signing, under the \ncontrol of the signatory or, as the case may be, the authenticator and of no other person; \n(c) any alteration to the electronic signature made after affixing such signature is detectable; \n(d) any alteration to the information made after its authentication by electronic signature is \ndetectable; and \n(e) it fulfils such other conditions which may be prescribed. \n(3) The Central Government may prescribe the procedure for the purpose of ascertaining whether \nelectronic signature is that of the person by whom it is purported to have been affixed or authenticated. \n(4) The Central Government may, by notification in the Official Gazette, add to or omit any \nelectronic signature or electronic authentication technique and the procedure for affixing such signature \nfrom the Second Schedule: \nProvided that no electronic signature or authentication technique shall be specified in the Second \nSchedule unless such signature or technique is reliable. \n(5) Every notification issued under sub-section (4) shall be laid before each House of Parliament.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "4",
+      "section_title": "Legal recognition of electronic records",
+      "text": "CHAPTER III \nELECTRONIC GOVERNANCE \n4. Legal recognition of electronic records .–Where any law provides that information or any other \nmatter shall be in writing or in the typewritten or printed form, then, notwithstanding anything contained \nin such law, such requirement shall be deemed to have been satisfied if such information or matter is– \n(a) rendered or made available in an electronic form; and \n(b) accessible so as to be usable for a subsequent reference."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "5",
+      "section_title": "Legal recognition of electronic signatures",
+      "text": "5. Legal recognition of 1[electronic signatures].–Where any law provides that information or any \nother matter shall be authenticated by affixing the signature or any document shall be signed or bear the \nsignature of any person, then, notwithstanding anything contained in such law, such requirement shall be \ndeemed to have been satisfied, if such information or matter is authenticated by means of 1[electronic \nsignature] affixed in such manner as may be prescribed by the Central Government. \nExplanation.–For the purposes of this section, “signed”, with its grammatical variations and cognate \nexpressions, shall, with reference to a person, mean affixing of his hand written signature or any mark on \nany document and the expression “signature” shall be construed accordingly."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "6",
+      "section_title": "Use of electronic records and electronic signatures in Government and its agencies",
+      "text": "6. Use of electronic records and 1[electronic signatures ] in Government and its agencies .–(1) \nWhere any law provides for– \n(a) the filing of any form, application or any other document with any office, authority, body or \nagency owned or controlled by the appropriate Government in a particular manner; \n(b) the issue or grant of any licence, permit, sanction or approval by whatever name called in a \nparticular manner; \n(c) the receipt or payment of money in a particular manner, \nthen, notwithstanding anything contained in any other law for the time being in force, such requirement \nshall be deemed to have been satisfied if such filing, issue, grant, receipt or payment, as the case may be, \nis effected by means of such electronic form as may be prescribed by the appropriate Government. \n(2) The appropriate Government may, for the purposes of sub-section (1), by rules, prescribe– \n(a) the manner and format in which such electronic records shall be filed, created or issued; \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signatures” (w.e.f. 27-10-2009). \n \n(b) the manner or method of payment of any fee or charges for filing, creation or issue any \nelectronic record under clause (a)."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "6A",
+      "section_title": "Delivery of services by service provider",
+      "text": "1[6A. Delivery of services by service provider .–(1) The appropriate Government may, for the \npurposes of this Chapter and for efficient delivery of services to the public through electronic means \nauthorise, by order, any service provider to set up, maintain and upgrade the computerised facilities and \nperform such other services as it may specify, by notification in the Official Gazette. \nExplanation.–For the purposes of this section, service provider so authorised includes any individual, \nprivate agency, private company, partnership firm, sole proprietor firm or any such other body or agency \nwhich has been granted permission by the appropriate Government to offer services through electronic \nmeans in accordance with the policy governing such service sector. \n(2) The appropriate Government may also authorise any service provider authorised under sub -\nsection (1) to collect, retain and appropriate such service charges, as may be prescribed by the appropriate \nGovernment for the purpose of providing such services, from the person availing such service. \n(3) Subject to the provisions of sub-section (2), the appropriate Government may authorise the service \nproviders to collect, retain and appropriate service charges under this section notwithstanding the fact that \nthere is no express provision under the Act, rule, regulation or notification under which the service is \nprovided to collect, retain and appropriate e-service charges by the service providers. \n(4) The appropriate Government shall, by notification in the Official Gazette, specify the scale of \nservice charges which may be charged and collected by the service providers under this section: \nProvided that the appropriate Government may specify different scale of service charges for different \ntypes of services.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "7",
+      "section_title": "Retention of electronic records",
+      "text": "7. Retention of electronic records .–(1) Where any law provides that documents, records or \ninformation shall be retained for any specific period, then, that requirement shall be deemed to have been \nsatisfied if such documents, records or information are retained in the electronic form, if– \n(a) the information contained therein remains accessible so as to be usable for a subsequent \nreference; \n(b) the electronic record is retained in the format in which it was originally generated, sent or \nreceived or in a format which can be demonstrated to represent accurately the information originally \ngenerated, sent or received; \n(c) the details which will facilitate the identification of the origin, destination, date and time of \ndespatch or receipt of such electronic record are available in the electronic record: \nProvided that this clause does not apply to any information which is automatically generated \nsolely for the purpose of enabling an electronic record to be despatched or received. \n(2) Nothing in this section shall apply to any law that expressly provides for the retention of \ndocuments, records or information in the form of electronic records."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "7A",
+      "section_title": "Audit of documents, etc., maintained in electronic form",
+      "text": "2[7A. Audit of documents , etc., maintained in electronic form .–Where in any law for the time \nbeing in force, there is a provision for audit of documents, records or information, that provision shall also \nbe applicable for audit of documents, records or information processed and main tained in the electronic \nform.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "8",
+      "section_title": "Publication of rule, regulation, etc., in Electronic Gazette",
+      "text": "8. Publication of rule, regulation, etc., in Electronic Gazette .–Where any law provides that any \nrule, regulation, order, bye-law, notification or any other matter shall be published in the Official Gazette, \nthen, such requirement shall be deemed to have been satisfied if such rule, regulation, order, bye -law, \nnotification or any other matter is published in the Official Gazette or Electronic Gazette: \nProvided that where any rule, regulation, order, by -law, notification or any other matter is published \nin the Official Gazette or Electronic Gazette, the date of publication shall be deemed to be the date of the \nGazette which was first published in any form."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "9",
+      "section_title": "Sections 6, 7 and 8 not to confer right to insist document should be accepted in electronic form",
+      "text": "9. Sections 6, 7 and 8 not to confer right to insist document should be accepted in electronic \nform.–Nothing contained in sections 6, 7 and 8 shall confer a right upon any person to insist that any \n \n1. Ins. by Act 10 of 2009, s. 7 (w.e.f. 27-10-2009). \n2. Ins. by s. 8, ibid. (w.e.f. 27-10-2009). \n \nMinistry or Department of the Central Government or the State Government or any authority or body \nestablished by or under any law or controlled or funded by the Central or State Government should \naccept, issue, create, retain and preserve any document in the form of electronic records or effect any \nmonetary transaction in the electronic form."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "10",
+      "section_title": "Power to make rules by Central Government in respect of electronic signature",
+      "text": "10. Power to make rules by Central Government in respect of 1[electronic signature ].–The \nCentral Government may, for the purposes of this Act, by rules, prescribe– \n(a) the type of 1[electronic signature]; \n(b) the manner and format in which the 1[electronic signature] shall be affixed; \n(c) the manner or procedure which facilitates identification of the person affixing the 1[electronic \nsignature]; \n(d) control processes and procedures to ensure adequate integrity, security and confidentiality of \nelectronic records or payments; and \n(e) any other matter which is necessary to give legal effect to 1[electronic signatures]."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "III",
+      "chapter_title": "ELECTRONIC GOVERNANCE",
+      "section_number": "10A",
+      "section_title": "Validity of contracts formed through electronic means",
+      "text": "2[10A. Validity of contracts formed through electronic means.–Where in a contract formation, the \ncommunication of proposals, the acceptance of proposals, the revocation of proposals and acceptances, as \nthe case may be, are expressed in electronic form or by means of an electronic records, such contract shall \nnot be deemed to be unenforceable solely on the ground that such electronic form or means was used for \nthat purpose.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IV",
+      "chapter_title": "ATTRIBUTION, ACKNOWLEDGEMENT AND DESPATCH OF ELECTRONIC RECORDS",
+      "section_number": "11",
+      "section_title": "Attribution of electronic records",
+      "text": "CHAPTER IV \nATTRIBUTION, ACKNOWLEDGMENT AND DESPATCH OF ELECTRONIC RECORDS \n11. Attribution of electronic records.–An electronic record shall be attributed to the originator– \n(a) if it was sent by the originator himself; \n(b) by a person who had the authority to act on behalf of the originator in respect of that \nelectronic record; or \n(c) by an information system programmed by or on behalf of the originator to operate \nautomatically."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IV",
+      "chapter_title": "ATTRIBUTION, ACKNOWLEDGEMENT AND DESPATCH OF ELECTRONIC RECORDS",
+      "section_number": "12",
+      "section_title": "Acknowledgment of receipt",
+      "text": "12. Acknowledgment of receipt .–(1) Where the originator has not 3[stipulated] that the \nacknowledgment of receipt of electronic record be given in a particular form or by a particular method, an \nacknowledgment may be given by– \n(a) any communication by the addressee, automated or otherwise; or \n(b) any conduct of the addressee, sufficient to indicate to the originator that the electronic record \nhas been received. \n(2) Where the originator has stipulated that the electronic record shall be binding only on receipt of an \nacknowledgment of such electronic record by him, then unless acknowledgment has been so received, the \nelectronic record shall he deemed to have been never sent by the originator. \n(3) Where the originator has not stipulated that the electronic record shall be binding only on re ceipt \nof such acknowledgment, and the acknowledg ment has not been received by the originator within the \ntime specified or agreed or, if no time has been specified or agreed to within a reasonable time, then the \noriginator may give notice to the addressee stating that no acknowledgment has been received by him and \nspecifying a reasonable time by which the acknowledgement must be recei ved by him and if no \nacknowledgment is received within the aforesaid time limit he may after giving notice to the addressee, \ntreat the electronic record as though it has never been sent."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IV",
+      "chapter_title": "ATTRIBUTION, ACKNOWLEDGEMENT AND DESPATCH OF ELECTRONIC RECORDS",
+      "section_number": "13",
+      "section_title": "Time and place of despatch and receipt of electronic record",
+      "text": "13. Time and place of despatch and receipt of electronic record .–(1) Save as otherwise agreed to \nbetween the originator and the addressee, the despatch of an electronic record occurs when it enters a \ncomputer resource outside the control of the originator. \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n2. Ins. by s. 9, ibid. (w.e.f. 27-10-2009). \n3. Subs. by s. 10, ibid., for “agreed with the addressee” (w.e.f. 27-10-2009). \n \n(2) Save  as  otherwise  agreed  between the originator and  the  addressee, the  time  of  receipt of an  \nelectronic record shall be determined as follows, namely:– \n(a) if the addressee has designated a computer resource for the purpose of  receiving electronic \nrecords,– \n(i) receipt occurs at the time when the electronic record enters the designated computer \nresource; or \n(ii) if the electronic record is sent to a computer resource of the addressee that is not the \ndesignated computer resource, receipt occurs at the time when the electronic record is retrieved \nby the addressee; \n(b) if the addressee has not designated a computer resource along with specified timings, if any, \nreceipt occurs when the electronic record enters the computer resource of the addressee. \n(3) Save as otherwise agreed to between the originator and the addressee, an electronic record is \ndeemed to be despatched at the place where the originator has his place of business, and is deemed to be \nreceived at the place where the addressee has his place of business. \n(4) The provisions of sub -section (2) shall apply notwithstanding that the place where the computer \nresource is located may be different from the place where the electronic record is deemed to have been \nreceived under sub-section (3). \n(5) For the purposes of this section,– \n(a) if the originator or the addressee has more than one place of business, the principal place of \nbusiness, shall be the place of business; \n(b) if the originator or the addressee does not have a place of business, his usual place of \nresidence shall be deemed to be the place of business; \n(c) “usual place of residence ”, in relation to a body corporate, means the place where it is \nregistered."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "V",
+      "chapter_title": "SECURE ELECTRONIC RECORDS AND SECURE ELECTRONIC SIGNATURE",
+      "section_number": "14",
+      "section_title": "Secure electronic record",
+      "text": "CHAPTER V \nSECURE ELECTRONIC RECORDS ANS SECURE 1[ELECTRONIC SIGNATURE] \n14. Secure electronic record.–Where any security procedure has been applied to an electronic record \nat a specific point of time, then such record shall he deemed to be a secure electronic record from such \npoint of time to the time of verification."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "V",
+      "chapter_title": "SECURE ELECTRONIC RECORDS AND SECURE ELECTRONIC SIGNATURE",
+      "section_number": "15",
+      "section_title": "Secure electronic signature",
+      "text": "2[15. Secure electronic signature.– An electronic signature shall be deemed to be a secure electronic \nsignature if– \n(i) the signature creation data, at the time of affixing signature, was under the exclusive control of \nsignatory and no other person; and \n(ii) the signature creation data was stored and affixed in such exclusive manner as may be \nprescribed. \nExplanation.–In case of digital signature, the “signature creation data ” means the private key of the \nsubscriber."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "V",
+      "chapter_title": "SECURE ELECTRONIC RECORDS AND SECURE ELECTRONIC SIGNATURE",
+      "section_number": "16",
+      "section_title": "Security procedure and practices",
+      "text": "16. Security procedures and practices.–The Central Government may, for the purposes of sections \n14 and 15, prescribe the security procedures and practices: \nProvided that in prescribing such security procedures and practices, the Central Government shall \nhave regard to the commercial circumstances, nature of transactions and such other related factors as it \nmay consider appropriate.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "17",
+      "section_title": "Appointment of Controller and other officers",
+      "text": "CHAPTER VI \nREGULATION OF CERTIFYING AUTHORITIES \n17. Appointment of Controller and other officers .–(1) The Central Government may, by \nnotification in the Official Gazette, appoint a Controller of Certifying Authorities for the purposes of this  \nAct and may also by the same or subsequent notification appoint suc h number of Deputy Controllers  \n3[, Assistant Controllers, other officers and employees]  as it deems fit. \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signatures” (w.e.f. 27-10-2009). \n2. Subs. by s 11, ibid., for sections 15 and 16 (w.e.f. 27-10-2009). \n3. Subs. by s.12, ibid., for “and Assistant Controllers” (w.e.f. 27-10-2009). \n \n(2) The Controller shall discharge his functions under this Act subject to the general control and \ndirections of the Central Government. \n(3) The Deputy Controllers and Assistant Controllers shall perform the functions assigned to them by \nthe Controller under the general superintendence and control of the Controller. \n(4) The qualifications, experience and terms and conditions of service of Controller, Deputy \nControllers 1[, Assistant Controllers, other officers and employees] shall be such as may be prescribed by \nthe Central Government. \n(5) The Head Office and Branch Office of the office of the Controller shall be at such places as the \nCentral Government may specify, and these may be established at such places as the Central Government \nmay think fit. \n(6) There shall be a seal of the Office of the Controller."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "18",
+      "section_title": "Functions of Controller",
+      "text": "18. Functions of Controller .–The Controller may perform all or any of th e following functions, \nnamely:– \n(a) exercising supervision over the activities of the Certifying Authorities; \n(b) certifying public keys of the Certifying Authorities; \n(c) laying down the standards to be maintained by the Certifying Authorities; \n(d) specifying the qualifications and experience which employees of the Certifying Authority \nshould possess; \n(e) specifying the conditions subject to which the Certifying Authorities shall conduct their \nbusiness; \n(f) specifying the contents of written, printed or visual materials and advertisements that may be \ndistributed or used in respect of a 2[electronic signature] Certificate and the public key; \n(g) specifying the form and content of a 2[electronic signature] Certificate and the key; \n(h) specifying the form and manner in which accounts shall be maintained by the Certifying \nAuthorities; \n(i) specifying the terms and conditions subject to which auditors may be appointed and the \nremuneration to be paid to them; \n(j) facilitating the establishment of any electronic system by a Certifying Authority either solely \nor jointly with other Certifying Authorities and regulation of such systems; \n(k) specifying the manner in which the Certifying Authorities shall conduct their dealings with the \nsubscribers; \n(l) resolving any conflict of interests between the Certifying Authorities and the subscribers; \n(m) laying down the duties of the Certifying Authorities; \n(n) maintaining a data  base containing the disclosure record of every Certifying Authority \ncontaining such particulars as may be specified by regulations, which shall be accessible to public."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "19",
+      "section_title": "Recognition of foreign Certifying Authorities",
+      "text": "19. Recognition of foreign Certifying Authorities.–(1) Subject to such conditions and restrictions as \nmay be specified by regulations, the Controller may with the previous approval of the Central \nGovernment, and by notification in the Official Gazette, recognise any foreign Certifying Authority as a \nCertifying Authority for the purposes of this Act. \n(2) Where any Certifying Authority is recognised under sub -section ( 1), the 2[electronic signature] \nCertificate issued by such Certifying Authority shall be valid for the purposes of this Act. \n(3) The Controller may, if he is satisfied that any Certifying Authority has contravened any of the \nconditions and restrictions subject to which it was granted recognition under sub -section (1) he may, for \nreasons to be recorded in writing, by notification in the Official Gazette, revoke such recognition.  \n \n1. Subs. by Act 10 of 2009, s. 12, for “Assistant Controllers” (w.e.f. 27-10-2009). \n2. Subs. by s. 2, ibid., for “digital signature” (w.e.f. 27-10-2009). \n \n20. [Controller to act as repository.] Omitted by the Information Technology (Amendment) Act, 2008 \n(10 of 2009), s. 13 (w.e.f. 27-10-2009)."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "20",
+      "section_title": "[Omitted.]",
+      "text": "20. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "21",
+      "section_title": "Licence to issue electronic signature Certificates",
+      "text": "21. Licence to issue 1[electronic signature] Certificates.–(1) Subject to the provisions of                        \nsub-section (2), any person may make an application , to the Controller, for a licence to issue 1[electronic \nsignature] Certificates. \n(2) No licence shall be issued under sub -section (1), unless the applicant fulfil ls such requirements \nwith respect to qualification, expertise, manpower, financial resources and other infrastructure facilities, \nwhich arc  necessary to issue 1[electronic signature] Certificates as may be presc ribed by the Central \nGovernment. \n(3) A licence granted under this section shall– \n(a) be valid for such period as may be prescribed by the Central Government; \n(b) not be transferable or heritable; \n(c) be subject to such terms and conditions as may be specified by the regulations."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "22",
+      "section_title": "Application for licence",
+      "text": "22. Application for licence.–(1) Every application for issue of a licence shall be in such form as may \nbe prescribed by the Central Government. \n(2) Every application for issue of a licence shall be accompanied by– \n(a) a certification practice statement; \n(b) a statement including the procedures with respect to identification of the applicant; \n(c) payment of such fees, not exceeding twenty -five thousand rupees as may be prescribed by the \nCentral Government; \n(d) such other documents, as may be prescribed by the Central Government."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "23",
+      "section_title": "Renewal of licence",
+      "text": "23. Renewal of licence.–An application for renewal of a licence shall be– \n(a) in such form; \n(b) accompanied by such fees, not exceeding five thousand rupees, as may be prescribed by the \nCentral Government and shall be made not less than forty -five days before the date of expiry of the \nperiod of validity of the licence."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "24",
+      "section_title": "Procedure for grant or rejection of licence",
+      "text": "24. Procedure for grant or rejection of licence .–The Controller may, on receipt of an application \nunder sub-section (1) of section 21, after considering the documents accompanying the application and \nsuch other factors, as he deems fit, grant the licence or reject the application: \nProvided that no application shall be rejected under this section unless the applicant has been given a \nreasonable opportunity of presenting his case."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "25",
+      "section_title": "Suspension of licence",
+      "text": "25. Suspension of licence.– (1) The Controller may, if he is satisfied after making such inquiry, as he \nmay think fit, that a Certifying Authority has– \n(a) made a statement in, or in relation to, the application for the issue or renewal of the licence, \nwhich is incorrect or false in material particulars; \n(b) failed to comply with the terms and conditions subject to which the licence was granted; \n2[(c) failed to maintain the procedures and standards specified in section 30;] \n(d) contravened any provisions of this Act, rule, regulation or order made thereunder, \nrevoke the licence: \nProvided that no licence shall be revoked unless the Certifying Authority has been given a reasonable \nopportunity of showing cause against the proposed revocation. \n(2) The Controller may, if he has reasonable cause to believe that there is any ground for revoking a \nlicence under sub -section ( 1), by order suspend such licence pending the completion of any enquiry \nordered by him: \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n2. Subs. by notification No. S.O. 1015(E) (w.e.f. 19-9-2002). \n \nProvided that no licence shall be suspended for a period exceeding ten days unless the Certifying \nAuthority has been given a reasonable opportunity of showing cause against the proposed suspension. \n(3) No Certifying Authority whose licence has been suspended shall issue any 1[electronic signature] \nCertificate during such suspension."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "26",
+      "section_title": "Notice of suspension or revocation of licence",
+      "text": "26. Notice of suspension or revocation of licence.–(1) Where the licence of the Certifying Authority \nis suspended or revoked, the Controller shall publish notice of such suspension or revocation, as the case \nmay be, in the data base maintained by him. \n(2) Where one or more repositories are specified, the Controller shall publish notices of such \nsuspension or revocation, as the case may be, in all such repositories: \nProvided that the data base containing the notice of such suspension or revocation, as the case may \nbe, shall be made available through a web site which shall be accessible round the clock: \nProvided further that the Controller may, if he considers necessary, publicise the contents of data base \nin such electronic or other media, as he may consider appropriate."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "27",
+      "section_title": "Power to delegate",
+      "text": "27. Power to delegate .–The Controller may, in writing, authorise the Deputy Controller, Assistant \nController or any officer to exercise any of the powers of the Controller under this Chapter."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "28",
+      "section_title": "Power to investigate contraventions",
+      "text": "28. Power to investigate contraventions.–(1) The Controller or any officer authorised by him in this \nbehalf shall take up for investigation any contravention of the provisions of this Act, rules or regulations \nmade thereunder. \n(2) The Controller or any officer authorised by him in this behalf shall exercise the like powers which \nare conferred on Income-tax authorities under Chapter XIII of the Income-tax Act, 1961 (43 of 1961), and \nshall exercise such powers, subject to such limitations laid down under that Act."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "29",
+      "section_title": "Access to computers and data",
+      "text": "29. Access to computers and data .–(1) Without prejudice to the provisions of sub -section ( 1) of \nsection 69, the Controller or any person authorised by him shall, if he has reasonable cause to suspect that \n2[any contravention of the provisions of this Chapter] has been committed, have access to any computer \nsystem, any apparatus, data or any other material connected with such system, for the purpose of \nsearching or causing a search to be made for obtaining any information or data contained in or available \nto such computer system. \n(2) For the purposes of sub-section (1), the Controller or any person authorised by him may, by order, \ndirect any person in charge of, or otherwise concerned with the operation of, the computer system, data \napparatus or material, to provide him with such reasonable technical and other assistance as he may \nconsider necessary."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "30",
+      "section_title": "Certifying Authority to follow certain procedures",
+      "text": "30. Certifying Authority to follow certain procedures.–Every Certifying Authority shall,– \n(a) make use of hardware, software and procedures that are secure from intrusion and misuse; \n(b) provide a reasonable level of reliability in its services which are reasonably suited to the \nperformance of intended functions; \n(c) adhere to security procedures to ensure that the secrecy and privacy of the 1[electronic \nsignatures] are assured; 3*** \n4[(ca) be the repository of all electronic signature Certificates issued under this Act; \n(cb) publish information regarding its practices, electronic signature Certificates and current \nstatus of such certificates; and ] \n(d) observe such other standards as may be specified by regulations."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "31",
+      "section_title": "Certifying Authority to ensure compliance of the Act, etc",
+      "text": "31. Certifying Authority to ensure compliance of the Act, etc .–Every Certifying Authority shall \nensure that every person employed or otherwise engaged by it complies, in the course of his employment \nor engagement, with the provisions of this Act, rules, regulations and orders made thereunder. \n \n1. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n2. Subs. by s. 14, ibid., for “any contravention of the provisions of this Act, rules and regulations  made thereunder”                \n(w.e.f. 27-10-2009).  \n3. The word “and” omitted by s. 15, ibid. (w.e.f. 27-10-2009). \n4. Ins. by s. 15, ibid. (w.e.f. 27-10-2009)."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "32",
+      "section_title": "Display of licence",
+      "text": "32. Display of licence.–Every Certifying Authority shall display its licence at a conspicuous place of \nthe premises in which it carries on its business."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "33",
+      "section_title": "Surrender of licence",
+      "text": "33. Surrender of licence .–(1) Every Certifying Authority whose licence is suspended or revoked \nshall immediately after such suspension or revocation, surrender the licence to the Controller. \n(2) Where any Certifying Authority fails to surrender a licence under sub -section (1), the person in \nwhose favour a licence is issued, shall be guilty of an offence and shall be 1[liable to penalty which may \nextend to five lakh rupees]."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VI",
+      "chapter_title": "REGULATION OF CERTIFYING AUTHORITIES",
+      "section_number": "34",
+      "section_title": "Disclosure",
+      "text": "34. Disclosure.–(1) Every Certifying Authority shall disclose in the manner specified by regulations– \n(a) its 2[electronic signature] Certificate 3***; \n(b) any certification practice statement relevant thereto; \n(c) notice of the revocation or suspension of its Certifying Authority certificate, if any; and \n(d) any other fact that materially and adversely affects either the reliability of a 2[electronic signature] \nCertificate, which that Authority has issued, or the Authority's ability to perform its services. \n(2) Where in the opinion of the Certifying Authority any event has occurred or any situation has \narisen which may materially and adversely affect the integrity of its computer system or the conditions \nsubject to which a 2[electronic signature] Certificate was granted, then, the Certifying Authority shall– \n(a) use reasonable efforts to notify any person who is likely to be affected by that occurrence; or \n(b) act in accordance with the procedure specified in its certification practice statement to deal \nwith such event or situation. \nCHAPTERVII \n2[ELECTRONIC SIGNATURE] CERTIFICATES"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VII",
+      "chapter_title": "ELECTRONIC SIGNATURE CERTIFICATES",
+      "section_number": "35",
+      "section_title": "Certifying authority to issue electronic signature Certificate",
+      "text": "35. Certifying authority to issue 2[electronic signature] Certificate.–(1) Any person may make an \napplication to the Certifying Authority for the issue of a 2[electronic signature] Certificate in such form as \nmay be prescribed by the Central Government. \n(2) Every such application shall be accompanied by such fee not exceeding twenty -five thousand \nrupees as may be prescribed by the Central Government, to be paid to the Certifying Authority: \nProvided that while prescribing fees under sub -section ( 2) different fees may be prescribed for \ndifferent classes of applicants. \n(3) Every such application shall be accompanied by a certification practice statement or where there is \nno such statement, a statement containing such particulars, as may be specified by regulations. \n(4) On receipt of an application under sub -section ( 1), the Certifying Authority may, after \nconsideration of the certification practice statement or the other statement under sub -section (3) and after \nmaking such enquiries as it may deem fit, grant the 2[electronic signature] Certificate or for reasons to be \nrecorded in writing, reject the application: \n4*   *   *   *   * \n5[Provided] that no application shall be rejected unless the applicant has been given a reasonable \nopportunity of showing cause against the proposed rejection."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VII",
+      "chapter_title": "ELECTRONIC SIGNATURE CERTIFICATES",
+      "section_number": "36",
+      "section_title": "Representations upon issuance of Digital signature Certificate",
+      "text": "36. Representations upon issuance of Digital Signature Certificate .–A Certifying Authority while \nissuing a Digital Signature Certificate shall certify that– \n(a) it has complied with the provisions of this Act and the rules and regulations made thereunder; \n(b) it has published the Digital Signature Certificate or otherwise made it available to such person \nrelying on it and the subscriber has accepted it; \n \n1. Subs. by Act 18 of 2023, s. 2 and Schedule for certain words (w.e.f. 30-11-2023). \n2. Subs. by Act 10 of 2009, s. 2, for “digital signature” (w.e.f. 27-10-2009). \n3. Certain words omitted by s. 16, ibid. (w.e.f. 27-10-2009). \n4. The first proviso omitted by s. 17, ibid. (w.e.f. 27-10-2009). \n5. Subs. by s. 17, ibid., for “Provided further” (w.e.f. 27-10-2009). \n \n(c) the subscriber holds the private key corresponding to the public key, listed in the Digital \nSignature Certificate; \n1[(ca) the subscriber holds a private key which is capable of creating a digital signature; \n(cb) the public key to be listed in the certificate can be used to verify a digital signature affixed by \nthe private key held by the subscriber;] \n(d) the subscriber's public key and private key constitute a functioning key pair; \n(e) the information contained in the Digital Signature Certificate is accurate; and \n(f) it has no knowledge of any material fact, which if it had been included in the Digital Signature \nCertificate would adversely affect the reliability of the representations in clauses (a) to (d)."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VII",
+      "chapter_title": "ELECTRONIC SIGNATURE CERTIFICATES",
+      "section_number": "37",
+      "section_title": "Suspension of Digital Signature Certificate",
+      "text": "37. Suspension of Digital Signature Certificate.–(1) Subject to the provisions of sub-section (2), the \nCertifying Authority which has issued a Digital Signature Certificate may suspend such Digital Signature \nCertificate,– \n(a) on receipt of a request to that effect from– \n(i) the subscriber listed in the Digital Signature Certificate; or \n(ii) any person duly authorised to act on behalf of that subscriber; \n(b) if it is of opinion that the Digital Signature Certificate should be suspended in public interest. \n(2) A Digital Signature Certificate shall not be suspended for a period exceeding fifteen days unless \nthe subscriber has been given an opportunity of being heard in the matter. \n(3) On suspension of a Digital Signature Certificate under this section, the Certifying Authority shall \ncommunicate the same to the subscriber."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VII",
+      "chapter_title": "ELECTRONIC SIGNATURE CERTIFICATES",
+      "section_number": "38",
+      "section_title": "Revocation of Digital Signature Certificate",
+      "text": "38. Revocation of Digital Signature Certificate .–(1) A Certifying Authority may revoke a Digital \nSignature Certificate issued by it– \n(a) where the subscriber or any other person authorised by him makes a request to that effect; or \n(b) upon the death of the subscriber; or \n(c) upon the dissolution of the firm or winding up of the company where the subscriber is a firm \nor a company. \n(2) Subject to the provisions of sub -section ( 3) and without prejudice to the provisions of                            \nsub-section (1), a Certifying Authority may revoke a Digital Signature Certificate which has been issued \nby it at any time, if it is of opinion that– \n(a) a material fact represented in the Digital Signature Certificate is false or has been concealed; \n(b) a requirement for issuance of the Digital Signature Certificate was not satisfied; \n(c) the Certifying Authority's private key or security system was compromised in a manner \nmaterially affecting the Digital Signature Certificate's reliability; \n(d) the subscriber has been declared insolvent or dead or where a subscriber is a firm or a \ncompany, which has been dissolved, wound-up or otherwise ceased to exist. \n(3) A Digital Signature Certificate shall not be revoked unless the subscriber has been given an \nopportunity of being heard in the matter. \n(4) On revocation of a Digital Signature Certificate under this section, the Certifying Authority shall \ncommunicate the same to the subscriber."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VII",
+      "chapter_title": "ELECTRONIC SIGNATURE CERTIFICATES",
+      "section_number": "39",
+      "section_title": "Notice of suspension or revocation",
+      "text": "39. Notice of suspension or revocation .–(1) Where a Digital Signature Certificate is suspended or \nrevoked under section 37 or section 38, the Certifying Authority shall publish a notice of such suspension \nor revocation, as the case may be, in the repository specified in the Digital Signature Certificate for \npublication of such notice. \n \n1. Ins. by Act 10 of 2009, s. 18 (w.e.f. 27-10-2009). \n \n(2) Where one or more repositories are specified, the Certifying Authority shall publish notices of \nsuch suspension or revocation, as the case may be, in all such repositories."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VIII",
+      "chapter_title": "DUTIES OF SUBSCRIBERS",
+      "section_number": "40",
+      "section_title": "Generating key pair",
+      "text": "CHAPTER VIII \nDUTIES OF SUBSCRIBERS \n40. Generating key pair .–Where any Digital Signature Certificate the public key of which \ncorresponds to the private key of that subscriber which is to be listed in the Digital Signature Certificate \nhas been accepted by a subscriber,  1*** the subscriber shall generate  2[that key] pair by applying the \nsecurity procedure."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VIII",
+      "chapter_title": "DUTIES OF SUBSCRIBERS",
+      "section_number": "40A",
+      "section_title": "Duties of subscriber of Electronic Signature Certificate",
+      "text": "3[40A. Duties of subscriber of Electronic Signature Certificate.–In respect of Electronic Signature \nCertificate the subscriber shall perform such duties as may be prescribed.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VIII",
+      "chapter_title": "DUTIES OF SUBSCRIBERS",
+      "section_number": "41",
+      "section_title": "Acceptance of Digital Signature Certificate",
+      "text": "41. Acceptance of Digital Signature Certificate.–(1) A subscriber shall be deemed to have accepted \na Digital Signature Certificate if he publishes or authorises the publication of a  Digital Signature \nCertificate– \n(a) to one or more persons; \n(b) in a repository; or \notherwise demonstrates his approval of the Digital Signature Certificate in any manner. \n(2) By accepting a Digital Signature Certificate the subscriber certifies to all who reasonably rely on \nthe information contained in the Digital Signature Certificate that– \n(a) the subscriber holds the private key corresponding to the public key listed in the Digital \nSignature Certificate and is entitled to hold the same; \n(b) all representations made by the subscriber to the Certifying Authority and all material relevant \nto the information contained in the Digital Signature Certificate are true; \n(c) all information in the Digital Signature Certificate that is within the knowl edge of the \nsubscriber is true."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "VIII",
+      "chapter_title": "DUTIES OF SUBSCRIBERS",
+      "section_number": "42",
+      "section_title": "Control of private key",
+      "text": "42. Control of private key .–(1) Every subscriber shall exercise reasonable care to retain control of \nthe private key corresponding to the public key listed in his Digital Signature Certificate and take all steps \nto prevent its disclosure 4***. \n(2) If the private key corresponding to the public key listed in the Digital Signature Certificate has \nbeen compromised, then, the subscriber shall communicate the same without any delay to the Certifying \nAuthority in such manner as may be specified by the regulations. \nExplanation.–For the removal of doubts, it is hereby declared that the subscriber shall be liable till he \nhas informed the Certifying Authority that the private key has been compromised."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "43",
+      "section_title": "Penalty and compensation for damage to computer, computer system, etc",
+      "text": "CHAPTER IX \n5[PENALTIES, COMPENSATION AND ADJUDICATION] \n43. 6[Penalty and compensation ] for damage to computer, computer system, etc .–If any person \nwithout permission of the owner or any ot her person who is in charge of a computer, computer system or \ncomputer network,– \n(a)  accesses  or  secures  access  to  such  computer,  computer system   or computer  network \n7[or computer resource]; \n \n1. The word “then” omitted by notification No. S.O. 1015(E) (w.e.f. 19-9-2002). \n2. Subs. ibid., for “the key” (w.e.f. 19-9-2002). \n3. Ins. by Act 10 of 2009, s. 19 (w.e.f. 27-10-2009). \n4. The words “to a person not authorised to affix the digital signature of the subscriber” omitted by notification No. S.O.1015(E) \n(w.e.f. 19-9-2002). \n5. Subs. by Act 10 of 2009, s. 20, for “PENALTIES AND ADJUDICATION” (w.e.f. 27-10-2009).  \n6. Subs. by s. 21, ibid., for “Penalty” (w.e.f. 27-10-2009).  \n7. Ins. by s. 21, ibid. (w.e.f. 27-10-2009). \n \n(b) downloads, copies or extracts any data, computer data base or information from such \ncomputer, computer system or computer network including information or data held or stored in any \nremovable storage medium; \n(c) introduces or causes to be introduced any computer contaminant or computer virus into any \ncomputer, computer system or computer network; \n(d) damages or causes to be damaged any computer, computer system or computer network, data, \ncomputer data base or any other programmes residing in such computer, computer system or \ncomputer network; \n(e) disrupts or causes disruption of any computer, computer system or computer network; \n(f) denies or causes the denial of access to any person authorised to access any computer, \ncomputer system or computer network by any means; \n(g) provides any assistance to any person to facilitate access to a computer, computer system or \ncomputer network in contravention of the provisions of this Act, rules or regulations made \nthereunder; \n(h) charges the services availed of by a person to the account of another person by tampering with \nor manipulating any computer, computer system, or computer network; \n1[(i) destroys, deletes or alters any information residing in a computer resource or diminishes its \nvalue or utility or affects it injuriously by any means; \n(j) steal, conceal, destroys or alters or causes any person to steal, conceal, destroy or alter any \ncomputer source code used for a computer resource with an intention to cause damage;] \n2[he shall be liable to pay damages by way of compensation to the person so affected.] \nExplanation.–For the purposes of this section,– \n(i) “computer contaminant” means any set of computer instructions that are designed– \n(a) to modify, destroy, record, transmit data or programme residing within a computer, \ncomputer system or computer network; or \n(b) by any means to usurp the normal operation of the computer, computer system, or \ncomputer network; \n(ii) “computer data-base” means a representation of information, knowledge, facts, concepts or \ninstructions in text, image, audio, video that are being prepared or have been prepared in a formalised \nmanner or have been produced by a computer, computer system or computer network and are \nintended for use in a computer, computer system or computer network; \n(iii) “computer virus ” means any computer instruction, information, data or programme that \ndestroys, damages, degrades or adversely affects the performance of a computer resource or attaches \nitself to another computer resource and operates when a programme, data or instruction is executed or \nsome other event takes place in that computer resource; \n(iv) “damage” means to destroy, alter, delete, add, modify or rearrange any computer resource by \nany means. \n1[(v) “computer source code ” means the listing of programme, co mputer commands, design and \nlayout and programme analysis of computer resource in any form.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "43A",
+      "section_title": "Compensation for failure to protect data",
+      "text": "3[43A. Compensation for failure to protect data .–Where a body corporate, possessing, dealing or \nhandling any sensitive personal data or information in a computer resource which it owns, controls or \noperates, is negligent in implementing and maintaining reasonable security practices and procedures and \nthereby causes wrongful loss or wrongful gain to any person, such body corporate shall be liable to pay \ndamages by way of compensation to the person so affected. \n  \n \n1. Ins. by Act 10 of 2009, s. 21 (w.e.f. 27-10-2009). \n2. Subs. by s. 21, ibid., for certain words (w.e.f. 27-10-2009). \n3. Ins. by s. 22, ibid. (w.e.f. 27-10-2009). \n \nExplanation.–For the purposes of this section,– \n(i) “body corporate ” means any company and includes a firm, sole proprietorship or other \nassociation of individuals engaged in commercial or professional activities; \n(ii) “reasonable security practices and procedures ” means security practices and procedures \ndesigned to protect such information from unauthorised access, damage, use, modification, disclosure \nor impairment, as may be specified in an agreement between the parties or as may be specified in any \nlaw for the time being in force and in the absence of such agreement or any law, such reasonable \nsecurity practices and procedures, as may be prescribed by the Central Government in consultation \nwith such professional bodies or associations as it may deem fit; \n(iii) “sensitive personal data or information ” means such personal information as may be \nprescribed by the Central Government in consultation with such professional bodies or associations as \nit may deem fit.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "44",
+      "section_title": "Penalty for failure to furnish information, return, etc",
+      "text": "44. Penalty for failure to furnish information, return, etc.–If any person who is required under this \nAct or any rules or regulations made thereunder to– \n \n(a) furnish any document, return or report to the Controller or the Certifying Authority fails to \nfurnish the same, he shall be liable to a penalty not exceeding 1[fifteen lakh] rupees for each such \nfailure; \n(b) file any return or furnish any information, books or other documents within the time specified \ntherefor in the regulations fails to file return or furnish the same within the time specified therefor in \nthe regulations, he shall be liable to a penalty not exceeding 2[fifty thousand] rupees for every day \nduring which such failure continues; \n(c) maintain books of account or records, fails to maintain the same, he shall be liable to a penalty \nnot exceeding 3[one lakh] rupees for every day during which the failure continues."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "45",
+      "section_title": "Residuary penalty",
+      "text": "45. Residuary penalty .–Whoever contravenes any 4[rules, regulations, directions or orders ] made \nunder this Act, for the contravention of which no penalty has been separately provided, shall be liable to \npay a 5[penalty not exceeding one lakh rupees, in addition to compensation to the person affected by such \ncontravention not exceeding— \n(a) ten lakh rupees, by an intermediary, company or body corporate; or \n(b) one lakh rupees, by any other person.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "46",
+      "section_title": "Power to adjudicate",
+      "text": "46. Power to adjudicate.–(1) For the purpose of adjudging 6[under this Act] whether any person has \ncommitted a contravention of any of the provisions of this Act or of any rule, regulation, 7[direction or \norder made thereunder which renders him liable to pay penalty or compensation,] the Central Government \nshall, subject to the provisions of sub -section (3), appoint any officer not below the rank of a Director to \nthe Government of India or  an equivalent officer of a Stat e Government to be an adjudicating officer for \nholding an inquiry in the manner prescribed by the Central Government. \n8[(1A) The adjudicating officer appointed under sub -section ( 1) shall exercise jurisdiction to \nadjudicate matters in which the claim for 9*** damage does not exceed rupees five crore: \nProvided that the jurisdiction in respect of the claim for 9*** damage exceeding rupees five crores \nshall vest with the competent court.] \n(2) The adjudicating officer shall, after giving the person referred to in sub -section (1) a reasonable \nopportunity for making representation in the matter and if, on such inquiry, he is satisfied that the person \n \n1. Subs. by Act 18 of 2023, s. 2 and Schedule, for “one lakh and fifty thousand” (w.e.f. 30-11-2023). \n2. Subs. by ibid., s. 2 and Schedule, for “five thousand” (w.e.f. 30-11-2023). \n3. Sub. by ibid., s. 2 and Schedule, for “ten thousand” (w.e.f. 30-11-2023). \n4. Subs. by ibid., s. 2 and Schedule, for “rules or regulations” (w.e.f. 30-11-2023). \n5. Subs. by ibid., s. 2 and Schedule, for certain words (w.e.f. 30-11-2023).  \n6. Subs. by ibid., s. 2 and Schedule, for “under this Chapter” (w.e.f. 30-11-2023). \n7. Subs. by Act 10 of 2009, s. 23, for “direction or order made thereunder” (w.e.f. 27-10-2009). \n8. Ins. by s. 23, ibid. (w.e.f. 27-10-2009). \n9. Words omitted “injury or” omitted by Act 18 of 2023, s. 2 and Schedule (w.e.f. 30-11-2023).  \n \nhas committed the contravention, he may impose such penalty or award such compensation as he thinks \nfit in accordance with the provisions of that section. \n(3) No person shall be appointed as an adjudicating officer unless he possesses such experience in the \nfield of Information Technology and legal or judicial experience as may be prescribed by the Central \nGovernment. \n(4) Where more than one adjudicating officers are appointed, the Central Government shall specify by \norder the matters and places with respect to which such officers shall exercise their jurisdiction. \n(5) Every adjudicating officer shall have the powers of a civil court which are conferred on the                       \n1[Appellate Tribunal] under sub-section (2) of section 58, and– \n(a) all proceedings before it shall be deemed to be judicial proceedings within the meaning of \nsections 193 and 228 of the Indian Penal Code (45 of 1860); \n(b) shall be deemed to be a civil court for the purposes of sections 345 and 346 of the Code of \nCriminal Procedure, 1973 (2 of 1974); \n2[(c) shall be deemed to be a civil court for purposes of Order XXI of the Civil Procedure Code , \n1908 (5 of 1908).]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "IX",
+      "chapter_title": "PENALTIES AND ADJUDICATION",
+      "section_number": "47",
+      "section_title": "Factors to be taken into account by the adjudicating officer",
+      "text": "47. Factors to be taken into account by the adjudicating officer .–While adjudging the quantum of \ncompensation under this Chapter, the adjudicating officer shall have due regard to the  following factors, \nnamely:– \n(a) the amount of gain of unfair advantage, wherever quantifiable, made as a result of the default; \n(b) the amount of loss caused to any person as a result of the default; \n(c) the repetitive nature of the default."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "48",
+      "section_title": "Establishment of Appellate Tribunal",
+      "text": "CHAPTER X \n3[APPELLATE TRIBUNAL] \n48. Establishment of 1[Appellate Tribunal].–4[(1) The Telecom Disputes Settlement and Appellate \nTribunal established under section 14 of the Telecom Regulatory Authority of India Act, 1997 shall, on \nand from the commencement of Part XIV of Chapter VI of the Finance Act, 2017, be the Appellate \nTribunal for the purposes of this Act and the said Appellate Tribunal shall exercise the jurisdiction, \npowers and authority conferred on it by or under this Act.] \n(2) The Central Government 5[shall specify, by notification ] the matters and places in relation to \nwhich the 1[Appellate Tribunal] may exercise jurisdiction. \n49. [Composition of Cyber Appellate Tribunal .]—Omitted by the Finance  Act, 2017 (7 of 2017),           \ns.  169 (w.e.f. 26-5-2017). \n50. [Qualifications for appointment as Chairperson and Members of Cyber Appellate \nTribunal.]—Omitted by s. 169, ibid. (w.e.f. 26-5-2017). \n51. [Term of office, conditions of service, etc., of Chairperson and Members .]—Omitted by s. \n169,  ibid. (w.e.f. 26-5-2017). \n52. [Salary, allowances and other terms and conditions of service of Chairperson and \nMembers.]—Omitted by s. 169, ibid. (w.e.f. 26-5-2017). \n52A. [Powers of superintendence, direction, etc.]—Omitted by s. 169, ibid. (w.e.f. 26-5-2017). \n52B. [Distribution of business among Benches.]—Omitted by s. 169, ibid. (w.e.f. 26-5-2017). \n52C. [Power of Chairperson to transfer cases.]—Omitted by s. 169, ibid. (w.e.f. 26-5-2017)."
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "49",
+      "section_title": "[Omitted.]",
+      "text": "49. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "50",
+      "section_title": "[Omitted.]",
+      "text": "50. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "51",
+      "section_title": "[Omitted.]",
+      "text": "51. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "52",
+      "section_title": "[Omitted.]",
+      "text": "52. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": "APPELLATE TRIBUNAL",
+      "section_number": "52A",
+      "section_title": "[Omitted.]",
+      "text": "52A. [Omitted.]"
+    },
+    {
+      "act_code": "IT_ACT",
+      "chapter_number": "X",
+      "chapter_title": 
+
+Content truncated to fit the hf_fs output budget after 76848 bytes. Resume with offset 76848.

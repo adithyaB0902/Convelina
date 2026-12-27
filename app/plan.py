@@ -1,7 +1,7 @@
 """Turns the user's chosen correct details into an ordered list of corrections."""
 from . import matching, rag
 
-ORDER = ["birth", "marksheet", "aadhaar", "pan", "voter", "dl", "epfo", "passport"]     # reference record first, dependants after
+ORDER = ["birth", "marksheet", "aadhaar", "pan", "voter", "dl", "bank", "community", "epfo", "passport"]     # reference record first, dependants after
 FIELDS = ("full_name", "father_name", "dob")
 
 def rule_for(doc, field, shown, correct):

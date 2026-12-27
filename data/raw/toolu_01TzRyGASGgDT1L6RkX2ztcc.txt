@@ -1,0 +1,35 @@
+## Operation 1
+
+# hf_fs cat
+
+URI: `hf://datasets/GSMS-B/indian-law-registration-act-1908/registration_act_1908.json`
+Path: `registration_act_1908.json`
+Bytes: 2563
+
+ 1908 .—(l) In the principal Act, in section 35,the following Explanation \nshall be added at the end, namely:- \n“Explanation.- For the purpose of this section the term “document” shall include the document \npresented by an electronic means.”. \n[Vide Gujarat Act 4 of 2020, s. 5]"
+    },
+    {
+      "act_code": "REGISTRATION",
+      "chapter_number": "VII",
+      "chapter_title": "OF ENFORCING THE APPEARANCE OF EXECUTANTS AND WITNESSES",
+      "section_number": "36",
+      "section_title": "Procedure where appearance of executant or witness is desired",
+      "text": "PART VII \nOF ENFORCING THE APPEARANCE OF EXECUTANTS AND WITNESSES \n36. Procedure where appearance of executant or witness is desired .—If any person presenting \nany document for registration or claiming under any document, which is capable of being so presented, \ndesires the appearance of any person whose presence or testimony is necessary for the registration of such \ndocument, the registering officer may, in his discretion, call upon such Officer or Court as the  2[State \nGovernment] directs in this behalf to issue a summons requiring him to appear at the registration office, \neither in person or by duly author ised agent, as in the summons may be mentioned, and at a time named \ntherein."
+    },
+    {
+      "act_code": "REGISTRATION",
+      "chapter_number": "VII",
+      "chapter_title": "OF ENFORCING THE APPEARANCE OF EXECUTANTS AND WITNESSES",
+      "section_number": "37",
+      "section_title": "Officer or Court to issue and cause service of summons",
+      "text": "37. Officer or Court to issue and cause service of summons.—The officer or Court, upon receipt of \nthe peon's fee payable in such cases, shall issue the summons accordingly, and cause it to be served upon \nthe person whose appearance is so required."
+    },
+    {
+      "act_code": "REGISTRATION",
+      "chapter_number": "VII",
+      "chapter_title": "OF ENFORCING THE APPEARANCE OF EXECUTANTS AND WITNESSES",
+      "section_number": "38",
+      "section_title": "Persons exempt from appearance at registration-office",
+      "text": "38. Persons exempt from appearance at registration -office.—(1) (a) A person who by reason of \nbodily infirmity is unable without risk or serious inconvenience to appear at the registration-office, or \n(b) a person in jail under civil or criminal process, or \n(c) person exempt by law from personal appearance in Court, and who would but for the \nprovisions next hereinafter contained be required to appear in 
+
+Content truncated. Resume with offset 80000.

@@ -3,7 +3,7 @@ import re
 from datetime import date
 from .masking import mask_aadhaar
 
-DOC_TYPES = ("aadhaar", "pan", "passport", "marksheet", "epfo", "voter", "dl", "birth")
+DOC_TYPES = ("aadhaar", "pan", "passport", "marksheet", "epfo", "voter", "dl", "birth", "bank", "community")
 _DATE = re.compile(r"(?<!\d)(\d{1,2})\s*[/\-.]\s*(\d{1,2})\s*[/\-.]\s*(\d{4})(?!\d)")
 _ISO = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
 
@@ -19,6 +19,8 @@ def parse_date(s):
 def classify(text):
     t = text.upper()
     if "BIRTH CERTIFICATE" in t or "CERTIFICATE OF BIRTH" in t: return "birth"
+    if "COMMUNITY CERTIFICATE" in t or "CASTE CERTIFICATE" in t: return "community"
+    if "PASSBOOK" in t or "PASS BOOK" in t or re.search(r"\bIFSC\b", t): return "bank"
     if "ELECTION COMMISSION" in t or "ELECTOR" in t: return "voter"
     if "DRIVING LICEN" in t: return "dl"
     if "P<IND" in t or "REPUBLIC OF INDIA" in t: return "passport"
@@ -62,25 +64,52 @@ def parse_mrz(lines):
             yy = int(yymmdd[:2]); century = 2000 if yy <= date.today().year % 100 else 1900
             out["dob"] = parse_date(f"{century+yy}-{yymmdd[2:4]}-{yymmdd[4:]}")
         out["gender"] = {"M": "MALE", "F": "FEMALE"}.get(l2[20:21], "")
+        if l2[21:27].isdigit():
+            out["expiry"] = parse_date(f"20{l2[21:23]}-{l2[23:25]}-{l2[25:27]}")
         if not _mrz_check(l2[:9], l2[9]) or not _mrz_check(yymmdd, l2[19]):
             out["warnings"].append("MRZ check digit failed")
         return out
     return {}
 
+_PIN = re.compile(r"(?<!\d)[1-9]\d{2}\s?\d{3}(?!\d)")
+
+def address_of(lines):
+    """The text after an 'Address' label, up to the PIN code or the next labelled line."""
+    for i, line in enumerate(lines):
+        m = re.match(r"\s*(?:permanent\s+|present\s+)?address\s*[:\-]?\s*(.*)$", line, re.I)
+        if not m: continue
+        parts = [m[1]] if m[1].strip() else []
+        for nxt in lines[i + 1:i + 6]:
+            if parts and _PIN.search(parts[-1]): break
+            if ":" in nxt and not re.match(r"\s*(pin|[sdwch]\s*/\s*o)", nxt, re.I): break
+            if re.fullmatch(r"\s*(?:\d{4}\s){2}\d{4}\s*", nxt): break
+            parts.append(nxt)
+        return re.sub(r"\s+", " ", ", ".join(p.strip(" ,") for p in parts))[:250]
+    return ""
+
 def parse(text, doc_type):
     lines = [l.strip() for l in text.splitlines() if l.strip()]
-    f = {"full_name": "", "dob": None, "yob": None, "father_name": "", "gender": "", "document_number": "", "warnings": []}
+    f = {"full_name": "", "dob": None, "yob": None, "father_name": "", "gender": "", "document_number": "", "warnings": [],
+         "mother_name": "", "spouse_name": "", "place_of_birth": "", "address": "", "expiry": None}
     f["full_name"] = _clean_name(_labelled(lines, r"name of (?:the )?(?:candidate|student|member|holder)",
-                                           r"(?:candidate|student|member)(?:'s)? name", r"elector'?s? name", r"name of (?:the )?child", r"given name\(?s?\)?", r"name"))
+                                           r"(?:candidate|student|member)(?:'s)? name", r"elector'?s? name", r"name of (?:the )?child", r"account holder(?:'s)?(?: name)?", r"customer name",
+                                           r"given name\(?s?\)?", r"name"))
     f["father_name"] = _clean_name(_labelled(lines, r"father'?s?\s*/?\s*(?:husband'?s?\s*)?name",
                                              r"(?:father|guardian)'?s? name", r"son\s*/\s*daughter\s*/\s*wife of", r"name of (?:the )?father"))
+    f["mother_name"] = _clean_name(_labelled(lines, r"mother'?s?\s*name", r"name of (?:the )?mother"))
+    f["spouse_name"] = _clean_name(_labelled(lines, r"(?:husband|wife|spouse)'?s?\s*name", r"name of (?:the )?(?:husband|wife|spouse)"))
+    f["place_of_birth"] = _clean_name(_labelled(lines, r"place of birth"))
+    f["address"] = address_of(lines)
+    f["expiry"] = parse_date(_labelled(lines, r"date of expiry", r"valid (?:till|upto|up to)", r"validity(?:\s*\(nt\))?"))
     f["dob"] = parse_date(_labelled(lines, r"date of birth", r"d\.?o\.?b\.?"))
     g = re.search(r"\b(FEMALE|MALE|TRANSGENDER)\b", text, re.I)
     f["gender"] = g[1].upper() if g else ""
 
     if doc_type == "aadhaar":
-        m = re.search(r"\b[SDWC]\s*/\s*O\s*[:\-]?\s*([A-Za-z .]+)", text)
-        if m and not f["father_name"]: f["father_name"] = _clean_name(m[1])
+        m = re.search(r"\b([SDWCH])\s*/\s*O\s*[:\-]?\s*([A-Za-z .]+)", text)
+        if m:       # W/O and H/O name the husband or wife, not a parent
+            k = "spouse_name" if m[1].upper() in "WH" else "father_name"
+            if not f[k]: f[k] = _clean_name(m[2])
         y = re.search(r"(?:year of birth|yob)\s*[:\-]?\s*((?:19|20)\d\d)", text, re.I)
         if y and not f["dob"]: f["yob"] = int(y[1])
         idx = next((i for i, l in enumerate(lines) if re.search(r"DOB|date of birth|year of birth", l, re.I)), None)
@@ -126,8 +155,12 @@ def parse(text, doc_type):
         u = re.search(r"\bUAN\b\D{0,12}(\d{12})(?!\d)", text, re.I)
         if u: f["document_number"] = u[1]
 
-    for k in ("full_name", "father_name"):
+    elif doc_type == "bank":
+        n = re.search(r"(?:a/?c|account)\s*(?:no|number)\.?\s*[:\-]?\s*(\d{6,14})(\d{4})(?!\d)", text, re.I)
+        if n: f["document_number"] = "XXXX" + n[2]
+
+    for k in ("full_name", "father_name", "mother_name", "spouse_name", "place_of_birth", "address"):
         f[k] = mask_aadhaar(f[k])
     if not f["full_name"]: f["warnings"].append("Name not found")
-    if not (f["dob"] or f["yob"]): f["warnings"].append("Date of birth not found")
+    if doc_type not in ("bank", "community") and not (f["dob"] or f["yob"]): f["warnings"].append("Date of birth not found")
     return f

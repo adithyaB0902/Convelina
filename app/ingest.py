@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image, ImageOps
 from . import config, parsers, xmlimport
 
-_ocr_lock = threading.Semaphore(1)      # one OCR job at a time (1 GB memory budget)
+_ocr_lock = threading.Semaphore(config.OCR_JOBS)      # bounded: each job may use up to 1 GB
 Image.MAX_IMAGE_PIXELS = 40_000_000
 
 class UploadError(Exception):

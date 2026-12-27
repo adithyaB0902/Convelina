@@ -28,7 +28,7 @@ Open http://127.0.0.1:8000. In development the sign-in code is filled in on scre
    The admin screen then promotes other users to officer.
 
 ## Test
-With the server running: `python3 -m pytest` (95 tests). Black-box test over HTTP: `python3 tests/blackbox.py` (84 checks). Hosting rehearsal: `python3 tests/deploy_check.py` (27 checks, root and PostgreSQL needed). Browser walk-through with screenshots: `PYTHONPATH=. python3 tests/ui_check.py /tmp`. `python3 scripts/eval_rag.py` measures the assistant.
+With the server running: `python3 -m pytest` (114 tests). Black-box test over HTTP: `python3 tests/blackbox.py` (84 checks). Hosting rehearsal: `python3 tests/deploy_check.py` (27 checks, root and PostgreSQL needed). Browser walk-through with screenshots: `PYTHONPATH=. python3 tests/ui_check.py /tmp`. `python3 scripts/eval_rag.py` measures the assistant.
 
 ## Added beyond the report
 - Name and date-of-birth check without signing in (nothing stored).
@@ -117,6 +117,38 @@ Written by a separate AI helper that saw none of the training phrases; half used
 
 The held-back half was scored twice after changes, so treat it as slightly optimistic. The questions are AI-written, not from real users.
 Settings were chosen by cross-validation (`ml/tune_assistant.py`). The rows about earlier question sets below predate this change.
+
+## Assistant retrieval (2026-12-26)
+The assistant retrieves from the rule base and the 18-entry document guide and answers with the stored text and its sources.
+No language model writes the answer (unless a Gemini key is set, which rephrases rule answers only).
+On 120 AI-written questions (`ml/retrieval_test.tsv`, `PYTHONPATH=. python3 ml/eval_retrieval.py`):
+
+| | Before | After |
+|---|---|---|
+| Right document (of 94) | 27 | 40 |
+| Right document and kind of answer | 14 | 28 |
+| Wrong document | 4 | 4 |
+| Off topic refused (of 26) | 24 | 24 |
+
+The set was scored twice (a first, looser version was rejected for breaking other tests), so treat it as slightly optimistic.
+
+## Check all documents together (2026-12-27)
+Choose several files at once on My documents; they are read in parallel (OCR_JOBS, default up to 3). The report compares
+name, father, mother, husband or wife, date of birth, gender, place of birth and address, flags expired documents, and
+gives proof, steps, things to carry and the official website for each document that needs a change (app/analyze.py).
+Details are read by pattern rules from the OCR text, in English only, and have been tried on drawn specimen images,
+not on real documents. Which value counts as right is a project heuristic, not a legal ruling.
+
+**Check details** on a document lets its owner correct what was read; typed values are marked as typed. Choose
+"Get ready for a passport application" for a checklist (app/goals.py), and download the result as a PDF. The checklist
+uses the instruction booklet's date of birth proof list, which may be outdated; accepted address proofs are not stored.
+
+## Search the Acts (2026-12-27)
+"Search the Acts" on the Ask tab finds sections in 10 Acts (517 sections) with a neural retriever trained for this
+corpus, combined with BM25. Data, sources, gaps and training: data/README.md. Results: data/law_metrics.json.
+Optional wording by a model on your own computer: install Ollama, `ollama pull qwen2.5:3b`, then start the app with
+`OLLAMA_MODEL=qwen2.5:3b`. An answer that cites no retrieved section or has a number not in them is dropped.
+This step is tested with a stand-in only, not with a real model. In Docker, set OLLAMA_URL to where Ollama runs.
 
 ## Trained models and measured results (2026-12-25)
 | Part | Result | What the number does not show |

@@ -135,3 +135,11 @@ select#vlang{width:auto;max-width:100%;margin-right:.75rem}
 @media print{body{display:block;height:auto}.page{overflow:visible}.bar,nav.tabs,footer,#msg,button,.noprint{display:none!important}.sheet{border:0;padding:0}}
 
 #totpkey { overflow-wrap: anywhere; font-size: 1.15rem; }
+
+/* all-documents report */
+table.docs button.edit{margin:0 .5rem .25rem 0}
+#report #reportpdf{margin:0 0 1.5rem}
+.compared{margin:0 0 2rem}.compared table th{width:30%}.compared td,.compared th{overflow-wrap:anywhere}
+.compared tr.differs td{color:var(--red-text);font-weight:700}
+details.doc{border-top:1px solid var(--black);padding:1rem 0}
+details.doc.change>summary span,details.doc.renew>summary span{color:var(--red-text);font-weight:700}

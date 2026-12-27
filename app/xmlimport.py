@@ -45,7 +45,9 @@ def parse(data, declared=None):
         number = root.get("number")
     clean = lambda s: mask_aadhaar(" ".join(s.split()).upper())[:120] if s else None
     dob = _date(who.get("dob"))
-    return doc_type, {"full_name": clean(who.get("name")), "father_name": clean(father[1]) if father else None,
+    parts = [poa.get(k) for k in ("house", "street", "lm", "loc", "vtc", "dist", "state", "pc")] if poa is not None else []
+    address = mask_aadhaar(", ".join(" ".join(x.split()) for x in parts if x).upper())[:250]
+    return doc_type, {"address": address, "full_name": clean(who.get("name")), "father_name": clean(father[1]) if father else None,
                       "dob": dob, "yob": int(dob[:4]) if dob else None,
                       "gender": {"M": "MALE", "F": "FEMALE", "T": "TRANSGENDER"}.get((who.get("gender") or "").upper()[:1]),
                       "document_number": mask_aadhaar(number) if number else None,

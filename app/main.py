@@ -1,5 +1,5 @@
-import hashlib, hmac, json, re, secrets, smtplib, ssl, time, os, urllib.parse, uuid
-from datetime import date
+import hashlib, hmac, json, re, secrets, smtplib, ssl, threading, time, os, urllib.parse, uuid
+from datetime import date, date
 from datetime import datetime, timezone
 from email.message import EmailMessage
 import jwt
@@ -10,7 +10,7 @@ from starlette.requests import Request
 from starlette.responses import JSONResponse, Response, FileResponse, RedirectResponse
 from starlette.routing import Route, Mount
 from starlette.staticfiles import StaticFiles
-from . import config, db, ingest, matching, precedence, rag, attest, affidavit, plan, digilocker, witness, totp
+from . import analyze, goals, report_pdf, masking, config, db, ingest, matching, precedence, rag, attest, affidavit, plan, digilocker, witness, totp, lawsearch
 from .security import Guard
 from .pg import DBError
 
@@ -184,6 +184,78 @@ async def quick_check(req):
         out["dob"] = {"severity": r[0], "category": r[1]} if r else {"severity": None, "category": "SAME"}
     return JSONResponse(out)
 
+def analysed(uid, asked, goal):
+    """(report, {document type: fields the person typed})"""
+    if goal not in goals.GOALS: raise Fail("Unknown goal")
+    asked = asked if isinstance(asked, dict) else {}
+    with db.session(uid) as c:
+        docs = [view_doc(r) for r in c.execute("SELECT * FROM documents WHERE tenant_id=$1 ORDER BY created_at", uid)]
+    usable = [d for d in docs if not d["needs_review"]]
+    if len(usable) < (2 if goal == "check" else 1): raise Fail("At least two clearly read documents are needed")
+    correct = {}
+    for k in analyze.FIELDS:
+        v = str(asked.get(k) or "")[:250]
+        if not v: continue
+        if v not in [analyze.value(d, k) for d in usable]: raise Fail("Choose a value that appears on one of your documents")
+        correct[k] = v
+    res = goals.add(goal, docs, analyze.run(docs, correct))
+    return res, {d["type"]: d["fields"]["edited"] for d in usable if d["fields"].get("edited")}
+
+async def analysis(req):
+    u = current_user(req, "citizen"); b = await body(req)
+    res, _ = await run_in_threadpool(analysed, u["id"], b.get("correct"), b.get("goal") or "check")
+    with db.session(u["id"]) as c:
+        db.audit(c, u["id"], "DOCUMENT_ANALYSIS")
+    return JSONResponse(res)
+
+async def report_file(req):
+    u = current_user(req, "citizen"); b = await body(req)
+    res, edited = await run_in_threadpool(analysed, u["id"], b.get("correct"), b.get("goal") or "check")
+    pdf = await run_in_threadpool(report_pdf.render, res, edited)
+    with db.session(u["id"]) as c:
+        db.audit(c, u["id"], "REPORT_DOWNLOADED")
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": 'attachment; filename="convelina-report.pdf"'})
+
+def corrected(fields, asked):
+    """The stored fields with the person's corrections. Raises Fail for a value that cannot be right."""
+    out, changed = dict(fields), set(fields.get("edited") or [])
+    for k in (*analyze.FIELDS, "expiry"):
+        if k not in asked: continue
+        v = " ".join("".join(ch for ch in str(asked[k] or "") if ch.isprintable()).split())
+        if len(v) > (250 if k == "address" else 120): raise Fail("An entry is too long")
+        if k in ("dob", "expiry") and v:
+            try: day = date.fromisoformat(v)
+            except ValueError: raise Fail("Choose both dates from the calendar")
+            if k == "dob" and not date(1900, 1, 1) <= day <= date.today(): raise Fail("Choose both dates from the calendar")
+            v = day.isoformat()
+        if k == "gender" and v not in ("", "MALE", "FEMALE", "TRANSGENDER"): raise Fail("Choose a gender from the list")
+        v = masking.mask_aadhaar(v)
+        if v == (out.get(k) or ""): continue
+        out[k] = v or (None if k in ("dob", "expiry") else "")
+        if k == "dob": out["yob"] = int(v[:4]) if v else None
+        changed.add(k)
+    out["edited"] = sorted(changed)
+    out["warnings"] = [w for w in out.get("warnings", []) if not (w == "Name not found" and out.get("full_name"))
+                       and not (w == "Date of birth not found" and out.get("dob"))]
+    return out
+
+async def correct_fields(req):
+    u = current_user(req, "citizen"); did = valid_uuid(req.path_params["id"])
+    asked = (await body(req)).get("fields")
+    if not isinstance(asked, dict): raise Fail("Nothing to change")
+    with db.session(u["id"]) as c:
+        rows = c.execute("SELECT * FROM documents WHERE id=$1 AND tenant_id=$2", did, u["id"])
+        if not rows: raise Fail("Not found", 404)
+        if c.execute("SELECT 1 FROM case_evidence e JOIN cases k ON k.id=e.case_id "
+                     "WHERE e.doc_id=$1 AND k.status IN ('open','in_review')", did):
+            raise Fail("An officer is reviewing this document. Change it after the decision", 409)
+        fields = corrected(view_doc(rows[0])["fields"], asked)
+        r = c.execute("UPDATE documents SET extracted_fields=$1, needs_review=$2, is_verified=false WHERE id=$3 RETURNING *",
+                      {"enc": db.seal(fields)}, not fields.get("full_name"), did)[0]
+        c.execute("DELETE FROM conflicts WHERE tenant_id=$1", u["id"])       # they were worked out from the old values
+        db.audit(c, u["id"], "DOCUMENT_CORRECTED", did)
+    return JSONResponse(view_doc(r))
+
 async def action_plan(req):
     u = current_user(req, "citizen"); b = await body(req)
     correct = {k: str(b.get(k) or "")[:120] for k in plan.FIELDS}
@@ -283,10 +355,12 @@ def view_doc(r):
     return {"id": r["id"], "type": r["document_type"], "fields": db.unseal(r["extracted_fields"]["enc"]),
             "ocr_confidence": r["ocr_confidence"], "needs_review": r["needs_review"], "is_verified": r["is_verified"]}
 
+_quota = threading.Lock()     # files are read in parallel; count and insert must not interleave
+
 def store_document(uid, buf, declared):
     digest = attest.sha256(buf)
     doc_type, fields, conf, review = ingest.process(buf, declared)     # zeroes buf
-    with db.session(uid) as c:
+    with _quota, db.session(uid) as c:
         if c.execute("SELECT count(*) AS n FROM documents WHERE tenant_id=$1", uid)[0]["n"] >= config.MAX_DOCUMENTS:
             raise ingest.UploadError("Document limit reached. Delete a document before adding another")
         r = c.execute("INSERT INTO documents(tenant_id,document_type,extracted_fields,storage_hash,ocr_confidence,needs_review) "
@@ -367,6 +441,15 @@ async def assistant(req):
     res = await run_in_threadpool(rag.ask, q)
     with db.session(u["id"]) as c:
         db.audit(c, u["id"], "RAG_QUERY" if res["answered"] else "RAG_RETRIEVAL_BELOW_FLOOR")
+    return JSONResponse(res)
+
+async def law(req):
+    u = current_user(req)
+    q = str((await body(req)).get("question", "")).strip()[:500]
+    if not q: raise Fail("Type a question")
+    res = await run_in_threadpool(lawsearch.ask, q)
+    with db.session(u["id"]) as c:
+        db.audit(c, u["id"], "LAW_QUERY" if res["answered"] else "LAW_BELOW_FLOOR")
     return JSONResponse(res)
 
 # ---------- drafts and attestation ----------
@@ -536,10 +619,11 @@ starlette_app = Starlette(routes=[
     R("/api/auth/request", request_otp, "POST"), R("/api/auth/verify", verify_otp, "POST"), R("/api/me", me),
     R("/api/auth/logout", logout, "POST"),
     R("/api/auth/totp/setup", totp_setup, "POST"), R("/api/auth/totp/verify", totp_verify, "POST"), R("/api/auth/totp/off", totp_disable, "POST"),
-    R("/api/v1/quick-check", quick_check, "POST"), R("/api/v1/guide", guide), R("/api/v1/plan", action_plan, "POST"),
+    R("/api/v1/quick-check", quick_check, "POST"), R("/api/v1/guide", guide), R("/api/v1/plan", action_plan, "POST"), R("/api/v1/analyze", analysis, "POST"), R("/api/v1/report", report_file, "POST"),
+    R("/api/v1/documents/{id}/fields", correct_fields, "POST"),
     R("/api/v1/me/activity", activity), R("/api/v1/me/export", export_me), R("/api/v1/me/erase", erase, "POST"),
     R("/api/v1/documents", upload, "POST"), R("/api/v1/documents", documents), R("/api/v1/documents/{id}", delete_document, "DELETE"),
-    R("/api/v1/compare", compare, "POST"), R("/api/v1/conflicts", conflicts), R("/api/v1/assistant", assistant, "POST"),
+    R("/api/v1/compare", compare, "POST"), R("/api/v1/conflicts", conflicts), R("/api/v1/assistant", assistant, "POST"), R("/api/v1/law", law, "POST"),
     R("/api/v1/drafts", create_draft, "POST"), R("/api/v1/drafts/{id}/pdf", draft_pdf),
     R("/api/v1/verify", verify_seal, "POST"), R("/api/v1/keys", public_keys),
     R("/api/v1/cases", submit_case, "POST"), R("/api/v1/cases", cases), R("/api/v1/cases/{id}", case_detail),
